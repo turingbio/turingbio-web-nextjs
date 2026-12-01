@@ -32,7 +32,7 @@ export default function MethodProcess({ locale, steps }: {
       timer = setTimeout(() => {
         setSelected(index => (index + 1) % labels.length);
         schedule();
-      }, 5000);
+      }, 2000);
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= 0.5;

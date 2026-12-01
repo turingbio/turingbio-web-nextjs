@@ -381,6 +381,11 @@
   :global(html[lang]) .ragPanel[data-entered] h3 { animation: ragEnter .7s .678s ease-out both; --enter-y: 12px; }
 }
 
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  :global(html[lang]) .ragPanel[data-entered] { animation-delay: 0s; }
+  :global(html[lang]) .ragPanel[data-entered] h3 { animation: none; }
+}
+
 @keyframes ragEnter { from { opacity: 0; transform: translateY(var(--enter-y)); } }
 @keyframes ragArtEnter { from { opacity: 0; transform: scale(1.04); } }
 
