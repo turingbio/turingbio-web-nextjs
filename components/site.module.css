@@ -569,9 +569,9 @@
   }
 
   /* Credentials */
-  :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 16px; padding-block: 20px; }
+  :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
   :global(html[lang]) .credentials article { position: relative; display: grid; gap: 2px; padding: 8px 0; border: 0; text-align: center; }
-  :global(html[lang]) .credentials article + article::before { content: ''; position: absolute; top: -9px; left: 50%; width: 130px; height: 1px; translate: -50% 0; background: #bfd3d9; }
+  :global(html[lang]) .credentials article + article::before { content: ''; position: absolute; top: -10px; left: 50%; width: 130px; height: 1px; translate: -50% 0; background: #bfd3d9; }
   :global(html[lang]) .credentials .credentialLabel { margin: 0; color: #2a8f9c; font: 500 10px/13px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
   :global(html[lang]) .credentials h3 { color: #152436; font: 500 16px/23px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #73808d; font: 400 14px/21px "Noto Sans KR", sans-serif; letter-spacing: -.3px; }
