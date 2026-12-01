@@ -31,7 +31,7 @@ export default function Header({ locale, labels, navigationLabel, openLabel, clo
   }, [open]);
 
   return (
-    <header className={styles.header} data-scrolled={scrolled}>
+    <header className={styles.header} data-scrolled={scrolled} data-menu-open={open}>
       <div className={styles.headerInner}>
         <a href={`/${locale}/`} aria-label="TuringBio">
           <Image src="/images/turingbio-logo.webp" alt="TuringBio" width={676} height={132} preload />
