@@ -326,7 +326,7 @@
     white-space: pre-line;
   }
   :global(html[lang]) .rag h2 { font-size: 48px; font-weight: 500; line-height: 1.2; letter-spacing: normal; color: #263744; }
-  :global(html[lang]) .rag .sectionHeading > p { max-width: none; font-size: 19px; color: #657481; line-height: 29px; }
+  :global(html[lang]) .rag .sectionHeading > p { max-width: none; font-size: 19px; color: #5a6772; line-height: 29px; }
   :global(html[lang]) .ragPanel { grid-template-columns: 38.11% minmax(0, 1fr); }
   :global(html[lang]) .ragPanel > div:first-child { padding: 50px 24px 28px 48px; align-self: start; }
   :global(html[lang]) .ragPanelLabel { display: block; font: 400 12px/19px "Noto Sans KR", sans-serif; color: #74d7db; margin-bottom: 26px; }
@@ -357,7 +357,7 @@
   }
   :global(html[lang]) .stages p {
     margin-top: 16px;
-    color: #657481;
+    color: #5a6772;
     font: 400 17px/26px "Noto Sans KR", sans-serif;
     white-space: pre-line;
   }
@@ -545,7 +545,7 @@
   :global(html[lang]) .heroCopy > p:not(.heroEyebrow) {
     max-width: none;
     margin: 8px 0 0;
-    color: #4f5d6e;
+    color: #5a6772;
     font: 400 16px/1.55 "Noto Sans KR", sans-serif;
     letter-spacing: -.3px;
     text-wrap: pretty;
@@ -591,7 +591,7 @@
   :global(html[lang]) .governance h2 { color: #f5f9fc; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
   :global(html[lang]) .sectionHeading > p { max-width: none; font: 400 14px/26px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) :is(.crm, .governance) .sectionHeading > p { color: #afbfce; }
-  :global(html[lang]) .rag .sectionHeading > p { color: #657481; }
+  :global(html[lang]) .rag .sectionHeading > p { color: #5a6772; }
   :global(html[lang]) :is(.crm, .rag, .governance) .sectionHeading > p { font-size: 15px; }
   /* CRM 설명은 첫 줄에서만 줄을 바꾸고, 첫 구절에 형광펜 획을 정적으로 깐다. */
   :global(html[lang]) .crm .sectionHeading > p > span:first-child { display: block; }
@@ -704,7 +704,7 @@
   :global(html[lang]) .rag .sectionHeading { margin-bottom: 6px; }
   :global(html[lang]) .stages article { display: grid; gap: 4px; padding: 18px 0 0; border: 0; }
   :global(html[lang]) .stages h3 { color: #147b89; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
-  :global(html[lang]) .stages p { margin: 0; color: #657481; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .stages p { margin: 0; color: #5a6772; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* Governance */
   :global(html[lang]) .governance { background: linear-gradient(109.62deg, #0d1620 14.623%, #1c3149 67.688%); }
