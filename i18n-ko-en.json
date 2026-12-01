@@ -8,6 +8,7 @@
   "note": "Korean and English desktop copy paired by layer position. Line breaks are the desktop Figma breaks; drop them in implementation and let CSS wrap (Korean: word-break: keep-all). Mobile uses the same copy.",
   "labels": {
     "ko": {
+      "crmHighlight": "기존 ERP와 연동해 CRM을 구축",
       "heroEmphasis": [
         "고객 데이터",
         "생성형 AI",
@@ -34,6 +35,7 @@
       "siteDescription": "튜링바이오의 ERP 연동 CRM, 생성형 AI 및 가드레일 기반 에이전틱 AI 사업을 소개합니다."
     },
     "en": {
+      "crmHighlight": "CRM integrated with your existing ERP",
       "heroEmphasis": [
         "Customer data",
         "generative AI",

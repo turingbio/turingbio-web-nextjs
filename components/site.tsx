@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react';
 import Image from 'next/image';
 import { getCopy, siteLabels, type Locale } from './site-copy';
 import Header from './header';
@@ -22,7 +23,7 @@ function Pairs({ entries, labels, reveal }: { entries: string[]; labels?: string
 }
 
 function SectionHeading({ id, label, title, description }: {
-  id: string; label: string; title: string; description: string;
+  id: string; label: string; title: string; description: ReactNode;
 }) {
   return (
     <div className={styles.sectionHeading} data-reveal="">
@@ -43,6 +44,16 @@ export default function Site({ locale }: { locale: Locale }) {
   };
   const hero = read('Hero', true);
   const crm = read('CRM', true);
+  // Each line is a span so mobile can keep only the first break; the phrase gets a highlighter stroke.
+  const crmDescription = crm[1].split('\n').map((line, index) => {
+    const [before, after] = line.split(labels.crmHighlight);
+    return (
+      <Fragment key={index}>
+        {index > 0 && '\n'}
+        <span>{after === undefined ? line : <>{before}<mark className={styles.crmMark}>{labels.crmHighlight}</mark>{after}</>}</span>
+      </Fragment>
+    );
+  });
   const rag = read('RAG', true);
   const governance = read('Governance', true);
 
@@ -67,7 +78,7 @@ export default function Site({ locale }: { locale: Locale }) {
         </section>
         <section id="crm" className={styles.crm} aria-labelledby="crm-title">
           <div className="container">
-            <SectionHeading id="crm" label="CRM  /  CUSTOMER DATA PLATFORM" title={crm[0]} description={crm[1]} />
+            <SectionHeading id="crm" label="CRM  /  CUSTOMER DATA PLATFORM" title={crm[0]} description={crmDescription} />
             <div className={styles.diagram}>
               <h3 className={styles.inputsLabel}>{crm[2]}</h3>
               <ul className={styles.inputs}>

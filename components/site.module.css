@@ -125,6 +125,7 @@
 .ragArt { position: relative; min-height: 260px; }
 .ragArt img { object-fit: cover; }
 .stages h3 { color: #087b86; }
+.crmMark { color: inherit; background: none; }
 .governanceGrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: 0; }
 .governanceGrid article { padding: 23px; background: #ffffff0a; border: 1px solid #ffffff16; border-radius: 10px; }
 @media (hover: hover) and (pointer: fine) {
@@ -582,6 +583,22 @@
   :global(html[lang]) .sectionHeading > p { max-width: none; font: 400 14px/26px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) :is(.crm, .governance) .sectionHeading > p { color: #afbfce; }
   :global(html[lang]) .rag .sectionHeading > p { color: #657481; }
+  :global(html[lang]) :is(.crm, .rag) .sectionHeading > p { font-size: 15px; }
+  /* CRM 설명은 첫 줄에서만 줄을 바꾸고, 첫 구절에 형광펜 획을 긋는다. */
+  :global(html[lang]) .crm .sectionHeading > p > span:first-child { display: block; }
+  :global(html[lang]) .crmMark { position: relative; }
+  :global(html[lang]) .crmMark::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    right: 0;
+    top: 50%;
+    height: 14px;
+    background: linear-gradient(90deg, #bbc5c4, #8dfaec);
+    mix-blend-mode: overlay;
+    transform: translateY(-50%) rotate(-.45deg);
+    pointer-events: none;
+  }
 
   /* CRM 도식: 소스 → 통합 고객 맥락 → 활용을 세로로 잇는다. */
   :global(html[lang]) .crm { background: linear-gradient(97.81deg, #131820 11.868%, #283c57 88.132%); }
@@ -590,7 +607,7 @@
     grid-template-columns: 6px minmax(0, 1fr);
     grid-template-areas: "incoming sources" "incoming inputs" "context context" "hub hub" "outgoing uses" "outgoing outputs";
     column-gap: 16px;
-    padding: 20px 20px 20px 18px;
+    padding: 24px 20px 24px 18px;
     border: 1px solid #f8fafc;
     border-radius: 12px;
     background: #142538;
@@ -618,7 +635,6 @@
       linear-gradient(#53818a, #53818a) center top / 1.4px calc(100% - 6px) no-repeat,
       url('/images/crm-connector-dot.svg') center bottom / 6px 6px no-repeat;
   }
-  :global(html[lang]) .outputConnector { margin-top: 2px; }
   :global(html[lang]) .outputConnector::before,
   :global(html[lang]) .connectorSignals { display: none; }
   :global(html[lang]) .hubCard {
@@ -626,7 +642,8 @@
     display: block;
     grid-row: context-start / hub-end;
     grid-column: context-start / context-end;
-    margin-top: 2px;
+    /* 시안의 허브 카드는 318px로, 오른쪽 여백 안쪽까지 8px 더 나간다. */
+    margin: 2px -8px 2px 0;
     overflow: hidden;
     border-radius: 7px;
     background: #233c4a;
@@ -638,14 +655,15 @@
     font-size: 18px;
     line-height: 22px;
   }
-  :global(html[lang]) .hub { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: none; min-height: 0; margin: 0; padding: 18px 16px 16px; border-radius: 0; background: none; }
+  :global(html[lang]) .hub { display: grid; grid-template-columns: max-content minmax(0, 188px); justify-content: space-between; grid-template-rows: none; min-height: 0; margin: 0; padding: 18px 16px 16px; border-radius: 0; background: none; }
   :global(html[lang]) .hub > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; align-items: center; padding: 10px 0; }
   :global(html[lang]) .hub > div + div { background: url('/images/crm-divider.svg') 0 -.7px / 100% 1.4px no-repeat; }
   :global(html[lang]) .hub dt { color: #9be3da; font-size: 14px; font-weight: 700; }
-  :global(html[lang]) .three { display: flex; flex-direction: column; gap: 26px; margin: 0; }
-  :global(html[lang]) .crm .three article { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid #3d5369; }
-  :global(html[lang]) .crm .three h3 { color: #f4f8fc; font: 500 20px/29px "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
-  :global(html[lang]) .crm .three p { margin: 0; color: #afbfce; font: 400 15px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .three { display: flex; flex-direction: column; gap: 24px; margin: 0; }
+  :global(html[lang]) .crm .three article { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid #3d5369; }
+  :global(html[lang]) .crm .three article:first-child { border-top: 0; }
+  :global(html[lang]) .crm .three h3 { color: #f4f8fc; font: 500 18px/29px "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
+  :global(html[lang]) .crm .three p { margin: 0; color: #afbfce; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* RAG */
   :global(html[lang]) .ragPanel { position: relative; display: block; height: 306px; min-height: 0; border-radius: 20px; }
@@ -669,12 +687,12 @@
   :global(html[lang]) .ragArt { position: absolute; inset: 0 0 0 124px; min-height: 0; }
   :global(html[lang]) .ragPanelLabel { display: block; margin: 0; color: #74d7db; font: 400 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.5px; }
   :global(html[lang]) .ragPanel h3 { color: #f4fafc; font: 500 23px/34px "Noto Sans KR", sans-serif; letter-spacing: -1px; white-space: pre-line; }
-  :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 16px/30px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 14px/30px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .ragPanelSequence { display: block; margin: 0; color: #74d7db; font: 400 14px/21px "Figma Inter", sans-serif; letter-spacing: .5px; white-space: pre-wrap; }
-  :global(html[lang]) .stages { gap: 24px; }
-  :global(html[lang]) .stages article { display: grid; gap: 4px; padding: 0; border: 0; }
-  :global(html[lang]) .stages h3 { color: #147b89; font: 500 20px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
-  :global(html[lang]) .stages p { margin: 0; color: #657481; font: 400 15px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .stages { gap: 23px; }
+  :global(html[lang]) .stages article { display: grid; gap: 4px; padding: 18px 0 0; border: 0; }
+  :global(html[lang]) .stages h3 { color: #147b89; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
+  :global(html[lang]) .stages p { margin: 0; color: #657481; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* Governance */
   :global(html[lang]) .governance { background: linear-gradient(109.5deg, #0d1620 14.623%, #1c3149 67.688%); }
@@ -716,6 +734,12 @@
   4%, 22% { opacity: 1; }
   26.7%, 100% { top: calc(100% + 2px); opacity: 0; }
 }
+@keyframes crmMarkDraw {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: ease-in; }
+  23.5% { clip-path: inset(0 96% 0 0); animation-timing-function: linear; }
+  73.5% { clip-path: inset(0 6% 0 0); animation-timing-function: ease-out; }
+  100% { clip-path: inset(0 0 0 0); }
+}
 /* Band centre from 0.8 card diagonals before the top-left corner to 0.8 past the bottom-right; 400% image. */
 @keyframes crmSweepDiagonal {
   0% { background-position: 93.33% 93.33%; }
@@ -738,6 +762,9 @@
     /* The band's centre touches the top-left corner at 0.8 s, as the input light lands. */
     animation: crmSweepDiagonal 3s linear .36s infinite;
   }
+  /* 형광펜: 머리말이 화면에 들어오면 지연 없이 0.34초 동안 왼쪽에서 오른쪽으로 긋는다(Figma 키프레임 비율). */
+  :global(html[data-motion]) .crmMark::after { clip-path: inset(0 100% 0 0); }
+  :global(html[data-motion]) [data-entered] .crmMark::after { animation: crmMarkDraw .34s both; }
 }
 /* Very narrow phones: give the one-line input list a little more room. */
 @media (max-width: 359.98px) {
