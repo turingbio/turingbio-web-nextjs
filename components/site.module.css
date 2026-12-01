@@ -23,7 +23,7 @@
 .languages a:hover { color: #152031; }
 .languages a[aria-current] { color: #152031; font-weight: 700; }
 /* Slanted divider drawn in CSS so it centres on the text; its margin keeps the targets apart. */
-.languageDivider { flex: none; width: 1px; height: 14px; margin-inline: 3px; background: #9aa5ad; transform: rotate(18deg); }
+.languageDivider { flex: none; width: 1px; height: 14px; margin-inline: 5px; background: #9aa5ad; transform: rotate(18deg); }
 .toggle { display: none; }
 @media (min-width: 1024px) {
   .header { background-color: rgb(255 255 255 / 40%); backdrop-filter: blur(9px); }
@@ -47,7 +47,7 @@
   }
   .controls {
     position: absolute;
-    right: clamp(8px, 1.05vw, 15px);
+    right: clamp(8px, 1.18vw, 17px);
   }
 }
 .hero {

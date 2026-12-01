@@ -372,9 +372,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 .footerLanguages a:hover { color: #152436; }
-.footerLanguages a[aria-current] { color: #152436; font-weight: 600; }
+.footerLanguages a[aria-current] { color: #152436; font-weight: 500; }
 /* Slanted divider drawn in CSS so it centres on the text. */
-.footerLanguages i { flex: none; width: 1px; height: 14px; margin-inline: 3px; background: #a3abb4; transform: rotate(18deg); }
+.footerLanguages i { flex: none; width: 1px; height: 14px; margin-inline: 5px; background: #a3abb4; transform: rotate(18deg); }
 
 @media (min-width: 1024px) {
   :global(html[lang]) .section {
@@ -838,10 +838,7 @@
   :global(html[lang]) .footerInfo dd { color: #415258; }
   :global(html[lang]) .footerBase { flex-direction: column; flex-wrap: nowrap; gap: 8px; margin-top: 36px; padding-top: 24px; }
   :global(html[lang]) .footerBase p { line-height: 20px; }
-  /* 시안: 한국어는 Medium(500), 한국어 시작에서 ENGLISH 시작까지 66px. */
   :global(html[lang]) .footerLanguages { margin-inline: -8px 0; }
-  :global(html[lang]) .footerLanguages a[aria-current] { font-weight: 500; }
-  :global(html[lang]) .footerLanguages i { margin-inline: 5px; }
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
