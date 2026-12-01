@@ -719,9 +719,9 @@
   }
   :global(html[lang]) .governanceMeta { gap: 10px; color: #7f9bb0; font: 500 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
   :global(html[lang]) .governanceMeta span:first-child { color: #54cee3; font-size: 13px; font-weight: 500; letter-spacing: normal; }
-  /* 시안: 번호 줄 → 제목 8px, 제목 → 본문 14px. */
-  :global(html[lang]) .governanceGrid h3 { margin-top: 8px; color: #f5f9fc; font: 500 20px/28px "Noto Sans KR", sans-serif; letter-spacing: -.6px; }
-  :global(html[lang]) .governanceGrid p { margin: 14px 0 0; color: #afbfce; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  /* 시안: 번호 줄 → 제목 3px, 제목 → 본문 4px. 제목은 CRM·RAG 항목 제목과 같은 18px. */
+  :global(html[lang]) .governanceGrid h3 { margin-top: 3px; color: #f5f9fc; font: 500 18px/29px "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
+  :global(html[lang]) .governanceGrid p { margin: 4px 0 0; color: #afbfce; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
