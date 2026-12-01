@@ -704,7 +704,7 @@
     letter-spacing: -.2px;
   }
 
-  /* History */
+  /* History: 시안의 연혁 항목 컴포넌트(높이 110px). 날짜 → 제목 6px, 제목 → 설명 2px, 설명 아래 26px(시안의 제목·설명 묶음 높이 54px + 아래 여백 24px). */
   :global(html[lang]) .milestones { display: flex; flex-direction: column; padding-left: 4px; }
   :global(html[lang]) .milestones li {
     display: flex;
@@ -723,6 +723,7 @@
   :global(html[lang]) .milestones time { color: #177b8d; font: 400 14px/20px "Figma Inter", sans-serif; letter-spacing: .3px; }
   :global(html[lang]) .milestones h3 { margin: 0; color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
   :global(html[lang]) .milestones p { color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .milestones h3 + p { margin-top: -4px; }
 
   /* Method */
   :global(html[lang]) .steps { display: flex; flex-direction: column; }
