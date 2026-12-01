@@ -113,9 +113,6 @@
   gap: 20px;
 }
 .productPagination { display: none; }
-@media (min-width: 1024px) {
-  :global(html[lang]) .products > [data-carousel-clone] { display: none; }
-}
 
 .product {
   min-height: 290px;
@@ -683,7 +680,6 @@
     padding-bottom: 2px;
   }
   .products::-webkit-scrollbar { display: none; }
-  .products > [data-carousel-clone] { display: flex; }
   .products:focus-visible { outline-offset: 3px; }
   .productPagination { display: flex; justify-content: center; gap: 6px; height: 5px; margin-top: 14px; }
   .productPagination button { display: grid; place-items: center; flex: none; width: 5px; height: 33px; margin-block: -14px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }

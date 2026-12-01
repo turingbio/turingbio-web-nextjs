@@ -1,9 +1,9 @@
 'use client';
 
-import { Children, cloneElement, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
+import { Children, cloneElement, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import styles from './company-sections.module.css';
 
-type CardProps = { 'aria-hidden'?: boolean; inert?: boolean; 'data-carousel-clone'?: boolean; 'data-reveal'?: string };
+type CardProps = { 'data-reveal'?: string };
 
 export default function ProductCarousel({ children, titles, label }: {
   children: ReactNode; titles: string[]; label: string;
@@ -13,37 +13,26 @@ export default function ProductCarousel({ children, titles, label }: {
   const cards = Children.toArray(children) as ReactElement<CardProps>[];
   const count = cards.length;
 
-  const offset = (container: HTMLDivElement, index: number) =>
-    (container.children[index] as HTMLElement).offsetLeft - (container.children[0] as HTMLElement).offsetLeft;
-
-  useLayoutEffect(() => {
-    const mobile = window.matchMedia('(max-width: 1023.98px)');
-    const reset = () => {
-      const container = track.current;
-      if (container) container.scrollTo({ left: mobile.matches ? offset(container, count) : 0, behavior: 'instant' });
-    };
-    reset();
-    mobile.addEventListener('change', reset);
-    return () => mobile.removeEventListener('change', reset);
-  }, [count]);
+  const offset = (container: HTMLDivElement, index: number) => {
+    const items = Array.from(container.children) as HTMLElement[];
+    return items[index].offsetLeft - Math.min(...items.map(item => item.offsetLeft));
+  };
 
   const select = (index: number) => {
     const container = track.current;
-    if (!container) return;
+    if (!container || container.scrollWidth <= container.clientWidth + 1) return;
     container.scrollTo({
-      left: offset(container, index + count),
+      left: offset(container, Math.max(0, Math.min(count - 1, index))),
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
   };
 
-  const nearest = (container: HTMLDivElement) => {
+  const settle = () => {
+    const container = track.current;
+    if (!container || container.scrollWidth <= container.clientWidth + 1) return;
     const distances = Array.from(container.children, (_, index) => Math.abs(offset(container, index) - container.scrollLeft));
-    return distances.indexOf(Math.min(...distances));
+    setActive(distances.indexOf(Math.min(...distances)));
   };
-
-  const clone = (card: ReactElement<CardProps>, key: string) => cloneElement(card, {
-    key, 'aria-hidden': true, inert: true, 'data-carousel-clone': true, 'data-reveal': undefined,
-  });
 
   return (
     <div className={styles.productCarousel} role="region" aria-label={label} data-reveal="">
@@ -55,24 +44,11 @@ export default function ProductCarousel({ children, titles, label }: {
           event.preventDefault();
           select(active + (event.key === 'ArrowRight' ? 1 : -1));
         }}
-        onScroll={() => {
-          const container = track.current;
-          if (!container || container.scrollWidth <= container.clientWidth + 1) return;
-          setActive(nearest(container) % count);
-        }}
-        onScrollEnd={() => {
-          const container = track.current;
-          if (!container || container.scrollWidth <= container.clientWidth + 1) return;
-          const index = nearest(container);
-          // Rebase to the identical real card only after the native swipe settles.
-          if (index < count || index >= count * 2) {
-            container.scrollTo({ left: offset(container, count + index % count), behavior: 'instant' });
-          }
-        }}>
-        {cards.map((card, index) => clone(card, `loop-start-${index}`))}
-        {/* Reveal the carousel together so loop rebasing never swaps in a hidden card. */}
-        {cards.map(card => cloneElement(card, { 'data-reveal': undefined }))}
-        {cards.map((card, index) => clone(card, `loop-end-${index}`))}
+        onScroll={settle}
+        onScrollEnd={settle}>
+        {cards.map(card => cloneElement(card, {
+          'data-reveal': undefined,
+        }))}
       </div>
       <div className={styles.productPagination}>
         {titles.map((title, index) => (
