@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Entrance from './entrance';
 import ProjectHelix from './project-helix';
 import ProductCarousel from './product-carousel';
+import MethodProcess from './method-process';
 import styles from './company-sections.module.css';
 
 const links = ['crm', 'company', 'project', 'capabilities'];
@@ -130,7 +131,7 @@ function History({ locale }: { locale: Locale }) {
 function Method({ locale }: { locale: Locale }) {
   const method = getCopy('Method', locale, true);
   return (
-    <section className={styles.section} aria-labelledby="method-title">
+    <section className={`${styles.section} ${styles.method}`} aria-labelledby="method-title">
       <div className="container">
         <SectionHeading id="method-title" eyebrow="HOW WE WORK" title={method[0]} body={method[1]} />
         <ol className={styles.steps}>
@@ -143,6 +144,7 @@ function Method({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
+        <MethodProcess locale={locale} steps={[2, 4, 6, 8].map(index => ({ title: method[index], body: method[index + 1] }))} />
         <div className={styles.areaStrip} data-reveal="">
           <span className={styles.stepLabel} lang="en">BUSINESS AREAS</span>
           <ul className={styles.areas}>

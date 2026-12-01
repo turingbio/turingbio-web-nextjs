@@ -744,7 +744,9 @@
   :global(html[lang]) .milestones h3 + p { margin-top: -4px; }
 
   /* Method */
-  :global(html[lang]) .steps { display: flex; flex-direction: column; }
+  :global(html[lang]) .method { padding-block: 48px; }
+  :global(html[lang]) .method > :global(.container) { gap: 24px; }
+  :global(html[lang]) .steps { display: none; }
   :global(html[lang]) .steps li,
   :global(html[lang]) .steps li:first-child {
     display: flex;
@@ -761,24 +763,27 @@
   :global(html[lang]) .areaStrip {
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
-    margin: 0;
-    padding: 22px 8px;
-    border-radius: 18px;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    border-radius: 14px;
     background: linear-gradient(112.34deg, #f2f8f9 10.99%, #f8f4f8 89.01%);
   }
-  :global(html[lang]) .areas { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+  :global(html[lang]) .areaStrip > .stepLabel { font-size: 10px; font-weight: 400; letter-spacing: 1px; }
+  :global(html[lang]) .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   :global(html[lang]) .areas li {
     flex: none;
-    min-height: 0;
-    padding: 13px 20px;
-    border: 1px solid #d5e6e9;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    gap: 8px;
+    border: 1px solid #dce8ec;
     border-radius: 999px;
     background: #fff;
-    color: #152436;
-    font: 500 15px/23px "Noto Sans KR", sans-serif;
+    color: #263744;
+    font: 500 12px/20px "Noto Sans KR", sans-serif;
     letter-spacing: -.4px;
-    white-space: nowrap;
+    white-space: normal;
   }
   :global(html[lang]) .areas li span { font-weight: 400; letter-spacing: 0; }
 
