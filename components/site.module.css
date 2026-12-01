@@ -747,7 +747,7 @@
   :global(html[lang]) .crm .three p { margin: 0; color: #afbfce; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* RAG */
-  :global(html[lang]) .ragPanel { position: relative; display: block; height: 306px; min-height: 0; border-radius: 20px; }
+  :global(html[lang]) .ragPanel { position: relative; display: block; min-height: 306px; border-radius: 20px; padding: 30px 24px; }
   :global(html[lang]) .ragPanel::after {
     content: '';
     position: absolute;
@@ -756,11 +756,9 @@
     background: linear-gradient(90deg, #071b2b 0%, rgb(7 27 43 / 97%) 40%, rgb(7 27 43 / 55%) 72%, rgb(7 27 43 / 12%) 100%);
   }
   :global(html[lang]) .ragPanel > div:first-child {
-    position: absolute;
+    position: relative;
     z-index: 2;
-    left: 24px;
-    top: 30px;
-    width: 206px;
+    width: min(206px, 100%);
     display: grid;
     gap: 17px;
     padding: 0;
@@ -770,6 +768,12 @@
   :global(html[lang]) .ragPanel h3 { color: #f4fafc; font: 500 23px/34px "Noto Sans KR", sans-serif; letter-spacing: -1px; white-space: pre-line; }
   :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 14px/30px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .ragPanelSequence { display: block; margin: 0; color: #74d7db; font: 400 14px/21px "Figma Inter", sans-serif; letter-spacing: .5px; white-space: pre-wrap; }
+  /* English labels need room to wrap without squeezing the context descriptions. */
+  :global(html[lang="en"]) :is(.inputs, .outputs) { flex-wrap: wrap; gap: 8px 12px; }
+  :global(html[lang="en"]) .diagram li { white-space: normal; overflow-wrap: anywhere; }
+  :global(html[lang="en"]) .diagram :is(.inputs, .outputs) li:nth-child(n)::before { content: none; }
+  :global(html[lang="en"]) .hub { grid-template-columns: minmax(0, 1fr); }
+  :global(html[lang="en"]) .hub > div { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
   :global(html[lang]) .stages { gap: 20px; }
   /* 머리말 → 패널은 32px, 패널 → 세 단계는 26px. */
   :global(html[lang]) .rag > div { gap: 26px; }
