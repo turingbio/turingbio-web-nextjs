@@ -591,7 +591,7 @@
   :global(html[lang]) :is(.crm, .governance) .sectionHeading > p { color: #afbfce; }
   :global(html[lang]) .rag .sectionHeading > p { color: #657481; }
   :global(html[lang]) :is(.crm, .rag) .sectionHeading > p { font-size: 15px; }
-  /* CRM 설명은 첫 줄에서만 줄을 바꾸고, 첫 구절에 형광펜 획을 긋는다. */
+  /* CRM 설명은 첫 줄에서만 줄을 바꾸고, 첫 구절에 형광펜 획을 정적으로 깐다. */
   :global(html[lang]) .crm .sectionHeading > p > span:first-child { display: block; }
   :global(html[lang]) .crmMark { position: relative; }
   :global(html[lang]) .crmMark::after {
@@ -741,12 +741,6 @@
   4%, 22% { opacity: 1; }
   26.7%, 100% { top: calc(100% + 2px); opacity: 0; }
 }
-@keyframes crmMarkDraw {
-  0% { clip-path: inset(0 100% 0 0); animation-timing-function: ease-in; }
-  23.5% { clip-path: inset(0 96% 0 0); animation-timing-function: linear; }
-  73.5% { clip-path: inset(0 6% 0 0); animation-timing-function: ease-out; }
-  100% { clip-path: inset(0 0 0 0); }
-}
 /* Band centre from 0.8 card diagonals before the top-left corner to 0.8 past the bottom-right; 400% image. */
 @keyframes crmSweepDiagonal {
   0% { background-position: 93.33% 93.33%; }
@@ -769,9 +763,6 @@
     /* The band's centre touches the top-left corner at 0.8 s, as the input light lands. */
     animation: crmSweepDiagonal 3s linear .36s infinite;
   }
-  /* 형광펜: 머리말이 화면에 들어오면 지연 없이 0.34초 동안 왼쪽에서 오른쪽으로 긋는다(Figma 키프레임 비율). */
-  :global(html[data-motion]) .crmMark::after { clip-path: inset(0 100% 0 0); }
-  :global(html[data-motion]) [data-entered] .crmMark::after { animation: crmMarkDraw .34s both; }
 }
 /* Very narrow phones: give the one-line input list a little more room. */
 @media (max-width: 359.98px) {
