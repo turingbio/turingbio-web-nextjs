@@ -146,7 +146,7 @@
 }
 .governanceMeta { display: flex; align-items: center; gap: 10px; color: #7f9bb0; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 1.8px; }
 .governanceMeta span:first-child { color: #54cee3; font-size: 13px; font-weight: 600; letter-spacing: normal; }
-.heroEyebrow, .heroSignals, .heroContacts, .ragPanelLabel, .ragPanelSequence { display: none; }
+.heroSignals, .heroContacts, .ragPanelLabel, .ragPanelSequence { display: none; }
 .heroStage { display: contents; }
 .hero h1 strong { font-weight: inherit; }
 
@@ -194,16 +194,11 @@
     transform-origin: center;
     transform: scaleX(var(--signal-sx, 1));
   }
-  :global(html[lang]) .heroCopy { max-width: none; padding-top: calc(205px + var(--header-height) + (var(--hero-height) - 824px - var(--header-height)) * .594); }
-  :global(html[lang]) .heroCopy > .heroEyebrow {
-    display: block;
-    margin: 0 auto 36px;
-    color: #087c96;
-    font-family: "Figma Inter", sans-serif;
-    font-size: 14px;
-    line-height: 1.4;
-    letter-spacing: -.52px;
-  }
+  /*
+   * 시안(히어로 900px)에서 제목은 위에서 337px. 헤더 높이와 상관없이 이 자리를 기준으로 두고,
+   * 히어로가 900px과 다른 만큼 본문은 위아래 여백 비율(205:140)대로 옮긴다.
+   */
+  :global(html[lang]) .heroCopy { max-width: none; padding-top: calc(336.6px + (var(--hero-height) - 900px) * .594); }
   :global(html[lang]) .hero h1 {
     font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
     font-size: 68px;
@@ -213,7 +208,7 @@
     color: #8a8b92;
   }
   :global(html[lang]) .hero h1 strong { color: #151820; }
-  :global(html[lang]) .heroCopy > p:not(.heroEyebrow) {
+  :global(html[lang]) .heroCopy > p {
     max-width: 780px;
     margin-top: 37px;
     color: #536274;
@@ -579,7 +574,7 @@
   /*
    * 시안의 본문 영역(위에서 125px, 높이 403px). 키워드 무대는 본문 끝보다 13px 위(515px)에서 시작한다.
    * 무대 위쪽 13px에는 배경 신호선만 있어 본문과 겹쳐도 된다. 본문이 길어지면 무대도 함께 내려간다.
-   * 모바일은 영문 머리말(AI TRANSFORMATION PARTNER)을 숨기고, 머리말과 간격(16px + 4px)만큼 제목을 145px에서 시작한다.
+   * 영문 머리말(16px)과 간격(4px)을 지운 자리만큼 제목은 145px에서 시작한다.
    */
   :global(html[lang]) .heroCopy { display: grid; align-content: start; max-width: 620px; min-height: 383px; margin-bottom: -13px; }
   :global(html[lang]) .hero h1 {
@@ -588,7 +583,7 @@
     letter-spacing: -1.8px;
   }
   :global(html[lang]) .hero h1 strong { color: #151820; }
-  :global(html[lang]) .heroCopy > p:not(.heroEyebrow) {
+  :global(html[lang]) .heroCopy > p {
     max-width: none;
     margin: 32px 0 0;
     color: #5a6772;
@@ -597,7 +592,7 @@
     text-wrap: pretty;
   }
   /* 마지막 줄(파마리서치 AX PMO)만 10px 띄운 별도 문단으로 읽힌다. */
-  :global(html[lang]) .heroCopy > p:not(.heroEyebrow) > span:last-child:not(:first-child) { display: block; margin-top: 10px; }
+  :global(html[lang]) .heroCopy > p > span:last-child:not(:first-child) { display: block; margin-top: 10px; }
   /* 기술 키워드: 시안처럼 신호선 위에 흩어 둔다. 오른쪽 끝을 넘는 키워드(영문 등)는 화면 안으로 당긴다. */
   :global(html[lang]) .hero .signatures {
     position: absolute;

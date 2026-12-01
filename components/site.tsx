@@ -63,7 +63,6 @@ export default function Site({ locale }: { locale: Locale }) {
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <p className={styles.heroEyebrow}>AI TRANSFORMATION PARTNER</p>
             <h1 id="hero-title">{emphasize(hero[0])}<br />{emphasize(hero[1])}</h1>
             <p>{hero[2].split('\n').map((line, index) => <Fragment key={index}>{index > 0 && '\n'}<span>{line}</span></Fragment>)}</p>
           </div>
