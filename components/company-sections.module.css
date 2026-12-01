@@ -514,7 +514,7 @@
   :global(html[lang]) .milestones li:last-child time { color: #1aa6b3; }
   :global(html[lang]) .milestones time { color: #147b89; font: 600 28px/34px "Figma Inter", sans-serif; letter-spacing: -0.6px; }
   :global(html[lang]) .milestones h3 { margin: 0; color: #152436; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -0.3px; }
-  :global(html[lang]) .milestones p { color: #73808d; font: 400 14px/22px "Noto Sans KR", sans-serif; }
+  :global(html[lang]) .milestones p { color: #50606a; font: 400 14px/22px "Noto Sans KR", sans-serif; }
   :global(html[lang]) .milestones p,
   :global(html[lang]) .steps p { white-space: pre-line; }
   :global(html[lang]) .steps li {

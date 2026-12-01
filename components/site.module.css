@@ -69,7 +69,7 @@
   .credentials article { display: grid; align-content: start; gap: 8px; padding-inline: clamp(12px, 1.94vw, 28px) 16px; border-color: #e5eaee; }
   .credentials article:first-child { border: 0; padding-inline-start: 0; }
   .credentials h3 { color: #152436; font: 500 clamp(16px, 1.39vw, 20px)/1.4 "Noto Sans KR", sans-serif; letter-spacing: -.4px; text-wrap: wrap; }
-  .credentials p { color: #73808d; font-size: 14px; line-height: 1.5; margin: 0; }
+  .credentials p { color: #50606a; font-size: 14px; line-height: 1.5; margin: 0; }
   .credentials .credentialLabel { line-height: 13px; }
 }
 .crm, .rag, .governance { padding-block: clamp(64px, 8vw, 115px); }
@@ -626,12 +626,13 @@
   :global(html[lang]) .heroContacts i:nth-child(4) { --x: 18.5px; --y: 152.5px; }
 
   /* Credentials */
+  /* 자격 정보: 항목 사이 20px 간격 가운데에 130px 짧은 구분선을 긋는다(시안: 다음 항목 위 9px). */
   :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
   :global(html[lang]) .credentials article { position: relative; display: grid; gap: 2px; padding: 8px 0; border: 0; text-align: center; }
-  :global(html[lang]) .credentials article + article::before { content: ''; position: absolute; top: -10px; left: 50%; width: 130px; height: 1px; translate: -50% 0; background: #bfd3d9; }
+  :global(html[lang]) .credentials article + article::before { content: ''; position: absolute; top: -9px; left: 50%; width: 130px; height: 1px; translate: -50% 0; background: #bfd3d9; }
   :global(html[lang]) .credentials .credentialLabel { margin: 0; color: #2a8f9c; font: 500 10px/13px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
-  :global(html[lang]) .credentials h3 { color: #152436; font: 500 16px/23px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
-  :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #73808d; font: 400 14px/21px "Noto Sans KR", sans-serif; letter-spacing: -.3px; }
+  :global(html[lang]) .credentials h3 { color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* CRM · RAG · Governance 공통 머리말 */
   :global(html[lang]) :is(.crm, .rag, .governance) { padding-block: 72px; }
