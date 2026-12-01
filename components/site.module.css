@@ -466,7 +466,7 @@
     height: auto;
     min-height: 100svh;
     margin-top: calc(-1 * var(--header-height));
-    padding: 125px 20px 45px;
+    padding: 145px 20px 45px;
     text-align: left;
     background:
       url('/images/hero-ambient-jade.svg') -107px -127px / 348.44px 338.52px no-repeat,
@@ -561,18 +561,11 @@
   /*
    * 시안의 본문 영역(위에서 125px, 높이 403px). 키워드 무대는 본문 끝보다 13px 위(515px)에서 시작한다.
    * 무대 위쪽 13px에는 배경 신호선만 있어 본문과 겹쳐도 된다. 본문이 길어지면 무대도 함께 내려간다.
+   * 모바일은 영문 머리말(AI TRANSFORMATION PARTNER)을 숨기고, 머리말과 간격(16px + 4px)만큼 제목을 145px에서 시작한다.
    */
-  :global(html[lang]) .heroCopy { display: grid; align-content: start; max-width: 620px; min-height: 403px; margin-bottom: -13px; }
-  :global(html[lang]) .heroCopy > .heroEyebrow {
-    display: block;
-    margin: 0;
-    color: #087c96;
-    font: 500 11px/16px "Figma Inter", sans-serif;
-    letter-spacing: 1.6px;
-  }
+  :global(html[lang]) .heroCopy { display: grid; align-content: start; max-width: 620px; min-height: 383px; margin-bottom: -13px; }
   :global(html[lang]) .hero h1 {
     color: #8a8b92;
-    margin: 4px 0 0;
     font: 500 40px/54px "Noto Sans KR", "Malgun Gothic", sans-serif;
     letter-spacing: -1.8px;
   }
