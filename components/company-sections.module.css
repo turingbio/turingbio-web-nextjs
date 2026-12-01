@@ -806,20 +806,20 @@
     pointer-events: none;
   }
 
-  /* Capabilities */
+  /* Capabilities: 시안의 항목 행. 번호는 제목보다 1px 아래, 제목 → 설명 2px. */
   :global(html[lang]) .capabilityRows { display: flex; flex-direction: column; }
   :global(html[lang]) .capabilityRows li {
     display: grid;
     grid-template-columns: 26px minmax(0, 1fr);
-    gap: 7px 12px;
+    gap: 2px 12px;
     align-items: start;
     min-height: 0;
     padding: 20px 0;
     border-top: 1px solid #e2e4e2;
   }
   :global(html[lang]) .capabilityRows li:last-child { border-bottom: 1px solid #e2e4e2; }
-  :global(html[lang]) .rowIndex { grid-row: span 2; color: #168297; font: 400 14px/22px "Figma Inter", sans-serif; letter-spacing: .3px; }
-  :global(html[lang]) .capabilityRows h3 { color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .rowIndex { grid-row: span 2; margin-top: 1px; color: #168297; font: 400 14px/22px "Figma Inter", sans-serif; letter-spacing: .3px; }
+  :global(html[lang]) .capabilityRows h3 { color: #152436; font: 500 16px/23px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .capabilityRows p { grid-column: 2; padding: 0; color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .preview { display: none; }
 
