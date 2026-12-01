@@ -68,6 +68,7 @@
 .credentials h3 { font-size: 1rem; }
 .credentials p { color: #546575; font-size: .8rem; margin-top: 6px; }
 .credentials .credentialLabel { color: #2a8f9c; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 2px; margin: 0; }
+.credentialDivider { display: none; }
 @media (min-width: 1024px) {
   .credentials > div { padding-block: 44px; gap: 0; }
   .credentials article { display: grid; align-content: start; gap: 8px; padding-inline: clamp(12px, 1.94vw, 28px) 16px; border-color: #e5eaee; }
@@ -633,10 +634,14 @@
   :global(html[lang]) .heroContacts i:nth-child(4) { --x: 18.5px; --y: 152.5px; }
 
   /* Credentials */
-  /* 자격 정보: 항목 사이 20px 간격 가운데에 130px 짧은 구분선을 긋는다(시안: 다음 항목 위 9px). */
+  /*
+   * 자격 정보: 항목 사이 20px 간격에 40px 짧은 청록 강조선(두께 1.5px)을 다음 항목 9px 위에 긋는다.
+   * 강조선은 항목 밖의 별도 요소라 항목이 떠오르는 등장 효과에 휩쓸리지 않는다.
+   * 앞뒤 간격 20px이 두 번 들어가므로 위 -9px, 아래 -12.5px로 되돌려 항목 사이를 20px로 유지한다.
+   */
   :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
-  :global(html[lang]) .credentials article { position: relative; display: grid; gap: 2px; padding: 8px 0; border: 0; text-align: center; }
-  :global(html[lang]) .credentials article + article::before { content: ''; position: absolute; top: -9px; left: 50%; width: 130px; height: 1px; translate: -50% 0; background: #bfd3d9; }
+  :global(html[lang]) .credentials article { display: grid; gap: 2px; padding: 8px 0; border: 0; text-align: center; }
+  :global(html[lang]) .credentialDivider { display: block; flex: none; width: 40px; height: 1.5px; margin: -9px auto -12.5px; background: #2a8f9c; }
   :global(html[lang]) .credentials .credentialLabel { margin: 0; color: #2a8f9c; font: 500 10px/13px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
   :global(html[lang]) .credentials h3 { color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
   :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
@@ -797,6 +802,9 @@
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  /* 자격 정보 강조선: 아래 항목이 화면에 들어오면 떠오르는 항목과 따로, 가운데에서 양옆으로 그어진다. */
+  :global(html[data-motion]) .credentialDivider { transform: scaleX(0); }
+  :global(html[data-motion]) .credentialDivider:has(+ [data-entered]) { transform: scaleX(1); transition: transform 600ms cubic-bezier(.22, 1, .36, 1) 120ms; }
   :global(html[lang]) .heroLines::before { animation: mergeHalo 2s ease-in-out infinite; }
   :global(html[lang]) .heroLines::after { animation: mergeCore 2s ease-in-out infinite; }
 }

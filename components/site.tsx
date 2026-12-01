@@ -13,12 +13,16 @@ import styles from './site.module.css';
 const credentialLabels = ['GROUP', 'VENTURE', 'AI PATENT', 'CERTIFICATION', 'GLOBAL R&D'];
 const governanceLabels = ['DATA PRIVACY', 'LEAST PRIVILEGE', 'HUMAN-IN-THE-LOOP', 'AUDIT TRAIL'];
 
-function Pairs({ entries, labels, reveal }: { entries: string[]; labels?: string[]; reveal?: boolean }) {
+// dividerClassName: a separate element between items, so it does not rise with the next item's reveal.
+function Pairs({ entries, labels, reveal, dividerClassName }: { entries: string[]; labels?: string[]; reveal?: boolean; dividerClassName?: string }) {
   return entries.filter((_, index) => index % 2 === 0).map((title, index) => (
-    <article key={title} data-reveal={reveal ? '' : undefined}>
-      {labels && <p className={styles.credentialLabel}>{labels[index]}</p>}
-      <h3>{title}</h3><p>{entries[index * 2 + 1]}</p>
-    </article>
+    <Fragment key={title}>
+      {dividerClassName && index > 0 && <i className={dividerClassName} aria-hidden="true" />}
+      <article data-reveal={reveal ? '' : undefined}>
+        {labels && <p className={styles.credentialLabel}>{labels[index]}</p>}
+        <h3>{title}</h3><p>{entries[index * 2 + 1]}</p>
+      </article>
+    </Fragment>
   ));
 }
 
@@ -77,7 +81,7 @@ export default function Site({ locale }: { locale: Locale }) {
           </div>
         </section>
         <section className={styles.credentials} aria-label={labels.credentials}>
-          <div className="container"><Pairs entries={read('Credentials')} labels={credentialLabels} reveal /></div>
+          <div className="container"><Pairs entries={read('Credentials')} labels={credentialLabels} reveal dividerClassName={styles.credentialDivider} /></div>
         </section>
         <section id="crm" className={styles.crm} aria-labelledby="crm-title">
           <div className="container">
