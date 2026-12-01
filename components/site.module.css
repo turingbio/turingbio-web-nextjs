@@ -482,8 +482,10 @@
     background-image: url('/images/hero-ambient-lilac.svg');
     rotate: -90deg;
   }
+  /* 신호 필드: 시안처럼 시계 방향 30°로 기울여, 가운데가 390px 화면의 (131.8, 444.6)에 오게 둔다. */
   :global(html[lang]) .heroLines {
-    inset: 195px auto auto calc(50% - 422.3px);
+    inset: 209.8px auto auto calc(50% - 485.5px);
+    rotate: 30deg;
     width: 844.6px;
     height: 469.68px;
     background: url('/images/hero-lines-mobile.svg') 0 0 / 100% 100% no-repeat;
@@ -514,8 +516,9 @@
     display: block;
     position: absolute;
     z-index: -1;
-    left: calc(50% - 410.4px);
-    top: 195px;
+    left: calc(50% - 473.6px);
+    top: 209.8px;
+    rotate: 30deg;
     width: 820.8px;
     height: 469.68px;
     pointer-events: none;
@@ -535,7 +538,7 @@
   }
   :global(html[lang]) .hero h1 {
     color: #8a8b92;
-    font: 400 40px/54px "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font: 500 40px/54px "Noto Sans KR", "Malgun Gothic", sans-serif;
     letter-spacing: -1.8px;
   }
   :global(html[lang]) .hero h1 strong { color: #151820; }
