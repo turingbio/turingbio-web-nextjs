@@ -5,32 +5,34 @@
 }
 .headerInner { width: min(100% - clamp(40px, 8.9vw, 128px), 1312px); margin-inline: auto; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .headerInner img { width: 174px; height: auto; }
-.headerInner nav, .controls { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
-.headerInner nav a { font-size: 14px; font-weight: 650; }
-.headerInner nav a:hover { color: var(--brand-teal); }
+.headerInner > nav, .controls { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+.headerInner > nav a { font-size: 14px; font-weight: 650; }
+.headerInner > nav a:hover { color: var(--brand-teal); }
 .controls { order: 1; gap: 13px; font-size: 14px; }
-.languages { display: flex; align-items: center; gap: 14px; font: 400 14px "Noto Sans KR", sans-serif; }
-.languages::before {
-  content: ''; order: 1; height: 1px;
-  background: url('/images/language-divider.svg') center / 9.487px 1px no-repeat;
-  width: 9.487px; margin-inline: -3.2435px; transform: translateY(.5px) rotate(108.43deg);
+/* The 44px touch targets are offset so the visible EN keeps its right edge. */
+.languages { display: flex; align-items: center; margin-inline-end: -12px; font: 400 14px/20px "Noto Sans KR", sans-serif; }
+.languageItem { display: flex; align-items: center; }
+.languages a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding-inline: 8px; color: #52626a;
 }
-.languages a:last-child { order: 2; }
-.languages a { color: #52626a; }
+.languages a:hover { color: #152031; }
 .languages a[aria-current] { color: #152031; font-weight: 700; }
+/* Slanted divider drawn in CSS so it centres on the text; its margin keeps the targets apart. */
+.languageDivider { flex: none; width: 1px; height: 14px; margin-inline: 3px; background: #9aa5ad; transform: rotate(18deg); }
 .toggle { display: none; }
 @media (min-width: 1024px) {
   .header { background-color: rgb(255 255 255 / 40%); backdrop-filter: blur(9px); }
   .headerInner { position: relative; justify-content: flex-start; }
   .headerInner img { width: 133.15px; height: 26px; margin-bottom: 2px; }
-  .headerInner nav {
+  .headerInner > nav {
     position: absolute;
     right: 12.8%;
     width: min(45%, 488px);
     height: 44px;
     gap: 0;
   }
-  .headerInner nav a {
+  .headerInner > nav a {
     display: grid;
     place-items: center;
     flex: 1;
@@ -406,7 +408,7 @@
   :global(html[lang]) .controls { gap: 18px; }
   /* 닫힌 메뉴에서는 언어 전환을 숨기고, 메뉴를 열었을 때만 KO/EN을 보여 준다. */
   :global(html[lang]) .header:not([data-menu-open="true"]) .languages { display: none; }
-  :global(html[lang]) .headerInner nav {
+  :global(html[lang]) .headerInner > nav {
     position: absolute;
     inset: 100% 0 auto;
     height: calc(100dvh - var(--header-height));
@@ -417,8 +419,8 @@
     overflow: auto;
     background: #fff;
   }
-  :global(html[lang]) .headerInner nav[data-open="false"] { display: none; }
-  :global(html[lang]) .headerInner nav a {
+  :global(html[lang]) .headerInner > nav[data-open="false"] { display: none; }
+  :global(html[lang]) .headerInner > nav a {
     display: flex;
     align-items: center;
     min-height: 82px;

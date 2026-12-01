@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { getCopy, siteLabels, type Locale } from './site-copy';
+import Link from 'next/link';
 import Entrance from './entrance';
 import ProjectHelix from './project-helix';
 import styles from './company-sections.module.css';
@@ -220,10 +220,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
         <div className={styles.footerBase}>
           <p>© 2026 TuringBio, Inc. All rights reserved.</p>
-          <nav aria-label={siteLabels[locale].languageNav}>
-            <Link href="/ko/" hrefLang="ko" lang="ko" aria-current={locale === 'ko' ? 'page' : undefined}>한국어</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/en/" hrefLang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}>English</Link>
+          <nav className={styles.footerLanguages} aria-label={siteLabels[locale].languageNav}>
+            {(['ko', 'en'] as const).map((language, index) => (
+              <span key={language}>
+                {index > 0 && <i aria-hidden="true" />}
+                <Link href={`/${language}/`} hrefLang={language} lang={language === 'ko' ? 'ko' : undefined}
+                  aria-current={language === locale ? 'page' : undefined}>{language === 'ko' ? '한국어' : 'ENGLISH'}</Link>
+              </span>
+            ))}
           </nav>
         </div>
       </div>

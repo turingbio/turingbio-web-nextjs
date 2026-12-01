@@ -360,11 +360,19 @@
   line-height: 20px;
 }
 .footerBase p { margin: 0; font-family: "Figma Inter", sans-serif; }
-.footerBase nav { display: flex; gap: 12px; }
-.footerBase a { color: #526171; text-decoration: none; }
-.footerBase a[lang="ko"] { font-family: "Noto Sans KR Language Label", "Noto Sans KR", sans-serif; }
-.footerBase a:hover { text-decoration: underline; }
-.footerBase a[aria-current] { color: #152436; font-weight: 500; }
+/* Keep the 44px touch targets from changing the footer's line height or right edge. */
+.footerLanguages { display: flex; align-items: center; margin-block: -12px; margin-inline-end: -8px; font: 400 14px/20px "Figma Inter", sans-serif; }
+.footerLanguages a:not([lang="ko"]) { letter-spacing: .04em; }
+.footerLanguages a[lang="ko"] { font-family: "Noto Sans KR", sans-serif; }
+.footerLanguages span { display: flex; align-items: center; }
+.footerLanguages a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding-inline: 8px; color: #526171; text-decoration: none;
+}
+.footerLanguages a:hover { color: #152436; }
+.footerLanguages a[aria-current] { color: #152436; font-weight: 600; }
+/* Slanted divider drawn in CSS so it centres on the text. */
+.footerLanguages i { flex: none; width: 1px; height: 14px; margin-inline: 3px; background: #a3abb4; transform: rotate(18deg); }
 
 @media (min-width: 1024px) {
   :global(html[lang]) .section {
@@ -803,8 +811,7 @@
   :global(html[lang]) .footerInfo dt { color: #6a767d; }
   :global(html[lang]) .footerInfo dd { color: #415258; }
   :global(html[lang]) .footerBase { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-top: 36px; padding-top: 24px; }
-  :global(html[lang]) .footerBase nav { gap: 10px; }
-  :global(html[lang]) .footerBase nav span { color: #a3abb4; }
+  :global(html[lang]) .footerLanguages { margin-inline: -8px 0; }
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {

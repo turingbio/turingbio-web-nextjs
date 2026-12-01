@@ -38,15 +38,18 @@ export default function Header({ locale, labels, navigationLabel, openLabel, clo
         </a>
         <div className={styles.controls}>
           <div className={styles.languages}>
-          {(['ko', 'en'] as const).map(language => (
-            <a key={language} href={`/${language}/`} hrefLang={language} lang={language}
-              aria-current={language === locale ? 'page' : undefined}
-              onClick={event => {
-                if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !location.hash) return;
-                event.preventDefault();
-                location.assign(event.currentTarget.href + location.hash);
-              }}>{language.toUpperCase()}</a>
-          ))}
+            {(['ko', 'en'] as const).map((language, index) => (
+              <span key={language} className={styles.languageItem}>
+                {index > 0 && <i className={styles.languageDivider} aria-hidden="true" />}
+                <a href={`/${language}/`} hrefLang={language} lang={language}
+                  aria-current={language === locale ? 'page' : undefined}
+                  onClick={event => {
+                    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !location.hash) return;
+                    event.preventDefault();
+                    location.assign(event.currentTarget.href + location.hash);
+                  }}>{language.toUpperCase()}</a>
+              </span>
+            ))}
           </div>
           <button type="button" id="menu-toggle" aria-expanded={open} aria-controls="primary-nav"
             aria-label={open ? closeLabel : openLabel}
