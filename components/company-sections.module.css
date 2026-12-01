@@ -364,13 +364,14 @@
 .footerBase a:hover { text-decoration: underline; }
 .footerBase a[aria-current] { color: #152436; font-weight: 500; }
 
-@media (max-width: 760px) {
+@media (max-width: 1023.98px) {
   .sectionHeading { display: grid; gap: 1rem; }
   .sectionHeading h2 { max-width: 23ch; }
-  .companyInner,
+  .companyInner { grid-template-columns: minmax(0, 1fr); }
+  /* 열 수는 브레이크포인트 대신 카드 최소폭으로 결정한다. */
   .products,
-  .steps,
-  .footerGrid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .footerGrid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
   .companyArt { aspect-ratio: 1.55; }
   .product { min-height: 0; }
   .milestones { grid-template-columns: minmax(0, 1fr); padding-left: 4px; }
@@ -388,7 +389,7 @@
   .areaStrip { padding: 20px; }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
   :global(html[lang]) .section {
     padding-block: 120px;
   }

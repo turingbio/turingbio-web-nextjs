@@ -68,17 +68,28 @@ export default function Site({ locale }: { locale: Locale }) {
           <div className="container">
             <SectionHeading id="crm" label="CRM  /  CUSTOMER DATA PLATFORM" title={crm[0]} description={crm[1]} />
             <div className={styles.diagram}>
-              <SignalField className={styles.diagramSignals} />
-              <div className={`${styles.endpoints} ${styles.inputs}`} data-reveal=""><Pairs entries={crm.slice(2, 8)} /></div>
-              <div className={styles.connector} aria-hidden="true" />
-              <div className={styles.hub} data-reveal="">
-                <h3>{crm[8]}</h3>
-                <Pairs entries={crm.slice(9, 15)} />
-              </div>
-              <div className={styles.connector} aria-hidden="true" />
-              <div className={`${styles.endpoints} ${styles.outputs}`} data-reveal=""><Pairs entries={crm.slice(15, 21)} /></div>
+              <h3 className={styles.inputsLabel}>{crm[2]}</h3>
+              <ul className={styles.inputs}>
+                {[crm[7], crm[3], crm[5]].map(source => <li key={source}>{source}</li>)}
+              </ul>
+              <span className={styles.inputConnector} aria-hidden="true">
+                <SignalField side="left" className={styles.connectorSignals} />
+              </span>
+              <h3 className={styles.hubLabel}>{crm[9]}</h3>
+              <dl className={styles.hub}>
+                {[10, 12, 14].map(index => (
+                  <div key={crm[index]}><dt>{crm[index]}</dt><dd>{crm[index + 1]}</dd></div>
+                ))}
+              </dl>
+              <span className={styles.outputConnector} aria-hidden="true">
+                <SignalField side="right" className={styles.connectorSignals} />
+              </span>
+              <h3 className={styles.outputsLabel}>{crm[16]}</h3>
+              <ul className={styles.outputs}>
+                {[crm[17], crm[19], crm[21]].map(use => <li key={use}>{use}</li>)}
+              </ul>
             </div>
-            <div className={styles.three}><Pairs entries={crm.slice(21)} reveal /></div>
+            <div className={styles.three}><Pairs entries={crm.slice(23)} reveal /></div>
           </div>
         </section>
         <section id="rag" className={styles.rag} aria-labelledby="rag-title">

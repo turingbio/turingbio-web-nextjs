@@ -37,6 +37,7 @@ export default function Header({ locale, labels, navigationLabel, openLabel, clo
           <Image src="/images/turingbio-logo.webp" alt="TuringBio" width={676} height={132} preload />
         </a>
         <div className={styles.controls}>
+          <div className={styles.languages}>
           {(['ko', 'en'] as const).map(language => (
             <a key={language} href={`/${language}/`} hrefLang={language} lang={language}
               aria-current={language === locale ? 'page' : undefined}
@@ -46,6 +47,7 @@ export default function Header({ locale, labels, navigationLabel, openLabel, clo
                 location.assign(event.currentTarget.href + location.hash);
               }}>{language.toUpperCase()}</a>
           ))}
+          </div>
           <button type="button" id="menu-toggle" aria-expanded={open} aria-controls="primary-nav"
             aria-label={open ? closeLabel : openLabel}
             className={styles.toggle} onClick={() => setOpen(!open)}>

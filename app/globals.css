@@ -40,8 +40,15 @@ h3 { line-height: 1.35; }
 section[id] { scroll-margin-top: var(--header-height); }
 .container { width: min(100% - clamp(40px, 8.9vw, 128px), 1312px); margin-inline: auto; }
 .section { padding-block: clamp(64px, 8vw, 120px); }
+/* 레이아웃 분기는 1024px 한 곳에서만 갈라진다.
+   ≤1023px: 세로로 쌓는 모바일·태블릿 레이아웃
+   ≥1024px: v1.1 데스크톱 레이아웃
+   다른 CSS 파일도 이 두 값 외에는 폭 분기를 두지 않는다. */
 @media (min-width: 1024px) { :root { --header-height: 64px; } }
-@media (max-width: 767px) { :root { --header-height: 60px; } }
+@media (max-width: 1023.98px) {
+  :root { --header-height: 60px; }
+  .container { width: min(100% - 40px, 720px); }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @keyframes reveal-rise { from { opacity: 0; transform: translateY(22px); } }
