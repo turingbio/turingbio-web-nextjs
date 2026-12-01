@@ -147,8 +147,13 @@
 .hero h1 strong { font-weight: inherit; }
 
 @media (min-width: 1024px) {
+  /*
+   * 히어로는 헤더 밑까지 깔려 헤더를 포함한 높이가 화면 높이와 같다. 너무 낮은 창에서는 720px을 지킨다.
+   * 시안 높이(824px + 헤더)와 다른 만큼 본문은 위아래 여백 비율(205:140)대로 옮기고, 키워드는 아래 여백 124px을 지킨다.
+   */
   :global(html[lang]) .hero {
-    height: calc(824px + var(--header-height));
+    --hero-height: max(100svh, 720px);
+    height: var(--hero-height);
     margin-top: calc(-1 * var(--header-height));
     min-height: 0;
     display: block;
@@ -185,7 +190,7 @@
     transform-origin: center;
     transform: scaleX(var(--signal-sx, 1));
   }
-  :global(html[lang]) .heroCopy { max-width: none; padding-top: calc(205px + var(--header-height)); }
+  :global(html[lang]) .heroCopy { max-width: none; padding-top: calc(205px + var(--header-height) + (var(--hero-height) - 824px - var(--header-height)) * .594); }
   :global(html[lang]) .heroCopy > .heroEyebrow {
     display: block;
     margin: 0 auto 36px;
@@ -213,7 +218,7 @@
     white-space: pre-line;
   }
   :global(html[lang]) .signatures {
-    inset: calc(700px + var(--header-height)) 0 auto;
+    inset: calc(100% - 124px) 0 auto;
     margin: 0;
     gap: 16px 70px;
     font: 500 11px/13px "Figma Inter", sans-serif;
@@ -446,17 +451,23 @@
   :global(html[lang]) .toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
 
   /* Hero: 데스크톱 신호 필드를 0.57배로 줄여 가운데에 둔다. */
+  /*
+   * 히어로는 헤더 밑까지 깔려 헤더를 포함한 높이가 화면 높이와 같다. 화면이 시안(헤더 아래 722px)보다 길면
+   * 본문과 키워드 무대 사이가 벌어지고, 키워드 아래 여백은 그대로 둔다. 짧으면 내용 높이만큼 늘어난다.
+   * 시안 좌표는 헤더 아래가 기준이라, 위쪽 여백과 배경 위치에 헤더 높이를 더한다.
+   */
   :global(html[lang]) .hero {
-    display: block;
+    display: flex;
+    flex-direction: column;
     align-content: normal;
     height: auto;
-    /* 390px 시안 기준 700px. 본문이 길어지는 좁은 화면이나 영문에서는 아래로 늘어난다. */
-    min-height: 700px;
-    padding: 92px 20px 45px;
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--header-height));
+    padding: calc(92px + var(--header-height)) 20px 45px;
     text-align: left;
     background:
-      url('/images/hero-ambient-jade.svg') -107px -127px / 348.44px 338.52px no-repeat,
-      url('/images/hero-ambient-peach.svg') right -27.8px top 321.75px / 160.05px 135.85px no-repeat,
+      url('/images/hero-ambient-jade.svg') -107px calc(-127px + var(--header-height)) / 348.44px 338.52px no-repeat,
+      url('/images/hero-ambient-peach.svg') right -27.8px top calc(321.75px + var(--header-height)) / 160.05px 135.85px no-repeat,
       #fdfcfc;
   }
   :global(html[lang]) .hero::before,
@@ -469,7 +480,7 @@
   }
   :global(html[lang]) .hero::before {
     left: -128.29px;
-    top: -136.15px;
+    top: calc(-136.15px + var(--header-height));
     width: 452.257px;
     height: 362.894px;
     background-image: url('/images/hero-ambient-teal.svg');
@@ -477,7 +488,7 @@
   }
   :global(html[lang]) .hero::after {
     right: -116.04px;
-    top: -210.04px;
+    top: calc(-210.04px + var(--header-height));
     width: 280.28px;
     height: 325px;
     background-image: url('/images/hero-ambient-lilac.svg');
@@ -492,8 +503,10 @@
     display: block;
     position: relative;
     z-index: -1;
+    flex: none;
     width: 100%;
-    height: 140px;
+    height: 162px;
+    margin-top: auto;
     container-type: inline-size;
   }
   /* 신호 필드: 시안처럼 시계 방향 30°로 기울여, 가운데가 390px 화면의 (131.8, 444.6)에 오게 둔다. */
@@ -585,7 +598,7 @@
     white-space: nowrap;
     translate: min(0px, calc(50cqw - var(--x) - 100%)) 0;
   }
-  :global(html[lang]) .hero .signatures li:nth-child(1) { --x: -54px; --y: 45px; }
+  :global(html[lang]) .hero .signatures li:nth-child(1) { --x: -48px; --y: 48px; }
   :global(html[lang]) .hero .signatures li:nth-child(2) { --x: 5px; --y: 71px; }
   :global(html[lang]) .hero .signatures li:nth-child(3) { --x: 71px; --y: 108px; }
   :global(html[lang]) .hero .signatures li:nth-child(4) { --x: -66px; --y: 145px; }
