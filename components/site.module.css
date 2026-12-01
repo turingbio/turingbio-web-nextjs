@@ -73,7 +73,7 @@
   .credentials > div { padding-block: 44px; gap: 0; }
   .credentials article { display: grid; align-content: start; gap: 8px; padding-inline: clamp(12px, 1.94vw, 28px) 16px; border-color: #e5eaee; }
   .credentials article:first-child { border: 0; padding-inline-start: 0; }
-  .credentials h3 { color: #152436; font: 500 clamp(16px, 1.39vw, 20px)/1.4 "Noto Sans KR", sans-serif; letter-spacing: -.4px; text-wrap: wrap; }
+  .credentials h3 { color: #19212a; font: 500 clamp(16px, 1.39vw, 20px)/1.4 "Noto Sans KR", sans-serif; letter-spacing: -.4px; text-wrap: wrap; }
   .credentials p { color: #50606a; font-size: 14px; line-height: 1.5; margin: 0; }
   .credentials .credentialLabel { line-height: 13px; }
 }
@@ -213,7 +213,7 @@
   :global(html[lang]) .heroCopy > p {
     max-width: 780px;
     margin-top: 37px;
-    color: #536274;
+    color: #5a6772;
     font-size: 20px;
     letter-spacing: -.88px;
     white-space: pre-line;
