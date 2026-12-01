@@ -173,57 +173,84 @@ const orbits = [
   { name: 'PHARMARESEARCH · AX', label: [1076, 124], x: 1213.42, y: 156.42, rx: 31.5, ry: 105, marker: [1244.24, 149.87], scale: 4.2, delay: '1500ms', strokeOpacity: .27 },
 ];
 
+function Dots() {
+  return (
+    <>
+      {dots.map(([x, y, diameter, opacity, color, fade, zoom, drift], index) => (
+        <circle
+          key={index}
+          className={styles.helixDot}
+          cx={x + diameter / 2}
+          cy={y + diameter / 2}
+          r={diameter / 2}
+          fill={color}
+          style={{
+            opacity,
+            '--fade-phase': `${fade[0] - 7500}ms`,
+            '--fade-first': fade[1],
+            '--fade-second': fade[2],
+            '--zoom-phase': `${(zoom?.[0] ?? 0) - 7500}ms`,
+            '--zoom-first': zoom?.[1] ?? 1,
+            '--zoom-second': zoom?.[2] ?? 1,
+            '--drift-phase': `${(drift?.[0] ?? 0) - 7500}ms`,
+            '--drift-first': `${drift?.[1] ?? 0}px`,
+            '--drift-second': `${drift?.[2] ?? 0}px`,
+          } as CSSProperties}
+        />
+      ))}
+    </>
+  );
+}
+
 export default function ProjectHelix() {
   return (
-    <svg className={styles.helix} viewBox="0 0 1440 492" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="project-helix-fade">
-          <stop stopColor="white" stopOpacity="0" />
-          <stop offset=".2" stopColor="white" />
-          <stop offset=".9" stopColor="white" />
-          <stop offset="1" stopColor="white" stopOpacity=".7" />
-        </linearGradient>
-        <mask id="project-helix-mask" maskUnits="userSpaceOnUse" x="-24" y="0" width="1064" height="380">
-          <rect x="-24" width="1064" height="380" fill="url(#project-helix-fade)" />
-        </mask>
-      </defs>
-      <g transform="translate(541.86 212.27) rotate(-12)" mask="url(#project-helix-mask)">
-        {dots.map(([x, y, diameter, opacity, color, fade, zoom, drift], index) => (
-          <circle
-            key={index}
-            className={styles.helixDot}
-            cx={x + diameter / 2}
-            cy={y + diameter / 2}
-            r={diameter / 2}
-            fill={color}
-            style={{
-              opacity,
-              '--fade-phase': `${fade[0] - 7500}ms`,
-              '--fade-first': fade[1],
-              '--fade-second': fade[2],
-              '--zoom-phase': `${(zoom?.[0] ?? 0) - 7500}ms`,
-              '--zoom-first': zoom?.[1] ?? 1,
-              '--zoom-second': zoom?.[2] ?? 1,
-              '--drift-phase': `${(drift?.[0] ?? 0) - 7500}ms`,
-              '--drift-first': `${drift?.[1] ?? 0}px`,
-              '--drift-second': `${drift?.[2] ?? 0}px`,
-            } as CSSProperties}
-          />
+    <>
+      <svg className={styles.helix} viewBox="0 0 1440 492" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="project-helix-fade">
+            <stop stopColor="white" stopOpacity="0" />
+            <stop offset=".2" stopColor="white" />
+            <stop offset=".9" stopColor="white" />
+            <stop offset="1" stopColor="white" stopOpacity=".7" />
+          </linearGradient>
+          <mask id="project-helix-mask" maskUnits="userSpaceOnUse" x="-24" y="0" width="1064" height="380">
+            <rect x="-24" width="1064" height="380" fill="url(#project-helix-fade)" />
+          </mask>
+        </defs>
+        <g transform="translate(541.86 212.27) rotate(-12)" mask="url(#project-helix-mask)">
+          <Dots />
+        </g>
+        {orbits.map(({ name, label, x, y, rx, ry, marker, scale, delay, strokeOpacity }) => (
+            <g key={name}>
+              <text className={styles.helixLabel} x={label[0]} y={label[1]} dominantBaseline="hanging">{name}</text>
+              <g transform={`translate(${x} ${y}) rotate(-12)`}>
+                <ellipse cx={rx} cy={ry} rx={rx} ry={ry} fill="none" stroke="#1b7671" strokeOpacity={strokeOpacity} strokeDasharray="2 5" />
+              </g>
+              <g transform={`translate(${marker[0]} ${marker[1]})`}>
+                <circle className={styles.markerPulse} r="4.5" fill="none" stroke="#1b7671" strokeWidth="1.2"
+                  style={{ '--pulse-scale': scale, '--pulse-delay': delay } as CSSProperties} />
+                <circle r="3" fill="#1b7671" stroke="#fff" strokeWidth="2" />
+              </g>
+            </g>
         ))}
-      </g>
-      {orbits.map(({ name, label, x, y, rx, ry, marker, scale, delay, strokeOpacity }) => (
-          <g key={name}>
-            <text className={styles.helixLabel} x={label[0]} y={label[1]} dominantBaseline="hanging">{name}</text>
-            <g transform={`translate(${x} ${y}) rotate(-12)`}>
-              <ellipse cx={rx} cy={ry} rx={rx} ry={ry} fill="none" stroke="#1b7671" strokeOpacity={strokeOpacity} strokeDasharray="2 5" />
-            </g>
-            <g transform={`translate(${marker[0]} ${marker[1]})`}>
-              <circle className={styles.markerPulse} r="4.5" fill="none" stroke="#1b7671" strokeWidth="1.2"
-                style={{ '--pulse-scale': scale, '--pulse-delay': delay } as CSSProperties} />
-              <circle r="3" fill="#1b7671" stroke="#fff" strokeWidth="2" />
-            </g>
-          </g>
-      ))}
-    </svg>
+      </svg>
+      {/* Mobile (Figma: DOT helix / mobile): the same dots at 0.546x, 50% opacity, no orbit labels. */}
+      <svg className={styles.helixMobile} viewBox="0 0 598.569 321.007" aria-hidden="true">
+        <defs>
+          <linearGradient id="project-helix-mobile-fade">
+            <stop stopColor="white" stopOpacity="0" />
+            <stop offset=".2" stopColor="white" />
+            <stop offset=".9" stopColor="white" />
+            <stop offset="1" stopColor="white" stopOpacity=".7" />
+          </linearGradient>
+          <mask id="project-helix-mobile-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="567.84" height="207.48">
+            <rect width="567.84" height="207.48" fill="url(#project-helix-mobile-fade)" />
+          </mask>
+        </defs>
+        <g transform="translate(299.285 160.504) rotate(-12) translate(-283.92 -103.74)" opacity=".5" mask="url(#project-helix-mobile-mask)">
+          <g transform="scale(.546)"><Dots /></g>
+        </g>
+      </svg>
+    </>
   );
 }

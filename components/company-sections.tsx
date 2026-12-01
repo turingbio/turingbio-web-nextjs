@@ -40,8 +40,19 @@ function Company({ locale }: { locale: Locale }) {
         </div>
         <div className={styles.companyArt} aria-hidden="true" data-reveal="">
           {['default', 'evidence', 'privacy'].map(state => (
-            <Image key={state} src={`/images/company-visual-${state}.webp`} alt="" fill sizes="(max-width: 760px) 100vw, 46vw" />
+            <Image key={state} src={`/images/company-visual-${state}.webp`} alt="" fill sizes="(max-width: 1023px) 100vw, 46vw" />
           ))}
+          {/* Mobile: the evidence and privacy images rotate with these labels. */}
+          <div className={styles.slideCaptions}>
+            {disciplines.map((label, index) => (
+              <div key={label} className={styles.slideCaption}>
+                <span className={styles.slideLabel}>{label}</span>
+                <span className={styles.slideIndicator}>
+                  {disciplines.map((other, dot) => <i key={other} data-active={dot === index ? '' : undefined} />)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

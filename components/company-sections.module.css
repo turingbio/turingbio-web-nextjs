@@ -243,6 +243,8 @@
   letter-spacing: 1.2px;
 }
 .markerPulse { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.helixMobile,
+.slideCaptions { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .projectEntrance .eyebrow { --rise: 12px; }
@@ -363,31 +365,6 @@
 .footerBase a[lang="ko"] { font-family: "Noto Sans KR Language Label", "Noto Sans KR", sans-serif; }
 .footerBase a:hover { text-decoration: underline; }
 .footerBase a[aria-current] { color: #152436; font-weight: 500; }
-
-@media (max-width: 1023.98px) {
-  .sectionHeading { display: grid; gap: 1rem; }
-  .sectionHeading h2 { max-width: 23ch; }
-  .companyInner { grid-template-columns: minmax(0, 1fr); }
-  /* 열 수는 브레이크포인트 대신 카드 최소폭으로 결정한다. */
-  .products,
-  .steps { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .footerGrid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .companyArt { aspect-ratio: 1.55; }
-  .product { min-height: 0; }
-  .milestones { grid-template-columns: minmax(0, 1fr); padding-left: 4px; }
-  .milestones li { border-top: 0; border-left: 1px solid #b3d3d4; padding: 0.35rem 0 1.35rem 1.15rem; }
-  .milestones li::before { top: 0.75rem; left: -4px; }
-  .steps li,
-  .steps li:first-child { padding: 1rem 0; border-left: 0; border-top: 1px solid #d4e2e3; }
-  .project .sectionHeading > p { max-width: 32ch; }
-  .helix { width: 180%; inset: 15% 0 auto auto; opacity: 0.48; }
-  .capabilityRows li { grid-template-columns: 2.3rem minmax(0, 1fr); gap: 0.4rem; padding-block: 1rem; }
-  .capabilityRows p { grid-column: 2; padding-right: 0; }
-  .preview { display: none; }
-  .footer { padding-block: 3rem 1.5rem; }
-  .footerBase { margin-top: 2rem; }
-  .areaStrip { padding: 20px; }
-}
 
 @media (min-width: 1024px) {
   :global(html[lang]) .section {
@@ -618,4 +595,220 @@
   .steps li,
   .preview { transition: none; }
   .product:hover { translate: none; }
+}
+
+/* v1.1 모바일 (Figma: v1.1 / KO · Mobile 390). 1024px 미만 전체에 적용한다. */
+@keyframes company-slide-in {
+  0%, 42.5% { opacity: 0; }
+  50%, 92.5% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes company-slide-out {
+  0%, 42.5% { opacity: 1; }
+  50%, 92.5% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 1023.98px) {
+  :global(html[lang]) .section { padding-block: 72px; }
+  :global(html[lang]) .section > :global(.container) { display: flex; flex-direction: column; gap: 28px; }
+  :global(html[lang]) .sectionHeading { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 0; }
+  :global(html[lang]) .sectionHeading > div { display: contents; }
+  :global(html[lang]) .eyebrow { margin: 0; color: #147888; font: 400 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.8px; white-space: pre-wrap; }
+  :global(html[lang]) .sectionHeading h2 {
+    max-width: none;
+    color: #19212a;
+    font: 500 29px/41px "Noto Sans KR", sans-serif;
+    letter-spacing: -1.2px;
+    white-space: pre-line;
+  }
+  :global(html[lang]) .sectionHeading > p { color: #4e5b63; font: 400 15px/26px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+
+  /* Company: 디스시플린 문구는 화면에서 빼고 이미지 안 라벨로만 보여 준다. */
+  :global(html[lang]) .company { padding-block: 64px; background: linear-gradient(113.4deg, #edf7f8 14.099%, #f6f0f5 76.567%); }
+  :global(html[lang]) .companyInner { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  :global(html[lang]) .companyCopy { display: contents; }
+  :global(html[lang]) .companyCopy .sectionHeading h2 { font-size: 28px; line-height: 40px; }
+  :global(html[lang]) .companyCopy > p { max-width: none; color: #4e5b63; font: 400 15px/27px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .disciplines {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :global(html[lang]) .companyArt { aspect-ratio: 350 / 213; border-radius: 12px; background: #e8eff1; box-shadow: none; }
+  :global(html[lang]) .companyArt img:first-child { display: none; }
+  :global(html[lang]) .companyArt img:nth-child(2) { opacity: 1; }
+  :global(html[lang]) .companyArt img:nth-child(3) { opacity: 0; transition: none; }
+  :global(html[lang]) .companyArt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(255 255 255 / 94%), rgb(255 255 255 / 72%) 28%, rgb(255 255 255 / 0%) 62%);
+  }
+  :global(html[lang]) .slideCaptions { display: block; }
+  :global(html[lang]) .slideCaption { position: absolute; inset: 0; z-index: 1; }
+  :global(html[lang]) .slideCaption + .slideCaption { opacity: 0; }
+  :global(html[lang]) .slideLabel {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    color: #147b89;
+    font: 500 13px/19px "Noto Sans KR", sans-serif;
+    letter-spacing: -.2px;
+    white-space: nowrap;
+  }
+  :global(html[lang]) .slideIndicator { position: absolute; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 6px; }
+  :global(html[lang]) .slideIndicator i { width: 8px; height: 3px; border-radius: 2px; background: rgb(20 123 137 / 28%); }
+  :global(html[lang]) .slideIndicator i[data-active] { width: 16px; background: #147b89; }
+
+  /* Origin */
+  :global(html[lang]) .products { display: flex; flex-direction: column; gap: 16px; }
+  :global(html[lang]) .product {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 24px 22px;
+    border: 1px solid #22485f;
+    border-radius: 14px;
+    background: linear-gradient(137.46deg, #0b2336 14.297%, #0b2d41 85.703%);
+  }
+  :global(html[lang]) .cardIndex { color: #83c5d5; font: 400 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.2px; }
+  :global(html[lang]) .product h3 { margin: 0; color: #f1f8fb; font: 500 23px/32px "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
+  :global(html[lang]) .product .productSubtitle { margin: 0; color: #e3f0f7; font: 400 15px/23px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .product .productBody { margin: 0; color: #bbd0dd; font: 400 15px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .tags { margin: 0; gap: 8px; }
+  :global(html[lang]) .tags li {
+    padding: 5px 10px;
+    border: 1px solid #326078;
+    border-radius: 3px;
+    background: none;
+    color: #cbebf3;
+    font: 400 13px/19px "Noto Sans KR", sans-serif;
+    letter-spacing: -.2px;
+  }
+
+  /* History */
+  :global(html[lang]) .milestones { display: flex; flex-direction: column; padding-left: 4px; }
+  :global(html[lang]) .milestones li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px 0 26px 18px;
+    border-top: 0;
+    border-left: 1px solid #b3d3d4;
+    background: none;
+  }
+  :global(html[lang]) .milestones li:last-child { padding-bottom: 6px; }
+  :global(html[lang]) .milestones li::before,
+  :global(html[lang]) .milestones li:last-child::before { top: 9px; left: -4px; width: 7px; height: 7px; background: #147b89; box-shadow: none; }
+  :global(html[lang]) .historyTimeline[data-entered] li:last-child::before { animation: none; }
+  :global(html[lang]) .milestones time { color: #177b8d; font: 400 14px/20px "Figma Inter", sans-serif; letter-spacing: .3px; }
+  :global(html[lang]) .milestones h3 { margin: 0; color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .milestones p { color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+
+  /* Method */
+  :global(html[lang]) .steps { display: flex; flex-direction: column; }
+  :global(html[lang]) .steps li,
+  :global(html[lang]) .steps li:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 0;
+    border: 0;
+    border-top: 1px solid #d4e2e3;
+  }
+  :global(html[lang]) .stepNumber { color: #177b8d; font: 300 34px/42px "Figma Inter", sans-serif; letter-spacing: .4px; }
+  :global(html[lang]) .stepLabel { color: #49727b; font: 500 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.8px; }
+  :global(html[lang]) .steps h3 { margin: 0; color: #19212a; font: 500 19px/27px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .steps p { color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .areaStrip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin: 0;
+    padding: 22px 8px;
+    border-radius: 18px;
+    background: linear-gradient(112.34deg, #f2f8f9 10.99%, #f8f4f8 89.01%);
+  }
+  :global(html[lang]) .areas { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+  :global(html[lang]) .areas li {
+    flex: none;
+    min-height: 0;
+    padding: 13px 20px;
+    border: 1px solid #d5e6e9;
+    border-radius: 999px;
+    background: #fff;
+    color: #152436;
+    font: 500 15px/23px "Noto Sans KR", sans-serif;
+    letter-spacing: -.4px;
+    white-space: nowrap;
+  }
+  :global(html[lang]) .areas li span { font-weight: 400; letter-spacing: 0; }
+
+  /* Project */
+  :global(html[lang]) .project { padding: 72px 0 150px; background: linear-gradient(90deg, #f6f9f8, #f0f6f4 55%, #e3efeb); }
+  :global(html[lang]) .project .sectionHeading { gap: 16px; }
+  :global(html[lang]) .project .eyebrow { letter-spacing: 1.5px; }
+  :global(html[lang]) .project .sectionHeading h2 { font-size: 28px; line-height: 40px; }
+  :global(html[lang]) .project .sectionHeading > p { max-width: none; }
+  :global(html[lang]) .helix { display: none; }
+  :global(html[lang]) .helixMobile {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: -40px;
+    top: 117.94px;
+    width: 598.569px;
+    height: 321.007px;
+    pointer-events: none;
+  }
+
+  /* Capabilities */
+  :global(html[lang]) .capabilityRows { display: flex; flex-direction: column; }
+  :global(html[lang]) .capabilityRows li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 7px 12px;
+    align-items: start;
+    min-height: 0;
+    padding: 20px 0;
+    border-top: 1px solid #e2e4e2;
+  }
+  :global(html[lang]) .capabilityRows li:last-child { border-bottom: 1px solid #e2e4e2; }
+  :global(html[lang]) .rowIndex { grid-row: span 2; color: #168297; font: 400 14px/22px "Figma Inter", sans-serif; letter-spacing: .3px; }
+  :global(html[lang]) .capabilityRows h3 { color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .capabilityRows p { grid-column: 2; padding: 0; color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .preview { display: none; }
+
+  /* Footer */
+  :global(html[lang]) .footer { padding: 56px 0 98px; color: #415258; }
+  :global(html[lang]) .footerGrid { display: flex; flex-direction: column; gap: 36px; }
+  :global(html[lang]) .footerGrid > div:first-child { display: grid; justify-items: start; gap: 18px; }
+  :global(html[lang]) .footerGrid img { width: 150px; }
+  :global(html[lang]) .footerGrid .eyebrow,
+  :global(html[lang]) .footerGrid h2 { margin: 0; color: #267881; font: 500 12px/16px "Figma Inter", sans-serif; letter-spacing: 1.44px; }
+  :global(html[lang]) .footerGrid h2 { margin-bottom: 14px; }
+  :global(html[lang]) .footerGrid ul { display: grid; gap: 11px; }
+  :global(html[lang]) .footerGrid li { margin: 0; font: 400 15px/23px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .footerInfo dl { display: grid; gap: 9px; }
+  :global(html[lang]) .footerInfo dl div { grid-template-columns: 94px minmax(0, 1fr); gap: 12px; margin: 0; }
+  :global(html[lang]) .footerInfo :is(dt, dd) { font: 400 14px/21px "Noto Sans KR", sans-serif; letter-spacing: -.3px; }
+  :global(html[lang]) .footerInfo dt { color: #6a767d; }
+  :global(html[lang]) .footerInfo dd { color: #415258; }
+  :global(html[lang]) .footerBase { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-top: 36px; padding-top: 24px; }
+  :global(html[lang]) .footerBase nav { gap: 10px; }
+  :global(html[lang]) .footerBase nav span { color: #a3abb4; }
+}
+
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  :global(html[lang]) .companyArt img:nth-child(3),
+  :global(html[lang]) .slideCaption + .slideCaption { animation: company-slide-in 8s ease-in-out infinite; }
+  :global(html[lang]) .slideCaption:first-child { animation: company-slide-out 8s ease-in-out infinite; }
 }
