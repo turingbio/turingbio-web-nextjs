@@ -46,7 +46,7 @@ export default function ProductCarousel({ children, titles, label }: {
   });
 
   return (
-    <div className={styles.productCarousel} role="region" aria-label={label}>
+    <div className={styles.productCarousel} role="region" aria-label={label} data-reveal="">
       <div className={styles.products} ref={track} tabIndex={0}
         onKeyDown={event => {
           if (event.target !== event.currentTarget) return;
@@ -70,6 +70,7 @@ export default function ProductCarousel({ children, titles, label }: {
           }
         }}>
         {cards.map((card, index) => clone(card, `loop-start-${index}`))}
+        {/* Reveal the carousel together so loop rebasing never swaps in a hidden card. */}
         {cards.map(card => cloneElement(card, { 'data-reveal': undefined }))}
         {cards.map((card, index) => clone(card, `loop-end-${index}`))}
       </div>

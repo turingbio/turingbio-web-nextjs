@@ -112,17 +112,17 @@ function History({ locale }: { locale: Locale }) {
         <Entrance className={styles.historyHeading}>
           <SectionHeading id="history-title" eyebrow="HISTORY" title={history[0]} body={history[1]} reveal={false} />
         </Entrance>
-        <Entrance className={styles.historyTimeline}>
+        <div className={styles.historyTimeline}>
           <ol className={styles.milestones}>
             {milestones.map(({ date, title, description }) => (
-              <li key={date}>
+              <li key={date} data-reveal="">
                 <time dateTime={date.replace('.', '-')}>{date}</time>
                 <h3>{title}</h3>
                 {description && <p>{description}</p>}
               </li>
             ))}
           </ol>
-        </Entrance>
+        </div>
       </div>
     </section>
   );

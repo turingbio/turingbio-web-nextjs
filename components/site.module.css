@@ -374,7 +374,8 @@
   .heroSignals g { display: none; }
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion]) .ragPanel:not([data-entered]) { opacity: 0; }
   :global(html[lang]) .ragPanel[data-entered] { animation: ragEnter .8s .252s ease-out both; --enter-y: 24px; }
   :global(html[lang]) .ragPanel[data-entered] .ragArt img { animation: ragArtEnter 1.6s .45s ease-out both; }
   :global(html[lang]) .ragPanel[data-entered] h3 { animation: ragEnter .7s .678s ease-out both; --enter-y: 12px; }

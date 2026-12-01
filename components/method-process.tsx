@@ -55,7 +55,7 @@ export default function MethodProcess({ locale, steps }: {
   };
 
   return (
-    <div className={styles.process} data-locale={locale} ref={process}>
+    <div className={styles.process} data-locale={locale} ref={process} data-reveal="">
       <svg className={styles.route} viewBox="0 0 350 264" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path d="M55 74H295" stroke={selected > 0 ? '#6ba8af' : '#d3e2e7'} strokeWidth="1.5" />
         <path d="M295 74C348 74 348 194 295 194" stroke={selected > 1 ? '#6ba8af' : '#d3e2e7'} strokeWidth="1.5" />

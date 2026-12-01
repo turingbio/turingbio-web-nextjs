@@ -161,17 +161,11 @@
 }
 .milestones li:last-child::before { box-shadow: 0 0 0 5px #1694a52c; }
 @media (prefers-reduced-motion: no-preference) {
-  .historyHeading[data-entered],
-  .historyTimeline[data-entered] li {
+  .historyHeading[data-entered] {
     animation: history-enter 640ms cubic-bezier(.22, 1, .36, 1) var(--history-delay, 0ms) both;
   }
 
-  .historyTimeline li:nth-child(1) { --history-delay: 140ms; }
-  .historyTimeline li:nth-child(2) { --history-delay: 240ms; }
-  .historyTimeline li:nth-child(3) { --history-delay: 340ms; }
-  .historyTimeline li:nth-child(4) { --history-delay: 440ms; }
-  .historyTimeline li:nth-child(5) { --history-delay: 540ms; }
-  .historyTimeline[data-entered] li:last-child::before {
+  .historyTimeline li:last-child[data-entered]::before {
     animation: current-milestone-glow 1.4s ease-in-out 1.18s infinite;
   }
 }
@@ -739,7 +733,8 @@
   }
   :global(html[lang]) .milestones li::before,
   :global(html[lang]) .milestones li:last-child::before { top: 9px; left: -4px; width: 7px; height: 7px; background: #147b89; box-shadow: none; }
-  :global(html[lang]) .historyTimeline[data-entered] li:last-child::before { animation: none; }
+  :global(html[lang]) .historyTimeline li:last-child[data-entered]::before { animation: none; }
+  :global(html[data-motion]) .historyTimeline li[data-entered] { animation-delay: 0ms; }
   :global(html[lang]) .milestones time { color: #177b8d; font: 400 14px/20px "Figma Inter", sans-serif; letter-spacing: .3px; }
   :global(html[lang]) .milestones h3 { margin: 0; color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
   :global(html[lang]) .milestones p { color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
