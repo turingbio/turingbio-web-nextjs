@@ -75,12 +75,15 @@ export default function Site({ locale }: { locale: Locale }) {
               <span className={styles.inputConnector} aria-hidden="true">
                 <SignalField side="left" className={styles.connectorSignals} />
               </span>
-              <h3 className={styles.hubLabel}>{crm[9]}</h3>
-              <dl className={styles.hub}>
-                {[10, 12, 14].map(index => (
-                  <div key={crm[index]}><dt>{crm[index]}</dt><dd>{crm[index + 1]}</dd></div>
-                ))}
-              </dl>
+              {/* Desktop: display: contents. Mobile: one card holding the label and the rows. */}
+              <div className={styles.hubCard}>
+                <h3 className={styles.hubLabel}>{crm[9]}</h3>
+                <dl className={styles.hub}>
+                  {[10, 12, 14].map(index => (
+                    <div key={crm[index]}><dt>{crm[index]}</dt><dd>{crm[index + 1]}</dd></div>
+                  ))}
+                </dl>
+              </div>
               <span className={styles.outputConnector} aria-hidden="true">
                 <SignalField side="right" className={styles.connectorSignals} />
               </span>

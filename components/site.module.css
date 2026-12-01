@@ -96,6 +96,7 @@
 .diagram h3 { margin: 0; color: #a6c1cb; font: 700 16px/1.5 "Noto Sans KR", sans-serif; }
 .inputsLabel { grid-area: sources; }
 .outputsLabel { grid-area: uses; }
+.hubCard { display: contents; }
 .diagram .hubLabel { grid-area: context; margin-bottom: 22px; color: white; font-size: 19px; }
 .inputs { grid-area: inputs; }
 .outputs { grid-area: outputs; }
@@ -558,7 +559,8 @@
 
   /* Credentials */
   :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 16px; padding-block: 20px; }
-  :global(html[lang]) .credentials article { display: grid; gap: 2px; padding: 4px 0 4px 14px; border-inline-start: 1px solid #d8e4e8; }
+  :global(html[lang]) .credentials article { position: relative; display: grid; gap: 2px; padding: 8px 0; border: 0; text-align: center; }
+  :global(html[lang]) .credentials article + article::before { content: ''; position: absolute; top: -9px; left: 50%; width: 130px; height: 1px; translate: -50% 0; background: #bfd3d9; }
   :global(html[lang]) .credentials .credentialLabel { margin: 0; color: #2a8f9c; font: 500 10px/13px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
   :global(html[lang]) .credentials h3 { color: #152436; font: 500 16px/23px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #73808d; font: 400 14px/21px "Noto Sans KR", sans-serif; letter-spacing: -.3px; }
@@ -600,12 +602,12 @@
   :global(html[lang]) .inputs { padding-bottom: 22px; }
   :global(html[lang]) .outputsLabel { padding-top: 22px; }
   :global(html[lang]) .outputs { padding-bottom: 10px; font-size: 15px; line-height: 18px; }
-  :global(html[lang]) :is(.inputs, .outputs) { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding-inline: 0; }
+  :global(html[lang]) :is(.inputs, .outputs) { display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding-inline: 0; }
   :global(html[lang]) .diagram li { display: block; min-height: 0; padding: 0; border-radius: 0; background: none; white-space: pre; }
-  :global(html[lang]) .diagram li + li::before { content: ' · '; }
+  :global(html[lang]) .diagram li + li::before { content: '·'; margin-inline: 3px; }
   /* 데스크톱 목록은 행동·리워드 이력을 맨 위에 두지만, 모바일 시안은 ERP·POS부터 읽는다. */
   :global(html[lang]) .inputs li:first-child { order: 1; }
-  :global(html[lang]) .inputs li:first-child::before { content: ' · '; }
+  :global(html[lang]) .inputs li:first-child::before { content: '·'; margin-inline: 3px; }
   :global(html[lang]) .inputs li:nth-child(2)::before { content: none; }
   /* 연결선: 텍스트 왼쪽을 세로로 지나 아래 끝에서 점으로 끝난다. */
   :global(html[lang]) :is(.inputConnector, .outputConnector) {
@@ -619,17 +621,25 @@
   :global(html[lang]) .outputConnector { margin-top: 2px; }
   :global(html[lang]) .outputConnector::before,
   :global(html[lang]) .connectorSignals { display: none; }
-  :global(html[lang]) .diagram .hubLabel {
-    margin: 2px 0 0;
-    padding: 14px 16px 0;
-    border-radius: 7px 7px 0 0;
+  :global(html[lang]) .hubCard {
+    position: relative;
+    display: block;
+    grid-row: context-start / hub-end;
+    grid-column: context-start / context-end;
+    margin-top: 2px;
+    overflow: hidden;
+    border-radius: 7px;
     background: #233c4a;
+  }
+  :global(html[lang]) .diagram .hubLabel {
+    margin: 0;
+    padding: 14px 16px 0;
     color: #fff;
     font-size: 18px;
     line-height: 22px;
   }
-  :global(html[lang]) .hub { display: block; min-height: 0; margin: 0; padding: 18px 16px 16px; border-radius: 0 0 7px 7px; background: #233c4a; }
-  :global(html[lang]) .hub > div { display: grid; grid-template-columns: minmax(0, 1fr) 188px; gap: 0; align-items: center; padding: 10px 0; }
+  :global(html[lang]) .hub { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: none; min-height: 0; margin: 0; padding: 18px 16px 16px; border-radius: 0; background: none; }
+  :global(html[lang]) .hub > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; align-items: center; padding: 10px 0; }
   :global(html[lang]) .hub > div + div { background: url('/images/crm-divider.svg') 0 -.7px / 100% 1.4px no-repeat; }
   :global(html[lang]) .hub dt { color: #9be3da; font-size: 14px; font-weight: 700; }
   :global(html[lang]) .three { display: flex; flex-direction: column; gap: 26px; margin: 0; }
@@ -686,4 +696,9 @@
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
   :global(html[lang]) .heroLines::before { animation: mergeHalo 2s ease-in-out infinite; }
   :global(html[lang]) .heroLines::after { animation: mergeCore 2s ease-in-out infinite; }
+}
+
+/* Very narrow phones: give the one-line input list a little more room. */
+@media (max-width: 359.98px) {
+  :global(html[lang]) .diagram { column-gap: 12px; padding-inline: 12px 14px; }
 }
