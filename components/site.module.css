@@ -588,7 +588,7 @@
   :global(html[lang]) .rag .kicker { color: #147b89; }
   :global(html[lang]) .sectionHeading h2 { font-family: "Noto Sans KR", sans-serif; font-weight: 500; white-space: pre-line; }
   :global(html[lang]) .crm h2 { color: #f5f9fc; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
-  :global(html[lang]) .rag h2 { color: #263744; font-size: 29px; line-height: 41px; letter-spacing: -1.2px; }
+  :global(html[lang]) .rag h2 { color: #263744; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
   :global(html[lang]) .governance h2 { color: #f5f9fc; font-size: 30px; line-height: 42px; letter-spacing: -1.2px; }
   :global(html[lang]) .sectionHeading > p { max-width: none; font: 400 14px/26px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) :is(.crm, .governance) .sectionHeading > p { color: #afbfce; }
@@ -700,6 +700,9 @@
   :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 14px/30px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .ragPanelSequence { display: block; margin: 0; color: #74d7db; font: 400 14px/21px "Figma Inter", sans-serif; letter-spacing: .5px; white-space: pre-wrap; }
   :global(html[lang]) .stages { gap: 20px; }
+  /* 머리말 → 패널은 32px, 패널 → 세 단계는 26px. */
+  :global(html[lang]) .rag > div { gap: 26px; }
+  :global(html[lang]) .rag .sectionHeading { margin-bottom: 6px; }
   :global(html[lang]) .stages article { display: grid; gap: 4px; padding: 18px 0 0; border: 0; }
   :global(html[lang]) .stages h3 { color: #147b89; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
   :global(html[lang]) .stages p { margin: 0; color: #657481; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
