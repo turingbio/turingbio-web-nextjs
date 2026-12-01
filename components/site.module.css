@@ -101,7 +101,7 @@
 .inputsLabel { grid-area: sources; }
 .outputsLabel { grid-area: uses; }
 .hubCard { display: contents; }
-.diagram .hubLabel { grid-area: context; margin-bottom: 22px; color: white; font-size: 19px; }
+.diagram .hubLabel { grid-area: context; margin-bottom: 22px; color: white; font-size: 19px; line-height: 31.4px; }
 .inputs { grid-area: inputs; }
 .outputs { grid-area: outputs; }
 .inputs, .outputs { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
@@ -113,8 +113,9 @@
 .connectorSignals { position: absolute; inset: 0; width: 100%; height: 100%; }
 .connectorSignals image { transform-box: fill-box; transform-origin: center; transform: scaleX(var(--signal-sx, 1)); }
 @media (prefers-reduced-motion: reduce) { .connectorSignals { display: none; } }
-.hub { grid-area: hub; margin: 0; padding: 4px clamp(16px, 2.4vw, 32px); min-height: 235px; display: grid; grid-template-rows: repeat(3, 1fr); border-radius: 11px; background: #233c4a; }
-.hub > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); align-items: center; gap: 12px; padding-block: 10px; }
+.hub { grid-area: hub; margin: 0; padding: 4px clamp(16px, 2.4vw, 32px); min-height: 235px; display: grid; grid-template-columns: fit-content(31%) minmax(0, 1fr); column-gap: min(42px, 2.92vw); grid-template-rows: repeat(3, 1fr); border-radius: 11px; background: #233c4a; }
+/* 시안(1440): 항목 이름 열(가장 긴 이름 폭, 표 폭의 31%까지) 다음 42px 띄우고 설명을 둔다. 세 행이 같은 열을 쓰도록 subgrid로 맞춘다. */
+.hub > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; gap: 0 normal; padding-block: 10px; }
 .hub > div + div { background: url('/images/crm-divider.svg') top / 100% 1.4px no-repeat; }
 .hub dt { color: #9be3da; font-size: 14px; font-weight: 500; }
 .hub dd { margin: 0; }
@@ -223,9 +224,9 @@
     font: 500 11px/13px "Figma Inter", sans-serif;
     letter-spacing: 2.5px;
   }
-  :global(html[lang]) .crm { padding: 136px 0 101px; min-height: 1104px; }
+  :global(html[lang]) .crm { padding: 136px 0 101px; }
   :global(html[lang]) .crm .sectionHeading {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30.19%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29.86%);
     row-gap: 22px;
     align-items: end;
     align-content: start;
