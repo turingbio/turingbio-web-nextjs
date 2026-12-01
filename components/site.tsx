@@ -62,16 +62,20 @@ export default function Site({ locale }: { locale: Locale }) {
       <Header locale={locale} labels={read('Header')} navigationLabel={labels.mainNav} openLabel={labels.menuOpen} closeLabel={labels.menuClose} />
       <main>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.heroLines} aria-hidden="true" />
           <div className={styles.heroCopy}>
             <p className={styles.heroEyebrow}>AI TRANSFORMATION PARTNER</p>
             <h1 id="hero-title">{emphasize(hero[0])}<br />{emphasize(hero[1])}</h1>
             <p>{hero[2].split('\n').map((line, index) => <Fragment key={index}>{index > 0 && '\n'}<span>{line}</span></Fragment>)}</p>
           </div>
-          <SignalField hero className={styles.heroSignals} />
-          <ul className={styles.signatures} aria-label={labels.technologies}>
-            {labels.heroSignatures.map(item => <li key={item}>{item}</li>)}
-          </ul>
+          {/* Desktop: display: contents. Mobile: sits under the copy so the field and its keywords move down together when the copy runs long. */}
+          <div className={styles.heroStage}>
+            <div className={styles.heroLines} aria-hidden="true" />
+            <SignalField hero className={styles.heroSignals} />
+            <span className={styles.heroContacts} aria-hidden="true"><i /><i /><i /><i /></span>
+            <ul className={styles.signatures} aria-label={labels.technologies}>
+              {labels.heroSignatures.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
         </section>
         <section className={styles.credentials} aria-label={labels.credentials}>
           <div className="container"><Pairs entries={read('Credentials')} labels={credentialLabels} reveal /></div>

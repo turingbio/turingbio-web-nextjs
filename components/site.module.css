@@ -142,7 +142,8 @@
 }
 .governanceMeta { display: flex; align-items: center; gap: 10px; color: #7f9bb0; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 1.8px; }
 .governanceMeta span:first-child { color: #54cee3; font-size: 13px; font-weight: 600; letter-spacing: normal; }
-.heroEyebrow, .heroSignals, .ragPanelLabel, .ragPanelSequence { display: none; }
+.heroEyebrow, .heroSignals, .heroContacts, .ragPanelLabel, .ragPanelSequence { display: none; }
+.heroStage { display: contents; }
 .hero h1 strong { font-weight: inherit; }
 
 @media (min-width: 1024px) {
@@ -482,9 +483,22 @@
     background-image: url('/images/hero-ambient-lilac.svg');
     rotate: -90deg;
   }
+  /*
+   * 신호 필드와 기술 키워드를 담는 무대. 본문 바로 아래(390px 시안에서 515px)에서 시작하고,
+   * 본문이 길어지는 좁은 화면이나 영문에서는 필드와 키워드가 함께 내려가 키워드가 선 위에 남는다.
+   * 아래 좌표는 모두 무대 위쪽 끝(시안의 y 515)과 가운데 기준이다.
+   */
+  :global(html[lang]) .heroStage {
+    display: block;
+    position: relative;
+    z-index: -1;
+    width: 100%;
+    height: 140px;
+    container-type: inline-size;
+  }
   /* 신호 필드: 시안처럼 시계 방향 30°로 기울여, 가운데가 390px 화면의 (131.8, 444.6)에 오게 둔다. */
   :global(html[lang]) .heroLines {
-    inset: 209.8px auto auto calc(50% - 485.5px);
+    inset: -305.2px auto auto calc(50% - 485.5px);
     rotate: 30deg;
     width: 844.6px;
     height: 469.68px;
@@ -517,7 +531,7 @@
     position: absolute;
     z-index: -1;
     left: calc(50% - 473.6px);
-    top: 209.8px;
+    top: -305.2px;
     rotate: 30deg;
     width: 820.8px;
     height: 469.68px;
@@ -528,7 +542,8 @@
     transform-origin: center;
     transform: scaleX(var(--signal-sx, 1));
   }
-  :global(html[lang]) .heroCopy { display: grid; gap: 24px; max-width: 620px; }
+  /* 시안의 본문 영역 높이(423px). 본문이 짧아도 키워드 무대가 515px보다 위로 올라오지 않는다. */
+  :global(html[lang]) .heroCopy { display: grid; align-content: start; gap: 24px; max-width: 620px; min-height: 423px; }
   :global(html[lang]) .heroCopy > .heroEyebrow {
     display: block;
     margin: 0;
@@ -552,21 +567,43 @@
   }
   /* 마지막 줄(파마리서치 AX PMO)만 10px 띄운 별도 문단으로 읽힌다. */
   :global(html[lang]) .heroCopy > p:not(.heroEyebrow) > span:last-child:not(:first-child) { display: block; margin-top: 10px; }
+  /* 기술 키워드: 시안처럼 신호선 위에 흩어 둔다. 오른쪽 끝을 넘는 키워드(영문 등)는 화면 안으로 당긴다. */
   :global(html[lang]) .hero .signatures {
-    /* 본문 아래 40px에 흐르게 두어, 390px에서는 시안 위치(555px)와 같고 본문이 길어도 겹치지 않는다. */
-    position: relative;
-    inset: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    text-align: center;
-    max-width: 620px;
-    margin: 40px 0 0;
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
     padding: 0;
     color: #49727b;
-    font: 400 12px/16px "Noto Sans KR", sans-serif;
-    letter-spacing: .2px;
+    font: 400 11px/13px "Noto Sans KR", sans-serif;
+    letter-spacing: 0;
   }
+  :global(html[lang]) .hero .signatures li {
+    position: absolute;
+    left: calc(50cqw + var(--x));
+    top: var(--y);
+    white-space: nowrap;
+    translate: min(0px, calc(50cqw - var(--x) - 100%)) 0;
+  }
+  :global(html[lang]) .hero .signatures li:nth-child(1) { --x: -54px; --y: 45px; }
+  :global(html[lang]) .hero .signatures li:nth-child(2) { --x: 5px; --y: 71px; }
+  :global(html[lang]) .hero .signatures li:nth-child(3) { --x: 71px; --y: 108px; }
+  :global(html[lang]) .hero .signatures li:nth-child(4) { --x: -66px; --y: 145px; }
+  /* 키워드가 신호선에 닿는 고정 접점. */
+  :global(html[lang]) .heroContacts { display: block; }
+  :global(html[lang]) .heroContacts i {
+    position: absolute;
+    left: calc(50cqw + var(--x));
+    top: var(--y);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #6daab2;
+  }
+  :global(html[lang]) .heroContacts i:nth-child(1) { --x: -105.5px; --y: 41.5px; }
+  :global(html[lang]) .heroContacts i:nth-child(2) { --x: 14.5px; --y: 78.5px; }
+  :global(html[lang]) .heroContacts i:nth-child(3) { --x: -42.5px; --y: 115.5px; }
+  :global(html[lang]) .heroContacts i:nth-child(4) { --x: 18.5px; --y: 152.5px; }
 
   /* Credentials */
   :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
