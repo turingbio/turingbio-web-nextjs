@@ -3,6 +3,7 @@ import { getCopy, siteLabels, type Locale } from './site-copy';
 import Header from './header';
 import CompanySections, { SiteFooter } from './company-sections';
 import SignalField from './signal-field';
+import CrmGlowSync from './crm-glow-sync';
 import Entrance from './entrance';
 import Reveal from './reveal';
 import SignalAspect from './signal-aspect';
@@ -91,6 +92,7 @@ export default function Site({ locale }: { locale: Locale }) {
               <ul className={styles.outputs}>
                 {[crm[17], crm[19], crm[21]].map(use => <li key={use}>{use}</li>)}
               </ul>
+              <CrmGlowSync />
             </div>
             <div className={styles.three}><Pairs entries={crm.slice(23)} reveal /></div>
           </div>
