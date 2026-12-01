@@ -405,12 +405,15 @@
 @keyframes mergeCore { 0%, 100% { scale: 1; } 75% { scale: 1.3; } }
 
 @media (max-width: 1023.98px) {
+  /* 데스크톱 헤더와 같은 40% 흰색 반투명과 배경 흐림. 밑에 깔린 히어로가 비친다. */
   :global(html[lang]) .header {
-    background: #fff;
-    backdrop-filter: none;
-    box-shadow: none;
+    background: rgb(255 255 255 / 40%);
+    backdrop-filter: blur(9px);
+    box-shadow: 0 5px 24px rgb(26 51 60 / 6%);
     border-bottom: 1px solid #e8edf0;
   }
+  /* 메뉴를 열면 아래 흰 메뉴 판과 이어지도록 헤더도 불투명하게 둔다. */
+  :global(html[lang]) .header[data-menu-open="true"] { background: #fff; }
   :global(html[lang]) .headerInner { width: 100%; padding-inline: 20px; gap: 16px; }
   :global(html[lang]) .headerInner img { width: 118px; height: auto; }
   :global(html[lang]) .controls { gap: 18px; }
