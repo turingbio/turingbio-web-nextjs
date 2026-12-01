@@ -247,7 +247,6 @@
   letter-spacing: 1.2px;
 }
 .markerPulse { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.helixMobile,
 .slideCaptions { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -791,20 +790,22 @@
   :global(html[lang]) .areas li span { font-weight: 400; letter-spacing: 0; }
 
   /* Project */
-  :global(html[lang]) .project { padding: 72px 0 150px; background: linear-gradient(90deg, #f6f9f8, #f0f6f4 55%, #e3efeb); }
+  :global(html[lang]) .project {
+    padding: 72px 0 190px;
+    background:
+      radial-gradient(ellipse 62% 42% at 74% 82%, rgb(76 171 161 / 20%), rgb(128 190 181 / 9%) 50%, rgb(183 216 207 / 0%)),
+      linear-gradient(90deg, #f6f9f8, #f0f6f4 55%, #e3efeb);
+  }
   /* K-뷰티 섹션은 배경이 달라서 설명을 바꾸기 전 색(#4e5b63)으로 둔다. */
   :global(html[lang]) .project .sectionHeading > p { max-width: none; color: #4e5b63; }
-  :global(html[lang]) .helix { display: none; }
-  :global(html[lang]) .helixMobile {
-    display: block;
-    position: absolute;
-    z-index: -1;
-    left: -40px;
-    top: 117.94px;
-    width: 598.569px;
-    height: 321.007px;
-    pointer-events: none;
-  }
+  /*
+   * 데스크톱 나선(점, 궤도, REJURAN·PHARMARESEARCH 라벨)을 0.5배로 줄여 오른쪽에 붙이고,
+   * 설명 아래 빈 공간(하단 여백 190px)에 놓는다. 설명이 길어져도 아래 기준이라 글자와 겹치지 않는다.
+   * 라벨은 SVG와 함께 줄어드므로 글자 크기를 두 배로 두어 화면에서 데스크톱과 같은 11px로 보이게 한다.
+   * 390px보다 좁으면 나선을 오른쪽으로 밀어 왼쪽 REJURAN 라벨이 화면 왼쪽 20px 안에 남게 한다.
+   */
+  :global(html[lang]) .helix { inset: auto min(0px, calc(100% - 348px)) -28px auto; width: 720px; height: 246px; }
+  :global(html[lang]) .helixLabel { font-size: 22px; letter-spacing: 2.4px; }
 
   /* Capabilities: 시안의 항목 행. 번호는 제목보다 1px 아래, 제목 → 설명 2px. */
   :global(html[lang]) .capabilityRows { display: flex; flex-direction: column; }

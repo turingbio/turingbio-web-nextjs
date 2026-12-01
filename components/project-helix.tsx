@@ -173,15 +173,28 @@ const orbits = [
   { name: 'PHARMARESEARCH · AX', label: [1076, 124], x: 1213.42, y: 156.42, rx: 31.5, ry: 105, marker: [1244.24, 149.87], scale: 4.2, delay: '1500ms', strokeOpacity: .27 },
 ];
 
+/*
+ * The source dots trace a helix of constant radius (62 around y 190), a cylinder on its side.
+ * The orbit rings mark the intended cross-sections: radius 43 at x 339 (REJURAN) and 105 at x 700
+ * (PHARMARESEARCH), so the helix should open like a cone. Each helix dot's distance from the axis,
+ * and its drift along the helix, is scaled to that radius.
+ */
+const AXIS_Y = 190;
+const SOURCE_RADIUS = 62;
+const coneScale = (x: number) => Math.max(0, 43 + (x - 339) * (105 - 43) / (700 - 339)) / SOURCE_RADIUS;
+
 function Dots() {
   return (
     <>
-      {dots.map(([x, y, diameter, opacity, color, fade, zoom, drift], index) => (
+      {dots.map(([x, y, diameter, opacity, color, fade, zoom, drift], index) => {
+        const cx = x + diameter / 2;
+        const k = drift ? coneScale(cx) : 1;
+        return (
         <circle
           key={index}
           className={styles.helixDot}
-          cx={x + diameter / 2}
-          cy={y + diameter / 2}
+          cx={cx}
+          cy={AXIS_Y + (y + diameter / 2 - AXIS_Y) * k}
           r={diameter / 2}
           fill={color}
           style={{
@@ -193,11 +206,12 @@ function Dots() {
             '--zoom-first': zoom?.[1] ?? 1,
             '--zoom-second': zoom?.[2] ?? 1,
             '--drift-phase': `${(drift?.[0] ?? 0) - 7500}ms`,
-            '--drift-first': `${drift?.[1] ?? 0}px`,
-            '--drift-second': `${drift?.[2] ?? 0}px`,
+            '--drift-first': `${(drift?.[1] ?? 0) * k}px`,
+            '--drift-second': `${(drift?.[2] ?? 0) * k}px`,
           } as CSSProperties}
         />
-      ))}
+        );
+      })}
     </>
   );
 }
@@ -233,23 +247,6 @@ export default function ProjectHelix() {
               </g>
             </g>
         ))}
-      </svg>
-      {/* Mobile (Figma: DOT helix / mobile): the same dots at 0.546x, 50% opacity, no orbit labels. */}
-      <svg className={styles.helixMobile} viewBox="0 0 598.569 321.007" aria-hidden="true">
-        <defs>
-          <linearGradient id="project-helix-mobile-fade">
-            <stop stopColor="white" stopOpacity="0" />
-            <stop offset=".2" stopColor="white" />
-            <stop offset=".9" stopColor="white" />
-            <stop offset="1" stopColor="white" stopOpacity=".7" />
-          </linearGradient>
-          <mask id="project-helix-mobile-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="567.84" height="207.48">
-            <rect width="567.84" height="207.48" fill="url(#project-helix-mobile-fade)" />
-          </mask>
-        </defs>
-        <g transform="translate(299.285 160.504) rotate(-12) translate(-283.92 -103.74)" opacity=".5" mask="url(#project-helix-mobile-mask)">
-          <g transform="scale(.546)"><Dots /></g>
-        </g>
       </svg>
     </>
   );
