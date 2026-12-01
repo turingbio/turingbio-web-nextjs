@@ -732,8 +732,9 @@
     font-size: 18px;
     line-height: 22px;
   }
-  :global(html[lang]) .hub { display: grid; grid-template-columns: max-content minmax(0, 188px); justify-content: space-between; grid-template-rows: none; min-height: 0; margin: 0; padding: 18px 16px 16px; border-radius: 0; background: none; }
-  :global(html[lang]) .hub > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; align-items: center; padding: 10px 0; }
+  :global(html[lang]) .hub { display: grid; grid-template-columns: max-content minmax(0, 188px); justify-content: space-between; column-gap: 24px; grid-template-rows: none; min-height: 0; margin: 0; padding: 18px 16px 16px; border-radius: 0; background: none; }
+  /* 열 간격은 부모 격자에 둔다. subgrid에 따로 주면 그 차이만큼 항목 이름 열이 넓어져 설명이 오른쪽으로 밀린다. */
+  :global(html[lang]) .hub > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 normal; align-items: center; padding: 10px 0; }
   :global(html[lang]) .hub > div + div { background: url('/images/crm-divider.svg') 0 -.7px / 100% 1.4px no-repeat; }
   :global(html[lang]) .hub dt { color: #9be3da; font-size: 14px; font-weight: 700; }
   :global(html[lang]) .three { display: flex; flex-direction: column; gap: 24px; margin: 0; }

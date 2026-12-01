@@ -735,7 +735,6 @@
     border-left: 1px solid #b3d3d4;
     background: none;
   }
-  :global(html[lang]) .milestones li:last-child { padding-bottom: 6px; }
   :global(html[lang]) .milestones li::before,
   :global(html[lang]) .milestones li:last-child::before { top: 9px; left: -4px; width: 7px; height: 7px; background: #147b89; box-shadow: none; }
   :global(html[lang]) .historyTimeline[data-entered] li:last-child::before { animation: none; }
@@ -833,7 +832,11 @@
   :global(html[lang]) .footerInfo dt { color: #6a767d; }
   :global(html[lang]) .footerInfo dd { color: #415258; }
   :global(html[lang]) .footerBase { flex-direction: column; flex-wrap: nowrap; gap: 8px; margin-top: 36px; padding-top: 24px; }
+  :global(html[lang]) .footerBase p { line-height: 20px; }
+  /* 시안: 한국어는 Medium(500), 한국어 시작에서 ENGLISH 시작까지 66px. */
   :global(html[lang]) .footerLanguages { margin-inline: -8px 0; }
+  :global(html[lang]) .footerLanguages a[aria-current] { font-weight: 500; }
+  :global(html[lang]) .footerLanguages i { margin-inline: 5px; }
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
