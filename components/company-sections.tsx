@@ -202,7 +202,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <a href={`/${locale}/`} aria-label="TuringBio">
               <Image src="/images/turingbio-logo.webp" alt="TuringBio" width={676} height={132} />
             </a>
-            <p className={styles.eyebrow}>AI TRANSFORMATION PARTNER</p>
           </div>
           <nav aria-label={siteLabels[locale].footerNav}>
             <h2>MENU</h2>

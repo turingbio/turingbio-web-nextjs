@@ -338,8 +338,6 @@
   gap: clamp(1.5rem, 5vw, 4.5rem);
 }
 .footerGrid img { display: block; width: 175px; height: auto; }
-.footerGrid .eyebrow { margin: 20px 0 0; }
-.footerGrid .eyebrow,
 .footerGrid h2 { color: #267881; font: 500 12px/16px "Figma Inter", sans-serif; letter-spacing: 1.44px; }
 .footerGrid h2 { margin: 0 0 1rem; }
 .footerGrid ul { list-style: none; padding: 0; margin: 0; }
@@ -574,11 +572,6 @@
   :global(html[lang]) .capabilityRows li:nth-child(3) .preview { top: -68px; }
   :global(html[lang]) .capabilityRows li:hover .preview { translate: none; }
 
-  :global(html[lang]) .footerGrid .eyebrow {
-    margin: 20px 0 0;
-    font: 500 12px/16px "Figma Inter", sans-serif;
-    letter-spacing: 1.44px;
-  }
   .footerGrid { grid-template-columns: 1fr max-content minmax(0, 555px); gap: clamp(48px, 7.78vw, 112px); }
   .footerGrid nav { align-self: start; font-size: 13px; color: #33424f; }
   .footerGrid h2 { margin-bottom: 22px; }
@@ -825,11 +818,10 @@
   :global(html[lang]) .preview { display: none; }
 
   /* Footer */
-  :global(html[lang]) .footer { padding: 56px 0 98px; color: #415258; }
+  :global(html[lang]) .footer { padding: 56px 0 40px; color: #415258; }
   :global(html[lang]) .footerGrid { display: flex; flex-direction: column; gap: 36px; }
   :global(html[lang]) .footerGrid > div:first-child { display: grid; justify-items: start; gap: 18px; }
   :global(html[lang]) .footerGrid img { width: 150px; }
-  :global(html[lang]) .footerGrid .eyebrow,
   :global(html[lang]) .footerGrid h2 { margin: 0; color: #267881; font: 500 12px/16px "Figma Inter", sans-serif; letter-spacing: 1.44px; }
   :global(html[lang]) .footerGrid h2 { margin-bottom: 14px; }
   :global(html[lang]) .footerGrid ul { display: grid; gap: 11px; }
@@ -839,7 +831,7 @@
   :global(html[lang]) .footerInfo :is(dt, dd) { font: 400 14px/21px "Noto Sans KR", sans-serif; letter-spacing: -.3px; }
   :global(html[lang]) .footerInfo dt { color: #6a767d; }
   :global(html[lang]) .footerInfo dd { color: #415258; }
-  :global(html[lang]) .footerBase { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-top: 36px; padding-top: 24px; }
+  :global(html[lang]) .footerBase { flex-direction: column; flex-wrap: nowrap; gap: 8px; margin-top: 36px; padding-top: 24px; }
   :global(html[lang]) .footerLanguages { margin-inline: -8px 0; }
 }
 
