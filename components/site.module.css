@@ -455,9 +455,9 @@
 
   /* Hero: 데스크톱 신호 필드를 0.57배로 줄여 가운데에 둔다. */
   /*
-   * 히어로는 헤더 밑까지 깔려 헤더를 포함한 높이가 화면 높이와 같다. 화면이 시안(헤더 아래 722px)보다 길면
-   * 본문과 키워드 무대 사이가 벌어지고, 키워드 아래 여백은 그대로 둔다. 짧으면 내용 높이만큼 늘어난다.
-   * 시안 좌표는 헤더 아래가 기준이라, 위쪽 여백과 배경 위치에 헤더 높이를 더한다.
+   * 히어로는 헤더 밑까지 깔려 헤더를 포함한 높이가 화면 높이와 같다. 시안 좌표(722px)도 헤더를 포함한 맨 위가 기준이다.
+   * 화면이 722px보다 길면 본문과 키워드 무대 사이가 벌어지고, 키워드 아래 여백은 그대로 둔다.
+   * 화면이 722px보다 짧으면 내용 높이(722px)만큼 늘어난다.
    */
   :global(html[lang]) .hero {
     display: flex;
@@ -466,11 +466,11 @@
     height: auto;
     min-height: 100svh;
     margin-top: calc(-1 * var(--header-height));
-    padding: calc(92px + var(--header-height)) 20px 45px;
+    padding: 125px 20px 45px;
     text-align: left;
     background:
-      url('/images/hero-ambient-jade.svg') -107px calc(-127px + var(--header-height)) / 348.44px 338.52px no-repeat,
-      url('/images/hero-ambient-peach.svg') right -27.8px top calc(321.75px + var(--header-height)) / 160.05px 135.85px no-repeat,
+      url('/images/hero-ambient-jade.svg') -107px -127px / 348.44px 338.52px no-repeat,
+      url('/images/hero-ambient-peach.svg') right -27.8px top 321.75px / 160.05px 135.85px no-repeat,
       #fdfcfc;
   }
   :global(html[lang]) .hero::before,
@@ -483,7 +483,7 @@
   }
   :global(html[lang]) .hero::before {
     left: -128.29px;
-    top: calc(-136.15px + var(--header-height));
+    top: -136.15px;
     width: 452.257px;
     height: 362.894px;
     background-image: url('/images/hero-ambient-teal.svg');
@@ -491,7 +491,7 @@
   }
   :global(html[lang]) .hero::after {
     right: -116.04px;
-    top: calc(-210.04px + var(--header-height));
+    top: -210.04px;
     width: 280.28px;
     height: 325px;
     background-image: url('/images/hero-ambient-lilac.svg');
@@ -558,8 +558,11 @@
     transform-origin: center;
     transform: scaleX(var(--signal-sx, 1));
   }
-  /* 시안의 본문 영역 높이(423px). 본문이 짧아도 키워드 무대가 515px보다 위로 올라오지 않는다. */
-  :global(html[lang]) .heroCopy { display: grid; align-content: start; gap: 24px; max-width: 620px; min-height: 423px; }
+  /*
+   * 시안의 본문 영역(위에서 125px, 높이 403px). 키워드 무대는 본문 끝보다 13px 위(515px)에서 시작한다.
+   * 무대 위쪽 13px에는 배경 신호선만 있어 본문과 겹쳐도 된다. 본문이 길어지면 무대도 함께 내려간다.
+   */
+  :global(html[lang]) .heroCopy { display: grid; align-content: start; max-width: 620px; min-height: 403px; margin-bottom: -13px; }
   :global(html[lang]) .heroCopy > .heroEyebrow {
     display: block;
     margin: 0;
@@ -569,13 +572,14 @@
   }
   :global(html[lang]) .hero h1 {
     color: #8a8b92;
+    margin: 4px 0 0;
     font: 500 40px/54px "Noto Sans KR", "Malgun Gothic", sans-serif;
     letter-spacing: -1.8px;
   }
   :global(html[lang]) .hero h1 strong { color: #151820; }
   :global(html[lang]) .heroCopy > p:not(.heroEyebrow) {
     max-width: none;
-    margin: 8px 0 0;
+    margin: 32px 0 0;
     color: #5a6772;
     font: 400 16px/1.55 "Noto Sans KR", sans-serif;
     letter-spacing: -.3px;
