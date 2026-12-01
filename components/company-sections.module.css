@@ -616,6 +616,8 @@
 
 @media (max-width: 1023.98px) {
   :global(html[lang]) .section { padding-block: 72px; }
+  /* 연혁·WHAT WE BUILD NEXT 섹션은 아래 여백만 48px로 줄인다. */
+  :global(html[lang]) :is(.history, .capabilities) { padding-bottom: 48px; }
   :global(html[lang]) .section > :global(.container) { display: flex; flex-direction: column; gap: 28px; }
   :global(html[lang]) .sectionHeading { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 0; }
   :global(html[lang]) .sectionHeading > div { display: contents; }
@@ -744,7 +746,8 @@
   :global(html[lang]) .milestones h3 + p { margin-top: -4px; }
 
   /* Method */
-  :global(html[lang]) .method { padding-block: 48px; }
+  /* 제목은 다른 섹션처럼 위에서 72px에 둔다. */
+  :global(html[lang]) .method { padding-block: 72px 48px; }
   :global(html[lang]) .method > :global(.container) { gap: 24px; }
   :global(html[lang]) .steps { display: none; }
   :global(html[lang]) .steps li,
