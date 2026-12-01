@@ -631,6 +631,9 @@
     white-space: pre-line;
   }
   :global(html[lang]) .sectionHeading > p { color: #5a6772; font: 400 15px/26px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  /* Origin 이하 섹션 머리말: 시안의 heading(M) 컴포넌트(light)와 같은 값. */
+  :global(html[lang]) .section .eyebrow { color: #147b89; letter-spacing: 1.5px; }
+  :global(html[lang]) .section .sectionHeading h2 { color: #263744; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
 
   /* Company: 디스시플린 문구는 화면에서 빼고 이미지 안 라벨로만 보여 준다. */
   :global(html[lang]) .company { padding-block: 64px; background: linear-gradient(113.4deg, #edf7f8 14.099%, #f6f0f5 76.567%); }
@@ -762,9 +765,6 @@
 
   /* Project */
   :global(html[lang]) .project { padding: 72px 0 150px; background: linear-gradient(90deg, #f6f9f8, #f0f6f4 55%, #e3efeb); }
-  :global(html[lang]) .project .sectionHeading { gap: 16px; }
-  :global(html[lang]) .project .eyebrow { letter-spacing: 1.5px; }
-  :global(html[lang]) .project .sectionHeading h2 { font-size: 28px; line-height: 40px; }
   /* K-뷰티 섹션은 배경이 달라서 설명을 바꾸기 전 색(#4e5b63)으로 둔다. */
   :global(html[lang]) .project .sectionHeading > p { max-width: none; color: #4e5b63; }
   :global(html[lang]) .helix { display: none; }
