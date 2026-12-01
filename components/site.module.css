@@ -628,8 +628,9 @@
 
   /* CRM · RAG · Governance 공통 머리말 */
   :global(html[lang]) :is(.crm, .rag, .governance) { padding-block: 72px; }
-  :global(html[lang]) .crm { padding-bottom: 68px; }
-  :global(html[lang]) .crm > div { display: flex; flex-direction: column; gap: 36px; }
+  /* 시안: 머리말 → 도식 36px, 도식 → 아래 세 항목 32px. */
+  :global(html[lang]) .crm > div { display: flex; flex-direction: column; gap: 32px; }
+  :global(html[lang]) .crm .sectionHeading { margin-bottom: 4px; }
   :global(html[lang]) :is(.rag, .governance) > div { display: flex; flex-direction: column; gap: 32px; }
   :global(html[lang]) .sectionHeading { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 0; }
   :global(html[lang]) .sectionHeading > div { display: contents; }
