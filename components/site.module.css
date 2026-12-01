@@ -185,10 +185,10 @@
   :global(html[lang]) .heroCopy { max-width: none; padding-top: calc(205px + var(--header-height)); }
   :global(html[lang]) .heroCopy > .heroEyebrow {
     display: block;
-    margin: 0 auto 38px;
+    margin: 0 auto 36px;
     color: #087c96;
     font-family: "Figma Inter", sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
     letter-spacing: -.52px;
   }
