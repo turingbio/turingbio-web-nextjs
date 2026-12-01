@@ -3,6 +3,7 @@ import { getCopy, siteLabels, type Locale } from './site-copy';
 import Link from 'next/link';
 import Entrance from './entrance';
 import ProjectHelix from './project-helix';
+import ProductCarousel from './product-carousel';
 import styles from './company-sections.module.css';
 
 const links = ['crm', 'company', 'project', 'capabilities'];
@@ -70,7 +71,8 @@ function Origin({ locale }: { locale: Locale }) {
     <section className={styles.section} aria-labelledby="origin-title">
       <div className="container">
         <SectionHeading id="origin-title" eyebrow="ORIGIN TECHNOLOGY" title={origin[0]} body={origin[1]} />
-        <div className={styles.products}>
+        <ProductCarousel titles={products.map((product, index) => index === 0 ? 'DTx' : product.title)}
+          label={locale === 'ko' ? '제품 및 서비스' : 'Products and services'}>
           {products.map(({ title, subtitle, body, tags }, index) => (
             <article className={styles.product} key={title} data-reveal="">
               <span className={styles.cardIndex}>{['DIGITAL THERAPEUTICS', 'COUNSELING PLATFORM', 'CONVERSATIONAL AI'][index]}</span>
@@ -80,7 +82,7 @@ function Origin({ locale }: { locale: Locale }) {
               <ul className={styles.tags}>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
             </article>
           ))}
-        </div>
+        </ProductCarousel>
       </div>
     </section>
   );
