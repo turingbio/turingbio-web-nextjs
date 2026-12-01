@@ -15,6 +15,7 @@
 .languages a {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 44px; min-height: 44px; padding-inline: 8px; color: #52626a;
+  -webkit-tap-highlight-color: transparent;
 }
 .languages a:hover { color: #152031; }
 .languages a[aria-current] { color: #152031; font-weight: 700; }
@@ -436,7 +437,9 @@
     align-items: center;
     min-height: 82px;
     border-bottom: 1px solid #dddfd9;
-    font-size: 24px;
+    font: 500 23px/34px "Noto Sans KR", sans-serif;
+    letter-spacing: -1px;
+    color: #263744;
   }
   :global(html[lang]) .toggle {
     display: grid;
@@ -446,12 +449,24 @@
     padding: 12px 10px;
     border: 0;
     background: none;
+    -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
-  :global(html[lang]) .toggle span { width: 22px; height: 2px; border-radius: 1px; background: #172323; }
+  :global(html[lang]) .toggle span {
+    width: 22px;
+    height: 2px;
+    border-radius: 1px;
+    background: #172323;
+    transform-origin: center;
+    transition: transform 280ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+  }
   :global(html[lang]) .toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
-  :global(html[lang]) .toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  :global(html[lang]) .toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0); }
   :global(html[lang]) .toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[lang]) .toggle span { transition: none; }
+  }
 
   /* Hero: 데스크톱 신호 필드를 0.57배로 줄여 가운데에 둔다. */
   /*

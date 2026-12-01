@@ -369,6 +369,7 @@
 .footerLanguages a {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding-inline: 8px; color: #526171; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .footerLanguages a:hover { color: #152436; }
 .footerLanguages a[aria-current] { color: #152436; font-weight: 600; }
