@@ -689,7 +689,7 @@
   :global(html[lang]) .ragPanel h3 { color: #f4fafc; font: 500 23px/34px "Noto Sans KR", sans-serif; letter-spacing: -1px; white-space: pre-line; }
   :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 14px/30px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) .ragPanelSequence { display: block; margin: 0; color: #74d7db; font: 400 14px/21px "Figma Inter", sans-serif; letter-spacing: .5px; white-space: pre-wrap; }
-  :global(html[lang]) .stages { gap: 23px; }
+  :global(html[lang]) .stages { gap: 20px; }
   :global(html[lang]) .stages article { display: grid; gap: 4px; padding: 18px 0 0; border: 0; }
   :global(html[lang]) .stages h3 { color: #147b89; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
   :global(html[lang]) .stages p { margin: 0; color: #657481; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
