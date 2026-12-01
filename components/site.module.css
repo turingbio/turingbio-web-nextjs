@@ -131,7 +131,29 @@
 .ragArt { position: relative; min-height: 260px; }
 .ragArt img { object-fit: cover; }
 .stages h3 { color: #087b86; }
-.crmMark { color: inherit; background: none; }
+/*
+ * CRM 설명 첫 구절의 형광펜 획. 시안의 획(#bbc5c4→#8dfaec, overlay 합성)을 어두운 배경 위에서 합성한 결과 색으로 직접 칠한다.
+ * mix-blend-mode를 쓰면 등장 효과가 도는 동안 제목 묶음이 따로 합성되어 획이 밝은 민트로 보였다가 바뀐다.
+ * 배경 세 겹: 맨 아래 획(앞 2px 띄움), 그 위에 글씨 색과 획에 겹친 부분의 밝아진 글씨 색(둘 다 글자 모양으로 자름).
+ * 구절이 두 줄로 나뉘어도 줄마다 획을 긋도록 box-decoration-break: clone을 쓴다.
+ * 자간이 음수라 마지막 글자가 상자 밖으로 넘쳐 잘리므로, 오른쪽을 3px 넓히고 같은 만큼 바깥 여백으로 되돌린다.
+ * 데스크톱 값(글씨 20px, 획 18px)이 기본이고, 모바일은 획 두께와 획 색만 바꾼다.
+ */
+.crmMark {
+  --mark-height: 18px;
+  --mark-under: linear-gradient(90deg, #2d4661, #2b4d6c 33%, #285777 67%, #266082);
+  color: transparent;
+  background:
+    linear-gradient(90deg, #d4e2e8, #cbebed 34%, #c1f4f3 67%, #b7fcf8) center / 100% var(--mark-height) no-repeat,
+    linear-gradient(#afbfce, #afbfce),
+    var(--mark-under) 2px center / calc(100% - 5px) var(--mark-height) no-repeat;
+  -webkit-background-clip: text, text, border-box;
+  background-clip: text, text, border-box;
+  padding-right: 3px;
+  margin-right: -3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .governanceGrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: 0; }
 .governanceGrid article { padding: 23px; background: #ffffff0a; border: 1px solid #ffffff16; border-radius: 10px; }
 @media (hover: hover) and (pointer: fine) {
@@ -671,20 +693,11 @@
   :global(html[lang]) :is(.crm, .governance) .sectionHeading > p { color: #afbfce; }
   :global(html[lang]) .rag .sectionHeading > p { color: #5a6772; }
   :global(html[lang]) :is(.crm, .rag, .governance) .sectionHeading > p { font-size: 15px; }
-  /* CRM 설명은 첫 줄에서만 줄을 바꾸고, 첫 구절에 형광펜 획을 정적으로 깐다. */
+  /* CRM 설명은 첫 줄에서만 줄을 바꾼다. 형광펜 획은 글씨(15px)에 맞춰 14px로 긋고, 모바일 배경 위에서 합성한 색을 쓴다. */
   :global(html[lang]) .crm .sectionHeading > p > span:first-child { display: block; }
-  :global(html[lang]) .crmMark { position: relative; }
-  :global(html[lang]) .crmMark::after {
-    content: '';
-    position: absolute;
-    left: 2px;
-    right: 0;
-    top: 50%;
-    height: 14px;
-    background: linear-gradient(90deg, #bbc5c4, #8dfaec);
-    mix-blend-mode: overlay;
-    transform: translateY(-50%) rotate(-.45deg);
-    pointer-events: none;
+  :global(html[lang]) .crmMark {
+    --mark-height: 14px;
+    --mark-under: linear-gradient(90deg, #1c2531, #1e3140 33%, #1d3c50 67%, #1e4c66);
   }
 
   /* CRM 도식: 소스 → 통합 고객 맥락 → 활용을 세로로 잇는다. */
