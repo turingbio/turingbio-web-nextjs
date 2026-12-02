@@ -1,26 +1,39 @@
+import { Fragment, type ReactNode } from 'react';
 import Image from 'next/image';
 import { getCopy, siteLabels, type Locale } from './site-copy';
 import Header from './header';
 import CompanySections, { SiteFooter } from './company-sections';
 import SignalField from './signal-field';
+import CrmGlowSync from './crm-glow-sync';
 import Entrance from './entrance';
 import Reveal from './reveal';
+import SignalAspect from './signal-aspect';
 import styles from './site.module.css';
 
 const credentialLabels = ['GROUP', 'VENTURE', 'AI PATENT', 'CERTIFICATION', 'GLOBAL R&D'];
-const trustLabels = ['MINIMIZE', 'ACCESS CONTROL', 'PSEUDONYMIZE', 'GROUNDED AI'];
+const governanceLabels = ['DATA PRIVACY', 'LEAST PRIVILEGE', 'HUMAN-IN-THE-LOOP', 'AUDIT TRAIL'];
+const pharmaResearch = {
+  ko: { name: '파마리서치', width: 4000, height: 729 },
+  en: { name: 'PharmaResearch', width: 4000, height: 420 },
+};
 
-function Pairs({ entries, labels, reveal }: { entries: string[]; labels?: string[]; reveal?: boolean }) {
+// dividerClassName: a separate element between items, so it does not rise with the next item's reveal.
+function Pairs({ entries, labels, reveal, dividerClassName, firstTitle }: {
+  entries: string[]; labels?: string[]; reveal?: boolean; dividerClassName?: string; firstTitle?: ReactNode;
+}) {
   return entries.filter((_, index) => index % 2 === 0).map((title, index) => (
-    <article key={title} data-reveal={reveal ? '' : undefined}>
-      {labels && <p className={styles.credentialLabel}>{labels[index]}</p>}
-      <h3>{title}</h3><p>{entries[index * 2 + 1]}</p>
-    </article>
+    <Fragment key={title}>
+      {dividerClassName && index > 0 && <i className={dividerClassName} aria-hidden="true" />}
+      <article data-reveal={reveal ? '' : undefined}>
+        {labels && <p className={styles.credentialLabel}>{labels[index]}</p>}
+        <h3>{index === 0 ? firstTitle ?? title : title}</h3><p>{entries[index * 2 + 1]}</p>
+      </article>
+    </Fragment>
   ));
 }
 
 function SectionHeading({ id, label, title, description }: {
-  id: string; label: string; title: string; description: string;
+  id: string; label: string; title: string; description: ReactNode;
 }) {
   return (
     <div className={styles.sectionHeading} data-reveal="">
@@ -40,44 +53,88 @@ export default function Site({ locale }: { locale: Locale }) {
     );
   };
   const hero = read('Hero', true);
+  const credentials = read('Credentials');
+  const affiliate = pharmaResearch[locale];
   const crm = read('CRM', true);
+  // Each line is a span so mobile can keep only the first break; the phrase gets a highlighter stroke.
+  const crmDescription = crm[1].split('\n').map((line, index) => {
+    const [before, after] = line.split(labels.crmHighlight);
+    return (
+      <Fragment key={index}>
+        {index > 0 && '\n'}
+        <span>{after === undefined ? line : <>{before}<mark className={styles.crmMark}>{labels.crmHighlight}</mark>{after}</>}</span>
+      </Fragment>
+    );
+  });
   const rag = read('RAG', true);
-  const trust = read('Trust', true);
+  const governance = read('Governance', true);
 
   return (
     <>
       <Header locale={locale} labels={read('Header')} navigationLabel={labels.mainNav} openLabel={labels.menuOpen} closeLabel={labels.menuClose} />
       <main>
-        <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.heroLines} aria-hidden="true" />
-          <div className={styles.heroCopy}>
-            <p className={styles.heroEyebrow}>AI TRANSFORMATION PARTNER</p>
-            <h1 id="hero-title">{emphasize(hero[0])}<br />{emphasize(hero[1])}</h1>
-            <p>{hero[2]}</p>
-          </div>
-          <SignalField hero className={styles.heroSignals} />
-          <ul className={styles.signatures} aria-label={labels.technologies}>
-            <li>CUSTOMER DATA PLATFORM</li><li>GENERATIVE AI · RAG</li><li>PREDICTIVE ANALYTICS</li><li>CUSTOMER OPERATIONS</li>
-          </ul>
-        </section>
-        <section className={styles.credentials} aria-label={labels.credentials}>
-          <div className="container"><Pairs entries={read('Credentials')} labels={credentialLabels} reveal /></div>
-        </section>
+        <div className={styles.heroIntro}>
+          <section className={styles.hero} aria-labelledby="hero-title">
+            <div className={styles.heroCopy}>
+              <h1 id="hero-title">
+                <span>{emphasize(hero[0])}</span>{' '}
+                <span>{emphasize(hero[1])}</span>
+              </h1>
+              <p>{hero[2].split('\n').map((line, index) => <Fragment key={index}>{index > 0 && '\n'}<span>{line}</span></Fragment>)}</p>
+            </div>
+            <div className={styles.heroBackdrop} aria-hidden="true" />
+            <ul className={styles.signatures} aria-label={labels.technologies}>
+              {labels.heroSignatures.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+          <section className={styles.credentials} aria-label={labels.credentials}>
+            <div className="container">
+              <Pairs entries={credentials} labels={credentialLabels} reveal dividerClassName={styles.credentialDivider} firstTitle={
+                <span className={styles.affiliateTitle}>
+                  <Image
+                    src={`/images/PharmaResearch-CI/PharmaResearch-CI-${locale}.png`}
+                    alt={affiliate.name}
+                    width={affiliate.width}
+                    height={affiliate.height}
+                    sizes={locale === 'ko' ? '121px' : '176px'}
+                    loading="eager"
+                  />
+                  {' '}{credentials[0].replace(affiliate.name, '').trimStart()}
+                </span>
+              } />
+            </div>
+          </section>
+        </div>
         <section id="crm" className={styles.crm} aria-labelledby="crm-title">
           <div className="container">
-            <SectionHeading id="crm" label="CRM  /  CUSTOMER DATA PLATFORM" title={crm[0]} description={crm[1]} />
+            <SectionHeading id="crm" label="CRM  /  CUSTOMER DATA PLATFORM" title={crm[0]} description={crmDescription} />
             <div className={styles.diagram}>
-              <SignalField className={styles.diagramSignals} />
-              <div className={`${styles.endpoints} ${styles.inputs}`} data-reveal=""><Pairs entries={crm.slice(2, 8)} /></div>
-              <div className={styles.connector} aria-hidden="true" />
-              <div className={styles.hub} data-reveal="">
-                <h3>{crm[8]}</h3>
-                <Pairs entries={crm.slice(9, 15)} />
+              <h3 className={styles.inputsLabel}>{crm[2]}</h3>
+              <ul className={styles.inputs}>
+                {[crm[7], crm[3], crm[5]].map(source => <li key={source}>{source}</li>)}
+              </ul>
+              <span className={styles.inputConnector} aria-hidden="true">
+                <SignalField side="left" className={styles.connectorSignals} />
+              </span>
+              {/* Desktop: display: contents. Mobile: one card holding the label and the rows. */}
+              <div className={styles.hubCard}>
+                <h3 className={styles.hubLabel}>{crm[9]}</h3>
+                <dl className={styles.hub}>
+                  {[10, 12, 14].map(index => (
+                    <div key={crm[index]}><dt>{crm[index]}</dt><dd>{crm[index + 1]}</dd></div>
+                  ))}
+                </dl>
               </div>
-              <div className={styles.connector} aria-hidden="true" />
-              <div className={`${styles.endpoints} ${styles.outputs}`} data-reveal=""><Pairs entries={crm.slice(15, 21)} /></div>
+              <span className={styles.outputConnector} aria-hidden="true">
+                <SignalField side="right" className={styles.connectorSignals} />
+              </span>
+              <h3 className={styles.outputsLabel}>{crm[16]}</h3>
+              <ul className={styles.outputs}>
+                {[crm[17], crm[19], crm[21]].map(use => <li key={use}>{use}</li>)}
+              </ul>
+              <CrmGlowSync />
             </div>
-            <div className={styles.three}><Pairs entries={crm.slice(21)} reveal /></div>
+            <div className={styles.three}><Pairs entries={crm.slice(23)} reveal /></div>
           </div>
         </section>
         <section id="rag" className={styles.rag} aria-labelledby="rag-title">
@@ -90,17 +147,17 @@ export default function Site({ locale }: { locale: Locale }) {
             <div className={`${styles.three} ${styles.stages}`}><Pairs entries={rag.slice(4)} reveal /></div>
           </div>
         </section>
-        <section className={styles.trust} aria-labelledby="trust-title">
+        <section className={styles.governance} aria-labelledby="governance-title">
           <div className="container">
-            <SectionHeading id="trust" label="TRUST & SECURITY" title={trust[0]} description={trust[1]} />
-            <div className={styles.trustGrid}>
-              {trustLabels.map((label, index) => (
+            <SectionHeading id="governance" label="AI GOVERNANCE & SECURITY" title={governance[0]} description={governance[1]} />
+            <div className={styles.governanceGrid}>
+              {governanceLabels.map((label, index) => (
                 <article key={label} data-reveal="">
-                  <div className={styles.trustMeta} aria-hidden="true">
+                  <div className={styles.governanceMeta} aria-hidden="true">
                     <span>{`0${index + 1}`}</span><span>{label}</span>
                   </div>
-                  <h3>{trust[2 + index * 2]}</h3>
-                  <p>{trust[3 + index * 2]}</p>
+                  <h3>{governance[2 + index * 2]}</h3>
+                  <p>{governance[3 + index * 2]}</p>
                 </article>
               ))}
             </div>
@@ -110,6 +167,7 @@ export default function Site({ locale }: { locale: Locale }) {
       </main>
       <SiteFooter locale={locale} />
       <Reveal />
+      <SignalAspect />
     </>
   );
 }

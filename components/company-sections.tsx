@@ -1,8 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { getCopy, siteLabels, type Locale } from './site-copy';
+import Link from 'next/link';
 import Entrance from './entrance';
-import ProjectHelix from './project-helix';
+import ProjectSection from './project-section';
+import ProductCarousel from './product-carousel';
+import MethodProcess from './method-process';
 import styles from './company-sections.module.css';
 
 const links = ['crm', 'company', 'project', 'capabilities'];
@@ -40,8 +42,19 @@ function Company({ locale }: { locale: Locale }) {
         </div>
         <div className={styles.companyArt} aria-hidden="true" data-reveal="">
           {['default', 'evidence', 'privacy'].map(state => (
-            <Image key={state} src={`/images/company-visual-${state}.webp`} alt="" fill sizes="(max-width: 760px) 100vw, 46vw" />
+            <Image key={state} src={`/images/company-visual-${state}.webp`} alt="" fill sizes="(max-width: 1023px) 100vw, 46vw" />
           ))}
+          {/* Mobile: the evidence and privacy images rotate with these labels. */}
+          <div className={styles.slideCaptions}>
+            {disciplines.map((label, index) => (
+              <div key={label} className={styles.slideCaption}>
+                <span className={styles.slideLabel}>{label}</span>
+                <span className={styles.slideIndicator}>
+                  {disciplines.map((other, dot) => <i key={other} data-active={dot === index ? '' : undefined} />)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -59,7 +72,8 @@ function Origin({ locale }: { locale: Locale }) {
     <section className={styles.section} aria-labelledby="origin-title">
       <div className="container">
         <SectionHeading id="origin-title" eyebrow="ORIGIN TECHNOLOGY" title={origin[0]} body={origin[1]} />
-        <div className={styles.products}>
+        <ProductCarousel titles={products.map((product, index) => index === 0 ? 'DTx' : product.title)}
+          label={locale === 'ko' ? '제품 및 서비스' : 'Products and services'}>
           {products.map(({ title, subtitle, body, tags }, index) => (
             <article className={styles.product} key={title} data-reveal="">
               <span className={styles.cardIndex}>{['DIGITAL THERAPEUTICS', 'COUNSELING PLATFORM', 'CONVERSATIONAL AI'][index]}</span>
@@ -69,7 +83,7 @@ function Origin({ locale }: { locale: Locale }) {
               <ul className={styles.tags}>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
             </article>
           ))}
-        </div>
+        </ProductCarousel>
       </div>
     </section>
   );
@@ -98,17 +112,17 @@ function History({ locale }: { locale: Locale }) {
         <Entrance className={styles.historyHeading}>
           <SectionHeading id="history-title" eyebrow="HISTORY" title={history[0]} body={history[1]} reveal={false} />
         </Entrance>
-        <Entrance className={styles.historyTimeline}>
+        <div className={styles.historyTimeline}>
           <ol className={styles.milestones}>
             {milestones.map(({ date, title, description }) => (
-              <li key={date}>
+              <li key={date} data-reveal="">
                 <time dateTime={date.replace('.', '-')}>{date}</time>
                 <h3>{title}</h3>
                 {description && <p>{description}</p>}
               </li>
             ))}
           </ol>
-        </Entrance>
+        </div>
       </div>
     </section>
   );
@@ -117,7 +131,7 @@ function History({ locale }: { locale: Locale }) {
 function Method({ locale }: { locale: Locale }) {
   const method = getCopy('Method', locale, true);
   return (
-    <section className={styles.section} aria-labelledby="method-title">
+    <section className={`${styles.section} ${styles.method}`} aria-labelledby="method-title">
       <div className="container">
         <SectionHeading id="method-title" eyebrow="HOW WE WORK" title={method[0]} body={method[1]} />
         <ol className={styles.steps}>
@@ -130,6 +144,7 @@ function Method({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
+        <MethodProcess locale={locale} steps={[2, 4, 6, 8].map(index => ({ title: method[index], body: method[index + 1] }))} />
         <div className={styles.areaStrip} data-reveal="">
           <span className={styles.stepLabel} lang="en">BUSINESS AREAS</span>
           <ul className={styles.areas}>
@@ -143,14 +158,7 @@ function Method({ locale }: { locale: Locale }) {
 
 function Project({ locale }: { locale: Locale }) {
   const [title, body] = getCopy('Project', locale, true);
-  return (
-    <section id="project" className={`${styles.section} ${styles.project}`} aria-labelledby="project-title">
-      <Entrance className={`container ${styles.projectEntrance}`}>
-        <SectionHeading id="project-title" eyebrow="FLAGSHIP PROJECT  /  K-BEAUTY AX" title={title} body={body} reveal={false} />
-      </Entrance>
-      <ProjectHelix />
-    </section>
-  );
+  return <ProjectSection title={title} body={body} />;
 }
 
 function Capabilities({ locale }: { locale: Locale }) {
@@ -189,7 +197,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <a href={`/${locale}/`} aria-label="TuringBio">
               <Image src="/images/turingbio-logo.webp" alt="TuringBio" width={676} height={132} />
             </a>
-            <p className={styles.eyebrow}>AI TRANSFORMATION PARTNER</p>
           </div>
           <nav aria-label={siteLabels[locale].footerNav}>
             <h2>MENU</h2>
@@ -209,10 +216,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
         <div className={styles.footerBase}>
           <p>© 2026 TuringBio, Inc. All rights reserved.</p>
-          <nav aria-label={siteLabels[locale].languageNav}>
-            <Link href="/ko/" hrefLang="ko" lang="ko" aria-current={locale === 'ko' ? 'page' : undefined}>한국어</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/en/" hrefLang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}>English</Link>
+          <nav className={styles.footerLanguages} aria-label={siteLabels[locale].languageNav}>
+            {(['ko', 'en'] as const).map((language, index) => (
+              <span key={language}>
+                {index > 0 && <i aria-hidden="true" />}
+                <Link href={`/${language}/`} hrefLang={language} lang={language === 'ko' ? 'ko' : undefined}
+                  aria-current={language === locale ? 'page' : undefined}>{language === 'ko' ? '한국어' : 'ENGLISH'}</Link>
+              </span>
+            ))}
           </nav>
         </div>
       </div>

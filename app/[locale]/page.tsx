@@ -2,6 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Site from '@/components/site';
 import { siteLabels } from '@/components/site-copy';
+import {
+  DEFAULT_LOCALE,
+  OG_IMAGE_PATH,
+  SITE_URL,
+  buildStructuredData,
+  serializeJsonLd,
+} from '@/components/seo';
 
 type LocalePageProps = {
   params: Promise<{ locale: string }>;
@@ -15,24 +22,35 @@ export async function generateMetadata({
   const { siteTitle: title, siteDescription: description } = siteLabels[locale];
   const ko = locale === 'ko';
   const url = `/${locale}/`;
+  const images = [
+    { url: OG_IMAGE_PATH, width: 1200, height: 630, alt: 'TURINGBIO Inc. – AI Transformation Partner' },
+  ];
 
   return {
-    metadataBase: new URL('https://www.turingbio.com'),
-    title,
+    metadataBase: new URL(SITE_URL),
+    title: { absolute: title },
     description,
+    applicationName: 'TURINGBIO Inc.',
+    robots: { index: true, follow: true },
     alternates: {
       canonical: url,
-      languages: { ko: '/ko/', en: '/en/', 'x-default': '/ko/' },
+      languages: { ko: '/ko/', en: '/en/', 'x-default': `/${DEFAULT_LOCALE}/` },
     },
     openGraph: {
       type: 'website',
       title,
       description,
       url,
-      siteName: 'TuringBio',
-      images: [{ url: '/images/turingbio-logo.webp', alt: 'TuringBio' }],
+      siteName: 'TURINGBIO Inc.',
+      images,
       locale: ko ? 'ko_KR' : 'en_US',
       alternateLocale: ko ? 'en_US' : 'ko_KR',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images,
     },
   };
 }
@@ -40,6 +58,15 @@ export async function generateMetadata({
 export default async function LocalePage({ params }: LocalePageProps) {
   const { locale } = await params;
   if (locale !== 'ko' && locale !== 'en') notFound();
+  const structuredData = buildStructuredData(locale, siteLabels[locale].siteDescription);
 
-  return <Site locale={locale} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
+      <Site locale={locale} />
+    </>
+  );
 }

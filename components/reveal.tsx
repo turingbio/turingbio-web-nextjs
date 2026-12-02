@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-// Adds data-entered to every [data-reveal] element as it scrolls into view.
+// Replays each reveal whenever the element returns to the viewport.
 // html[data-motion] gates the hidden start state, so the page stays readable
 // when this never runs or when the reader asked for reduced motion.
 export default function Reveal() {
@@ -22,11 +22,13 @@ export default function Reveal() {
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        (entry.target as HTMLElement).dataset.entered = '';
-        observer.unobserve(entry.target);
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).dataset.entered = '';
+        } else {
+          delete (entry.target as HTMLElement).dataset.entered;
+        }
       }
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    }, { threshold: 0 });
 
     for (const item of items) observer.observe(item);
     return () => observer.disconnect();

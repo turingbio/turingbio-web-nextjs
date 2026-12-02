@@ -1,1 +1,47 @@
 / /ko/ 302
+
+# Old WordPress site -> Korean home, permanently.
+/wp-sitemap.xml /sitemap.xml 301
+/wp-sitemap* /sitemap.xml 301
+/feed /ko/ 301
+/feed/* /ko/ 301
+/comments/feed/* /ko/ 301
+
+/about-us /ko/ 301
+/about-us/* /ko/ 301
+/company-history /ko/ 301
+/company-history/* /ko/ 301
+/our-team /ko/ 301
+/our-team/* /ko/ 301
+/our-services /ko/ 301
+/our-services/* /ko/ 301
+/solutions /ko/ 301
+/solutions/* /ko/ 301
+/contacts /ko/ 301
+/contacts/* /ko/ 301
+/news /ko/ 301
+/news/* /ko/ 301
+/faq /ko/ 301
+/faq/* /ko/ 301
+/privacy-policy /ko/ 301
+/privacy-policy/* /ko/ 301
+
+/service/* /ko/ 301
+/research/* /ko/ 301
+/team/* /ko/ 301
+/team-group/* /ko/ 301
+/timeline/* /ko/ 301
+/category/* /ko/ 301
+/author/* /ko/ 301
+/2021/* /ko/ 301
+
+# Theme demo pages left on the old site
+/homepage-3/* /ko/ 301
+/homepage-4/* /ko/ 301
+/research-style-1/* /ko/ 301
+/research-style-2/* /ko/ 301
+/research-style-3/* /ko/ 301
+/blog-left-image/* /ko/ 301
+/elements/* /ko/ 301
+/test-page/* /ko/ 301
+/draft/* /ko/ 301
