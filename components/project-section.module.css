@@ -17,12 +17,12 @@
 .glass, .surface { position: absolute; top: 60px; right: 4.444%; width: 38.611%; height: 372px; }
 .glass { background: #47a61d85; mix-blend-mode: multiply; }
 .surface { border: 1px solid #ffffff60; background: linear-gradient(90deg, #e6f3d97a, #e6f3d91a); }
-.pharma, .rejuran { position: absolute; mix-blend-mode: screen; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; white-space: nowrap; }
+.pharma, .rejuran { position: absolute; mix-blend-mode: screen; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; white-space: nowrap; width: 190px; height: 20px; }
 .pharma { top: 28px; right: 14.6%; color: #b6ff38; }
-.rejuran { top: 424px; left: 48.05%; color: #39f5cd; }
-.pharma span, .rejuran span { display: inline-block; }
-.pharma span { transform: translate(-21px, 5px); }
-.rejuran span { transform: translate(10px, -7px); }
+.rejuran { top: 424px; left: 48.05%; width: 126.68px; color: #39f5cd; }
+.pharma span, .rejuran span { position: absolute; display: block; }
+.pharma span { left: calc(100% - 10px); top: 10px; }
+.rejuran span { left: calc(100% - 3px); top: -10px; transform: translateX(-100%); }
 .pharma svg, .rejuran svg { position: absolute; width: 60px; height: 72px; overflow: visible; }
 .pharma svg { top: 20px; right: 17px; }
 .rejuran svg { bottom: 22px; right: -66px; rotate: 180deg; }
@@ -41,10 +41,12 @@
   .visual { position: relative; inset: auto; height: 380px; }
   .glass, .surface { top: 90px; right: 24px; left: 48px; width: auto; height: 220px; }
   .pharma, .rejuran { font-size: 11px; line-height: 16px; letter-spacing: .77px; }
-  .pharma { top: 61px; right: 109px; }
-  .rejuran { top: 330px; left: 24px; }
-  .pharma span { transform: translate(26px, 9px); }
-  .rejuran span { transform: translate(26.24px, -13px); }
+  .pharma { top: 61px; right: 193px; }
+  .rejuran { top: 330px; left: 103px; }
+  .pharma { width: 144px; }
+  .rejuran { width: 97px; }
+  .pharma span { left: calc(100% + 41px); top: 8px; }
+  .rejuran span { left: calc(100% - 80px); top: -12px; }
   .pharma svg { top: 20px; right: -30px; }
   .rejuran svg { bottom: 24px; right: 13px; }
 }
