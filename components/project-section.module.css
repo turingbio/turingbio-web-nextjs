@@ -21,8 +21,8 @@
 .pharma { top: 28px; right: 14.6%; color: #b6ff38; }
 .rejuran { top: 424px; left: 48.05%; width: 126.68px; color: #39f5cd; }
 .pharma span, .rejuran span { position: absolute; display: block; }
-.pharma span { left: calc(100% - 10px); top: 10px; }
-.rejuran span { left: calc(100% - 3px); top: -10px; transform: translateX(-100%); }
+.pharma span { left: calc(100% - 10px); top: 7px; transform: translateX(-24px); }
+.rejuran span { left: calc(100% - 3px); top: -7px; transform: translateX(calc(-100% + 24px)); }
 .pharma svg, .rejuran svg { position: absolute; width: 60px; height: 72px; overflow: visible; }
 .pharma svg { top: 20px; right: 17px; }
 .rejuran svg { bottom: 22px; right: -66px; rotate: 180deg; }
@@ -45,8 +45,8 @@
   .rejuran { top: 330px; left: 103px; }
   .pharma { width: 144px; }
   .rejuran { width: 97px; }
-  .pharma span { left: calc(100% + 41px); top: 8px; }
-  .rejuran span { left: calc(100% - 80px); top: -12px; }
+  .pharma span { left: calc(100% + 41px); top: 5px; }
+  .rejuran span { left: calc(100% - 80px); top: -9px; }
   .pharma svg { top: 20px; right: -30px; }
   .rejuran svg { bottom: 24px; right: 13px; }
 }
