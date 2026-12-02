@@ -21,27 +21,27 @@
 .pharma { top: 28px; right: 14.6%; color: #b6ff38; }
 .rejuran { top: 424px; left: 48.05%; color: #39f5cd; }
 .pharma svg, .rejuran svg { position: absolute; width: 60px; height: 72px; overflow: visible; }
-.pharma svg { top: 20px; right: 17px; }
-.rejuran svg { bottom: 22px; right: -66px; rotate: 180deg; }
+.pharma svg { top: 15px; right: -4px; }
+.rejuran svg { bottom: 19px; right: -56px; rotate: 180deg; }
 
 @media (max-width: 1023px) {
   .project { background: #dadbd8; }
-  .inner { min-height: 740px; }
+  .inner { min-height: 690px; }
   .copy { width: 100%; min-height: 310px; padding: 38px 24px 24px; background: linear-gradient(#f0f0ed, #dadbd8); }
   .logo { width: 184px; margin-bottom: 20px; }
   .eyebrow { font-size: 10px; line-height: 14px; letter-spacing: .8px; margin-bottom: 20px; }
   .copy h2 { max-width: 550px; font-size: 28px; line-height: 42px; margin-bottom: 20px; }
   .body { max-width: 300px; font-size: 14px; line-height: 24px; }
-  .art { inset: auto 0 0; height: 430px; }
+  .art { inset: auto 0 0; height: 380px; }
   .art img { width: 1140px !important; max-width: none; left: calc(50% - 850px) !important; object-fit: fill; }
   .art::after { content: ""; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(#dadbd8, #dadbd800); }
-  .visual { position: relative; inset: auto; height: 430px; }
-  .glass, .surface { top: 102px; right: 24px; left: 48px; width: auto; height: 250px; }
+  .visual { position: relative; inset: auto; height: 380px; }
+  .glass, .surface { top: 90px; right: 24px; left: 48px; width: auto; height: 220px; }
   .pharma, .rejuran { font-size: 11px; line-height: 16px; letter-spacing: .77px; }
-  .pharma { top: 73px; right: 109px; }
-  .rejuran { top: 372px; left: 24px; }
-  .pharma svg { top: 20px; right: -30px; }
-  .rejuran svg { bottom: 24px; right: 13px; }
+  .pharma { top: 61px; right: 109px; }
+  .rejuran { top: 330px; left: 24px; }
+  .pharma svg { top: 15px; right: -56px; scale: -1 1; }
+  .rejuran svg { bottom: 15px; right: -4px; scale: -1 1; }
 }
 
 /* Figma timelines inherit the desktop page's 60s and mobile page's 12s loops. */
@@ -122,3 +122,4 @@
 @media (prefers-reduced-motion: reduce) {
   .art img, .ring, .anchor { animation: none; }
 }
+
