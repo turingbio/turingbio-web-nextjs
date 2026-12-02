@@ -12,15 +12,21 @@ import styles from './site.module.css';
 
 const credentialLabels = ['GROUP', 'VENTURE', 'AI PATENT', 'CERTIFICATION', 'GLOBAL R&D'];
 const governanceLabels = ['DATA PRIVACY', 'LEAST PRIVILEGE', 'HUMAN-IN-THE-LOOP', 'AUDIT TRAIL'];
+const pharmaResearch = {
+  ko: { name: '파마리서치', width: 4000, height: 729 },
+  en: { name: 'PharmaResearch', width: 4000, height: 420 },
+};
 
 // dividerClassName: a separate element between items, so it does not rise with the next item's reveal.
-function Pairs({ entries, labels, reveal, dividerClassName }: { entries: string[]; labels?: string[]; reveal?: boolean; dividerClassName?: string }) {
+function Pairs({ entries, labels, reveal, dividerClassName, firstTitle }: {
+  entries: string[]; labels?: string[]; reveal?: boolean; dividerClassName?: string; firstTitle?: ReactNode;
+}) {
   return entries.filter((_, index) => index % 2 === 0).map((title, index) => (
     <Fragment key={title}>
       {dividerClassName && index > 0 && <i className={dividerClassName} aria-hidden="true" />}
       <article data-reveal={reveal ? '' : undefined}>
         {labels && <p className={styles.credentialLabel}>{labels[index]}</p>}
-        <h3>{title}</h3><p>{entries[index * 2 + 1]}</p>
+        <h3>{index === 0 ? firstTitle ?? title : title}</h3><p>{entries[index * 2 + 1]}</p>
       </article>
     </Fragment>
   ));
@@ -47,6 +53,8 @@ export default function Site({ locale }: { locale: Locale }) {
     );
   };
   const hero = read('Hero', true);
+  const credentials = read('Credentials');
+  const affiliate = pharmaResearch[locale];
   const crm = read('CRM', true);
   // Each line is a span so mobile can keep only the first break; the phrase gets a highlighter stroke.
   const crmDescription = crm[1].split('\n').map((line, index) => {
@@ -65,24 +73,38 @@ export default function Site({ locale }: { locale: Locale }) {
     <>
       <Header locale={locale} labels={read('Header')} navigationLabel={labels.mainNav} openLabel={labels.menuOpen} closeLabel={labels.menuClose} />
       <main>
-        <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.heroCopy}>
-            <h1 id="hero-title">{emphasize(hero[0])}<br />{emphasize(hero[1])}</h1>
-            <p>{hero[2].split('\n').map((line, index) => <Fragment key={index}>{index > 0 && '\n'}<span>{line}</span></Fragment>)}</p>
-          </div>
-          {/* Desktop: display: contents. Mobile: sits under the copy so the field and its keywords move down together when the copy runs long. */}
-          <div className={styles.heroStage}>
-            <div className={styles.heroLines} aria-hidden="true" />
-            <SignalField hero className={styles.heroSignals} />
-            <span className={styles.heroContacts} aria-hidden="true"><i /><i /><i /><i /></span>
+        <div className={styles.heroIntro}>
+          <section className={styles.hero} aria-labelledby="hero-title">
+            <div className={styles.heroCopy}>
+              <h1 id="hero-title">
+                <span>{emphasize(hero[0])}</span>{' '}
+                <span>{emphasize(hero[1])}</span>
+              </h1>
+              <p>{hero[2].split('\n').map((line, index) => <Fragment key={index}>{index > 0 && '\n'}<span>{line}</span></Fragment>)}</p>
+            </div>
+            <div className={styles.heroBackdrop} aria-hidden="true" />
             <ul className={styles.signatures} aria-label={labels.technologies}>
               {labels.heroSignatures.map(item => <li key={item}>{item}</li>)}
             </ul>
-          </div>
-        </section>
-        <section className={styles.credentials} aria-label={labels.credentials}>
-          <div className="container"><Pairs entries={read('Credentials')} labels={credentialLabels} reveal dividerClassName={styles.credentialDivider} /></div>
-        </section>
+          </section>
+          <section className={styles.credentials} aria-label={labels.credentials}>
+            <div className="container">
+              <Pairs entries={credentials} labels={credentialLabels} reveal dividerClassName={styles.credentialDivider} firstTitle={
+                <span className={styles.affiliateTitle}>
+                  <Image
+                    src={`/images/PharmaResearch-CI/PharmaResearch-CI-${locale}.png`}
+                    alt={affiliate.name}
+                    width={affiliate.width}
+                    height={affiliate.height}
+                    sizes={locale === 'ko' ? '121px' : '176px'}
+                    loading="eager"
+                  />
+                  {' '}{credentials[0].replace(affiliate.name, '').trimStart()}
+                </span>
+              } />
+            </div>
+          </section>
+        </div>
         <section id="crm" className={styles.crm} aria-labelledby="crm-title">
           <div className="container">
             <SectionHeading id="crm" label="CRM  /  CUSTOMER DATA PLATFORM" title={crm[0]} description={crmDescription} />

@@ -51,26 +51,155 @@
   }
 }
 .hero {
-  position: relative; isolation: isolate; overflow: clip; min-height: clamp(650px, 58vw, 824px);
-  display: grid; align-content: center; justify-items: center; padding: 70px 24px 140px; text-align: center;
-  background: radial-gradient(ellipse at 68% 1%, #ebddec 0%, transparent 37%),
-    radial-gradient(ellipse at 18% 13%, #dcefed 0%, transparent 39%), #fdfcfc;
+  --hero-gutter: clamp(24px, 6vw, 48px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(-1 * var(--header-height));
+  padding: clamp(105px, 16.5svh, 148px) var(--hero-gutter) 50px;
+  min-height: clamp(570px, 85.55svh, 760px);
+  background: #f6f8f7;
 }
-.heroLines { position: absolute; inset: 0; z-index: -1; background: url('/images/hero-lines.svg') center bottom / 100% auto no-repeat; opacity: .68; }
-.heroCopy { max-width: 925px; }
-.hero h1 { font-size: clamp(2.35rem, 5.75vw, 5.25rem); font-weight: 530; line-height: 1.1; letter-spacing: -.075em; }
-.hero h1 span { color: #4b555a; }
-.heroCopy > p { max-width: 540px; margin: 24px auto 0; color: #4d6269; font-size: clamp(.94rem, 1.2vw, 1.13rem); }
-.signatures { position: absolute; bottom: 8%; padding: 0 24px; list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 58px; font-size: .69rem; letter-spacing: .18em; color: #49727b; }
+.heroBackdrop {
+  --hero-image: url('/images/hero-precision.webp');
+  --hero-crop: 75.3% center;
+  --hero-wash: linear-gradient(
+    180deg,
+    rgb(246 248 247 / 94%),
+    rgb(246 248 247 / 86%) 43%,
+    rgb(246 248 247 / 55%) 59%,
+    rgb(246 248 247 / 18%) 73%,
+    rgb(246 248 247 / 73%) 87%,
+    rgb(246 248 247 / 81%)
+  );
+  position: absolute;
+  z-index: -1;
+  inset: var(--header-height) 0 0;
+  pointer-events: none;
+  background: var(--hero-wash), var(--hero-image) var(--hero-crop) / cover no-repeat;
+}
+.hero h1 {
+  color: #737780;
+  font: 400 clamp(32px, 8.7vw, 50px)/1.23 "Noto Sans KR", "Malgun Gothic", sans-serif;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  text-wrap: initial;
+}
+.hero h1 strong { color: #151820; font-weight: inherit; }
+.hero h1 > span { display: block; }
+.heroCopy > p {
+  max-width: 780px;
+  margin-top: 24px;
+  color: #52626e;
+  font: 400 16px/1.65 "Noto Sans KR", sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+:global(html[lang="ko"]) .heroCopy > p > span { display: block; }
+@media (max-width: 1023.98px) {
+  .heroCopy { display: contents; }
+  .hero h1 {
+    margin-bottom: 46px;
+    font-size: clamp(33px, 9vw, 52px);
+    font-weight: 600;
+  }
+  .heroCopy > p { margin-top: auto; color: #30434d; translate: 0 10px; }
+  .hero .signatures { translate: 0 4px; }
+  :global(html[lang="ko"]) .hero h1 {
+    font-size: clamp(26px, 8.45vw, 52px);
+    text-wrap: balance;
+  }
+  .heroBackdrop {
+    --hero-wash: linear-gradient(
+      180deg,
+      rgb(246 248 247 / 88%),
+      rgb(246 248 247 / 74%) 37%,
+      rgb(246 248 247 / 60%) 57%,
+      rgb(246 248 247 / 27%) 74%,
+      rgb(246 248 247 / 59%) 89%,
+      rgb(246 248 247 / 73%)
+    );
+  }
+}
+.signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  width: min(100%, 530px);
+  margin: auto 0 0;
+  padding: 46px 0 0;
+  list-style: none;
+  color: #304c55;
+  font: 500 13px/1.4 "Noto Sans KR", sans-serif;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .hero {
+    --hero-gutter: clamp(24px, 8.333vw, 120px);
+    min-height: max(545px, calc(100svh - 167px));
+    padding-top: clamp(150px, 25.2svh, 245px);
+    padding-bottom: clamp(36px, 6svh, 51px);
+  }
+  .heroBackdrop {
+    --hero-crop: 62% center;
+    --hero-wash: linear-gradient(
+      90deg,
+      rgb(250 251 250 / 36%),
+      rgb(250 251 250 / 26%) 37%,
+      rgb(250 251 250 / 6%) 61%,
+      transparent
+    );
+  }
+  .hero h1 { color: #616a70; font-size: clamp(46px, 4.72vw, 68px); line-height: 1.2; }
+  :global(html[lang="en"]) .heroCopy { max-width: min(46vw, 720px); }
+  :global(html[lang="en"]) .hero h1 { font-size: clamp(31px, 3vw, 47px); }
+  .heroCopy > p { margin-top: 37px; font-size: clamp(17px, 1.39vw, 20px); letter-spacing: -.044em; }
+  .signatures {
+    grid-template-columns: 1fr 1fr 1.12fr 1.52fr;
+    align-items: start;
+    width: min(100%, 44.3vw, 637px);
+    gap: clamp(10px, 1.25vw, 18px);
+    padding-top: 48px;
+    font-size: clamp(12px, 1vw, 14px);
+  }
+}
+@media (min-width: 1246px) {
+  .heroIntro {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--header-height));
+  }
+  .heroIntro > .hero {
+    flex: 1 0 auto;
+    min-height: 0;
+    margin-top: 0;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero h1 > span { animation: hero-title-in 520ms cubic-bezier(.22, 1, .36, 1) 100ms both; }
+  .hero h1 > span + span { animation-delay: 330ms; }
+}
+@keyframes hero-title-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .credentials { border-block: 1px solid #e5eaee; }
-.credentials > div { display: grid; grid-template-columns: repeat(5, 1fr); padding-block: 36px; gap: 22px; }
+.credentials > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block: 36px; gap: 22px; }
 .credentials article { border-inline-start: 1px solid #d8e4e8; padding-inline-start: 16px; }
 .credentials h3 { font-size: 1rem; }
 .credentials p { color: #546575; font-size: .8rem; margin-top: 6px; }
 .credentials .credentialLabel { color: #2a8f9c; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 2px; margin: 0; }
+.affiliateTitle { display: inline-flex; max-width: 100%; align-items: center; gap: .28em; }
+.affiliateTitle img { width: 6.05em; min-width: 0; height: auto; }
+:global(html[lang="en"]) .affiliateTitle img { width: 8.8em; }
 .credentialDivider { display: none; }
 @media (min-width: 1024px) {
-  .credentials > div { padding-block: 44px; gap: 0; }
+  .credentials > div { padding-block: 40px; gap: 0; }
+  :global(html[lang="en"]) .credentials > div { padding-block: 18px; }
   .credentials article { display: grid; align-content: start; gap: 8px; padding-inline: clamp(12px, 1.94vw, 28px) 16px; border-color: #e5eaee; }
   .credentials article:first-child { border: 0; padding-inline-start: 0; }
   .credentials h3 { color: #19212a; font: 500 clamp(16px, 1.39vw, 20px)/1.4 "Noto Sans KR", sans-serif; letter-spacing: -.4px; text-wrap: wrap; }
@@ -170,83 +299,13 @@
 }
 .governanceMeta { display: flex; align-items: center; gap: 10px; color: #7f9bb0; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 1.8px; }
 .governanceMeta span:first-child { color: #54cee3; font-size: 13px; font-weight: 600; letter-spacing: normal; }
-.heroSignals, .heroContacts, .ragPanelLabel, .ragPanelSequence { display: none; }
-.heroStage { display: contents; }
-.hero h1 strong { font-weight: inherit; }
+.ragPanelLabel, .ragPanelSequence { display: none; }
 
 @media (min-width: 1024px) {
   /*
    * 히어로는 헤더 밑까지 깔려 헤더를 포함한 높이가 화면 높이와 같다. 너무 낮은 창에서는 720px을 지킨다.
    * 시안 높이(824px + 헤더)와 다른 만큼 본문은 위아래 여백 비율(205:140)대로 옮기고, 키워드는 아래 여백 124px을 지킨다.
    */
-  :global(html[lang]) .hero {
-    --hero-height: max(100svh, 720px);
-    height: var(--hero-height);
-    margin-top: calc(-1 * var(--header-height));
-    min-height: 0;
-    display: block;
-    align-content: normal;
-    padding: 0;
-    background:
-      radial-gradient(ellipse 146px 124px at 1200px 418px, rgb(243 192 165 / 14%) 0 24%, rgb(243 192 165 / 7%) 62%, rgb(243 192 165 / 0) 100%),
-      radial-gradient(ellipse 313px 270px at 1099px 74px, rgb(211 163 204 / 20%) 0 65%, rgb(211 163 204 / 10%) 82%, rgb(211 163 204 / 0) 100%),
-      #fdfcfc;
-  }
-  /* Figma: Ambient 31C6CD (layer blur 55) + Jade field (layer blur 150) */
-  :global(html[lang]) .hero::before,
-  :global(html[lang]) .hero::after {
-    content: '';
-    position: absolute;
-    z-index: -2;
-    border-radius: 50%;
-    background: #31c6cd;
-    pointer-events: none;
-  }
-  :global(html[lang]) .hero::before { left: -216px; top: -171px; width: 795px; height: 616px; opacity: .1; filter: blur(27.5px); }
-  :global(html[lang]) .hero::after { left: -7px; top: -67px; width: 262px; height: 246px; opacity: .15; filter: blur(75px); }
-  :global(html[lang]) .heroLines { inset: var(--header-height) -1.42% 0; background-size: 100% 100%; opacity: 1; }
-  :global(html[lang]) .heroSignals {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  :global(html[lang]) .heroSignals { display: block; z-index: -1; inset: var(--header-height) 0 0; height: calc(100% - var(--header-height)); }
-  :global(html[lang]) .heroSignals image {
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scaleX(var(--signal-sx, 1));
-  }
-  /*
-   * 시안(히어로 900px)에서 제목은 위에서 337px. 헤더 높이와 상관없이 이 자리를 기준으로 두고,
-   * 히어로가 900px과 다른 만큼 본문은 위아래 여백 비율(205:140)대로 옮긴다.
-   */
-  :global(html[lang]) .heroCopy { max-width: none; padding-top: calc(336.6px + (var(--hero-height) - 900px) * .594); }
-  :global(html[lang]) .hero h1 {
-    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
-    font-size: 68px;
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -2.72px;
-    color: #8a8b92;
-  }
-  :global(html[lang]) .hero h1 strong { color: #151820; }
-  :global(html[lang]) .heroCopy > p {
-    max-width: 780px;
-    margin-top: 37px;
-    color: #5a6772;
-    font-size: 20px;
-    letter-spacing: -.88px;
-    white-space: pre-line;
-  }
-  :global(html[lang]) .signatures {
-    inset: calc(100% - 124px) 0 auto;
-    margin: 0;
-    gap: 16px 70px;
-    font: 500 11px/13px "Figma Inter", sans-serif;
-    letter-spacing: 2.5px;
-  }
   :global(html[lang]) .crm { padding: 136px 0 101px; }
   :global(html[lang]) .crm .sectionHeading {
     grid-template-columns: minmax(0, 1fr) minmax(0, 29.86%);
@@ -393,7 +452,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroSignals g { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -411,7 +469,6 @@
 @keyframes ragEnter { from { opacity: 0; transform: translateY(var(--enter-y)); } }
 @keyframes ragArtEnter { from { opacity: 0; transform: scale(1.04); } }
 
-:global(html[lang="ko"]) .hero .signatures { font-family: "Noto Sans KR", sans-serif; font-size: 12px; letter-spacing: .02em; }
 
 /* Reading progress rail under the header. */
 @keyframes scrollProgress { to { scale: 1 1; } }
@@ -430,8 +487,6 @@
 }
 
 /* v1.1 모바일 (Figma: v1.1 / KO · Mobile 390). 1024px 미만 전체에 적용한다. */
-@keyframes mergeHalo { 0%, 100% { scale: .8; } 75% { scale: 1.25; } }
-@keyframes mergeCore { 0%, 100% { scale: 1; } 75% { scale: 1.3; } }
 
 @media (max-width: 1023.98px) {
   /* 데스크톱 헤더와 같은 40% 흰색 반투명과 배경 흐림. 밑에 깔린 히어로가 비친다. */
@@ -495,171 +550,6 @@
   @media (prefers-reduced-motion: reduce) {
     :global(html[lang]) .toggle span { transition: none; }
   }
-
-  /* Hero: 데스크톱 신호 필드를 0.57배로 줄여 가운데에 둔다. */
-  /*
-   * 히어로는 헤더 밑까지 깔려 헤더를 포함한 높이가 화면 높이와 같다. 시안 좌표(722px)도 헤더를 포함한 맨 위가 기준이다.
-   * 화면이 722px보다 길면 본문과 키워드 무대 사이가 벌어지고, 키워드 아래 여백은 그대로 둔다.
-   * 화면이 722px보다 짧으면 내용 높이(722px)만큼 늘어난다.
-   */
-  :global(html[lang]) .hero {
-    display: flex;
-    flex-direction: column;
-    align-content: normal;
-    height: auto;
-    min-height: 100svh;
-    margin-top: calc(-1 * var(--header-height));
-    padding: 145px 20px 45px;
-    text-align: left;
-    background:
-      url('/images/hero-ambient-jade.svg') -107px -127px / 348.44px 338.52px no-repeat,
-      url('/images/hero-ambient-peach.svg') right -27.8px top 321.75px / 160.05px 135.85px no-repeat,
-      #fdfcfc;
-  }
-  :global(html[lang]) .hero::before,
-  :global(html[lang]) .hero::after {
-    content: '';
-    position: absolute;
-    z-index: -2;
-    pointer-events: none;
-    background: center / 100% 100% no-repeat;
-  }
-  :global(html[lang]) .hero::before {
-    left: -128.29px;
-    top: -136.15px;
-    width: 452.257px;
-    height: 362.894px;
-    background-image: url('/images/hero-ambient-teal.svg');
-    rotate: -7.87deg;
-  }
-  :global(html[lang]) .hero::after {
-    right: -116.04px;
-    top: -210.04px;
-    width: 280.28px;
-    height: 325px;
-    background-image: url('/images/hero-ambient-lilac.svg');
-    rotate: -90deg;
-  }
-  /*
-   * 신호 필드와 기술 키워드를 담는 무대. 본문 바로 아래(390px 시안에서 515px)에서 시작하고,
-   * 본문이 길어지는 좁은 화면이나 영문에서는 필드와 키워드가 함께 내려가 키워드가 선 위에 남는다.
-   * 아래 좌표는 모두 무대 위쪽 끝(시안의 y 515)과 가운데 기준이다.
-   */
-  :global(html[lang]) .heroStage {
-    display: block;
-    position: relative;
-    z-index: -1;
-    flex: none;
-    width: 100%;
-    height: 162px;
-    margin-top: auto;
-    container-type: inline-size;
-  }
-  /* 신호 필드: 시안처럼 시계 방향 30°로 기울여, 가운데가 390px 화면의 (131.8, 444.6)에 오게 둔다. */
-  :global(html[lang]) .heroLines {
-    inset: -305.2px auto auto calc(50% - 485.5px);
-    rotate: 30deg;
-    width: 844.6px;
-    height: 469.68px;
-    background: url('/images/hero-lines-mobile.svg') 0 0 / 100% 100% no-repeat;
-    opacity: 1;
-  }
-  :global(html[lang]) .heroLines::before,
-  :global(html[lang]) .heroLines::after {
-    content: '';
-    position: absolute;
-    background: center / 100% 100% no-repeat;
-  }
-  :global(html[lang]) .heroLines::before {
-    left: 391.52px;
-    top: 330.6px;
-    width: 61.56px;
-    height: 61.56px;
-    background-image: url('/images/hero-merge-halo.svg');
-    scale: .8;
-  }
-  :global(html[lang]) .heroLines::after {
-    left: 414.03px;
-    top: 353.12px;
-    width: 16.53px;
-    height: 16.53px;
-    background-image: url('/images/hero-merge-core.svg');
-  }
-  :global(html[lang]) .heroSignals {
-    display: block;
-    position: absolute;
-    z-index: -1;
-    left: calc(50% - 473.6px);
-    top: -305.2px;
-    rotate: 30deg;
-    width: 820.8px;
-    height: 469.68px;
-    pointer-events: none;
-  }
-  :global(html[lang]) .heroSignals image {
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scaleX(var(--signal-sx, 1));
-  }
-  /*
-   * 시안의 본문 영역(위에서 125px, 높이 403px). 키워드 무대는 본문 끝보다 13px 위(515px)에서 시작한다.
-   * 무대 위쪽 13px에는 배경 신호선만 있어 본문과 겹쳐도 된다. 본문이 길어지면 무대도 함께 내려간다.
-   * 영문 머리말(16px)과 간격(4px)을 지운 자리만큼 제목은 145px에서 시작한다.
-   */
-  :global(html[lang]) .heroCopy { display: grid; align-content: start; max-width: 620px; min-height: 383px; margin-bottom: -13px; }
-  :global(html[lang]) .hero h1 {
-    color: #8a8b92;
-    font: 500 40px/54px "Noto Sans KR", "Malgun Gothic", sans-serif;
-    letter-spacing: -1.8px;
-  }
-  :global(html[lang]) .hero h1 strong { color: #151820; }
-  :global(html[lang]) .heroCopy > p {
-    max-width: none;
-    margin: 32px 0 0;
-    color: #5a6772;
-    font: 400 16px/1.55 "Noto Sans KR", sans-serif;
-    letter-spacing: -.3px;
-    text-wrap: pretty;
-  }
-  /* 마지막 줄(파마리서치 AX PMO)만 10px 띄운 별도 문단으로 읽힌다. */
-  :global(html[lang]) .heroCopy > p > span:last-child:not(:first-child) { display: block; margin-top: 10px; }
-  /* 기술 키워드: 시안처럼 신호선 위에 흩어 둔다. 오른쪽 끝을 넘는 키워드(영문 등)는 화면 안으로 당긴다. */
-  :global(html[lang]) .hero .signatures {
-    position: absolute;
-    inset: 0;
-    display: block;
-    margin: 0;
-    padding: 0;
-    color: #49727b;
-    font: 400 11px/13px "Noto Sans KR", sans-serif;
-    letter-spacing: 0;
-  }
-  :global(html[lang]) .hero .signatures li {
-    position: absolute;
-    left: calc(50cqw + var(--x));
-    top: var(--y);
-    white-space: nowrap;
-    translate: min(0px, calc(50cqw - var(--x) - 100%)) 0;
-  }
-  :global(html[lang]) .hero .signatures li:nth-child(1) { --x: -48px; --y: 48px; }
-  :global(html[lang]) .hero .signatures li:nth-child(2) { --x: 5px; --y: 71px; }
-  :global(html[lang]) .hero .signatures li:nth-child(3) { --x: 71px; --y: 108px; }
-  :global(html[lang]) .hero .signatures li:nth-child(4) { --x: -66px; --y: 145px; }
-  /* 키워드가 신호선에 닿는 고정 접점. */
-  :global(html[lang]) .heroContacts { display: block; }
-  :global(html[lang]) .heroContacts i {
-    position: absolute;
-    left: calc(50cqw + var(--x));
-    top: var(--y);
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #6daab2;
-  }
-  :global(html[lang]) .heroContacts i:nth-child(1) { --x: -105.5px; --y: 41.5px; }
-  :global(html[lang]) .heroContacts i:nth-child(2) { --x: 14.5px; --y: 78.5px; }
-  :global(html[lang]) .heroContacts i:nth-child(3) { --x: -42.5px; --y: 115.5px; }
-  :global(html[lang]) .heroContacts i:nth-child(4) { --x: 18.5px; --y: 152.5px; }
 
   /* Credentials */
   /*
@@ -824,8 +714,6 @@
   /* 자격 정보 강조선: 아래 항목이 화면에 들어오면 떠오르는 항목과 따로, 가운데에서 양옆으로 그어진다. */
   :global(html[data-motion]) .credentialDivider { transform: scaleX(0); }
   :global(html[data-motion]) .credentialDivider:has(+ [data-entered]) { transform: scaleX(1); transition: transform 600ms cubic-bezier(.22, 1, .36, 1) 120ms; }
-  :global(html[lang]) .heroLines::before { animation: mergeHalo 2s ease-in-out infinite; }
-  :global(html[lang]) .heroLines::after { animation: mergeCore 2s ease-in-out infinite; }
 }
 
 /* CRM (desktop): a soft band of light crosses each card, starting from the edge a connector
