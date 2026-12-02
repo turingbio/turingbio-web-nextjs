@@ -20,9 +20,12 @@
 .pharma, .rejuran { position: absolute; mix-blend-mode: screen; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; white-space: nowrap; }
 .pharma { top: 28px; right: 14.6%; color: #b6ff38; }
 .rejuran { top: 424px; left: 48.05%; color: #39f5cd; }
+.pharma span, .rejuran span { display: inline-block; }
+.pharma span { transform: translateX(-21px); }
+.rejuran span { transform: translateX(10px); }
 .pharma svg, .rejuran svg { position: absolute; width: 60px; height: 72px; overflow: visible; }
-.pharma svg { top: 15px; right: -4px; }
-.rejuran svg { bottom: 19px; right: -56px; rotate: 180deg; }
+.pharma svg { top: 20px; right: 17px; }
+.rejuran svg { bottom: 22px; right: -66px; rotate: 180deg; }
 
 @media (max-width: 1023px) {
   .project { background: #dadbd8; }
@@ -40,8 +43,10 @@
   .pharma, .rejuran { font-size: 11px; line-height: 16px; letter-spacing: .77px; }
   .pharma { top: 61px; right: 109px; }
   .rejuran { top: 330px; left: 24px; }
-  .pharma svg { top: 15px; right: -56px; scale: -1 1; }
-  .rejuran svg { bottom: 15px; right: -4px; scale: -1 1; }
+  .pharma span { transform: translateX(26px); }
+  .rejuran span { transform: translate(28px, -8px); }
+  .pharma svg { top: 20px; right: -30px; }
+  .rejuran svg { bottom: 24px; right: 13px; }
 }
 
 /* Figma timelines inherit the desktop page's 60s and mobile page's 12s loops. */
@@ -122,4 +127,3 @@
 @media (prefers-reduced-motion: reduce) {
   .art img, .ring, .anchor { animation: none; }
 }
-
