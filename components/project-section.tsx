@@ -12,7 +12,8 @@ function ScopeMark({ pharma = false }: { pharma?: boolean }) {
         <circle className={styles.ring} cx="30" cy="36" r="13" fill="none" stroke="currentColor" strokeWidth="1.8" />
         <circle className={styles.anchor} cx="30" cy="36" r="3.5" fill="currentColor" />
         {Array.from({ length: 7 }, (_, index) => (
-          <circle key={index} cx={30 + index * 5} cy={28 - index * 4} r="1.4" fill="currentColor" />
+          <circle key={index} cx={30 + (index + 1) * 26 / 7} cy={36 - (index + 1) * 25 / 7}
+            r="1.4" fill="currentColor" />
         ))}
       </svg>
     </div>
