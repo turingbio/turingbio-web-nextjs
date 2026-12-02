@@ -9,10 +9,12 @@ export default function Entrance({ children, className }: { children: ReactNode;
     const element = ref.current;
     if (!element || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      element.dataset.entered = '';
-      observer.disconnect();
-    }, { threshold: 0.12 });
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+        element.dataset.entered = '';
+      } else if (!entry.isIntersecting) {
+        delete element.dataset.entered;
+      }
+    }, { threshold: [0, 0.12] });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
