@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { getCopy, siteLabels, type Locale } from './site-copy';
 import Link from 'next/link';
 import Entrance from './entrance';
-import ProjectHelix from './project-helix';
+import ProjectSection from './project-section';
 import ProductCarousel from './product-carousel';
 import MethodProcess from './method-process';
 import styles from './company-sections.module.css';
@@ -158,14 +158,7 @@ function Method({ locale }: { locale: Locale }) {
 
 function Project({ locale }: { locale: Locale }) {
   const [title, body] = getCopy('Project', locale, true);
-  return (
-    <section id="project" className={`${styles.section} ${styles.project}`} aria-labelledby="project-title">
-      <Entrance className={`container ${styles.projectEntrance}`}>
-        <SectionHeading id="project-title" eyebrow="FLAGSHIP PROJECT  /  K-BEAUTY AX" title={title} body={body} reveal={false} />
-      </Entrance>
-      <ProjectHelix />
-    </section>
-  );
+  return <ProjectSection title={title} body={body} />;
 }
 
 function Capabilities({ locale }: { locale: Locale }) {

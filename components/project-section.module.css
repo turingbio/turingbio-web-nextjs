@@ -1,0 +1,45 @@
+.project {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #dadbd8;
+  font-family: "Noto Sans KR", sans-serif;
+}
+.art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.art img { object-fit: cover; }
+.inner { position: relative; max-width: 1440px; min-height: 492px; margin-inline: auto; }
+.copy { position: relative; z-index: 1; width: 54%; padding: 72px 0 64px 64px; }
+.logo { display: block; width: 220px; height: auto; margin-bottom: 24px; }
+.eyebrow { margin: 0 0 24px; color: #147b89; font-size: 12px; font-weight: 500; letter-spacing: 1.2px; line-height: 14px; }
+.copy h2 { margin: 0 0 24px; color: #263744; font-size: 44px; font-weight: 500; line-height: 1.45; letter-spacing: -0.6px; white-space: pre-line; }
+.body { max-width: 520px; margin: 0; color: #526171; font-size: 19px; line-height: 31px; white-space: pre-line; }
+.visual { position: absolute; inset: 0; pointer-events: none; }
+.glass, .surface { position: absolute; top: 60px; right: 4.444%; width: 38.611%; height: 372px; }
+.glass { background: #47a61d85; mix-blend-mode: multiply; }
+.surface { border: 1px solid #ffffff60; background: linear-gradient(90deg, #e6f3d97a, #e6f3d91a); }
+.pharma, .rejuran { position: absolute; mix-blend-mode: screen; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; white-space: nowrap; }
+.pharma { top: 28px; right: 14.6%; color: #b6ff38; }
+.rejuran { top: 424px; left: 48.05%; color: #39f5cd; }
+.pharma svg, .rejuran svg { position: absolute; width: 60px; height: 72px; overflow: visible; }
+.pharma svg { top: 20px; right: 17px; }
+.rejuran svg { bottom: 22px; right: -66px; rotate: 180deg; }
+
+@media (max-width: 1023px) {
+  .project { background: #dadbd8; }
+  .inner { min-height: 740px; }
+  .copy { width: 100%; min-height: 310px; padding: 38px 24px 24px; background: linear-gradient(#f0f0ed, #dadbd8); }
+  .logo { width: 184px; margin-bottom: 20px; }
+  .eyebrow { font-size: 10px; line-height: 14px; letter-spacing: .8px; margin-bottom: 20px; }
+  .copy h2 { max-width: 550px; font-size: 28px; line-height: 42px; margin-bottom: 20px; }
+  .body { max-width: 300px; font-size: 14px; line-height: 24px; }
+  .art { inset: auto 0 0; height: 430px; }
+  .art img { width: 1140px !important; max-width: none; left: calc(50% - 850px) !important; object-fit: fill; }
+  .art::after { content: ""; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(#dadbd8, #dadbd800); }
+  .visual { position: relative; inset: auto; height: 430px; }
+  .glass, .surface { top: 102px; right: 24px; left: 48px; width: auto; height: 250px; }
+  .pharma, .rejuran { font-size: 11px; line-height: 16px; letter-spacing: .77px; }
+  .pharma { top: 73px; right: 109px; }
+  .rejuran { top: 372px; left: 24px; }
+  .pharma svg { top: 20px; right: -30px; }
+  .rejuran svg { bottom: 24px; right: 13px; }
+}
