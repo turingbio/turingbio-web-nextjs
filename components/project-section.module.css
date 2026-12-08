@@ -14,18 +14,19 @@
 .copy h2 { margin: 0 0 24px; color: #263744; font-size: 44px; font-weight: 500; line-height: 1.45; letter-spacing: -0.6px; white-space: pre-line; }
 .body { max-width: 520px; margin: 0; color: #526171; font-size: 19px; line-height: 31px; white-space: pre-line; }
 .visual { position: absolute; inset: 0; pointer-events: none; }
+.marks { position: absolute; inset: 0; mix-blend-mode: screen; }
 .glass, .surface { position: absolute; top: 60px; right: 4.444%; width: 38.611%; height: 372px; }
 .glass { background: #47a61d85; mix-blend-mode: multiply; }
 .surface { border: 1px solid #ffffff60; background: linear-gradient(90deg, #e6f3d97a, #e6f3d91a); }
-.pharma, .rejuran { position: absolute; mix-blend-mode: screen; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; white-space: nowrap; width: 190px; height: 20px; }
+.pharma, .rejuran { position: absolute; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; white-space: nowrap; width: 190px; height: 20px; }
 .pharma { top: 28px; right: 14.6%; color: #b6ff38; }
 .rejuran { top: 424px; left: 48.05%; width: 126.68px; color: #39f5cd; }
 .pharma span, .rejuran span { position: absolute; display: block; }
-.pharma span { left: calc(100% - 10px); top: 7px; transform: translateX(-24px); }
-.rejuran span { left: calc(100% - 3px); top: -7px; transform: translateX(calc(-100% + 24px)); }
+.pharma span { left: calc(100% - 10px); top: -5px; transform: translateX(-24px); }
+.rejuran span { left: calc(100% - 3px); top: -16px; transform: translateX(calc(-100% + 24px)); }
 .pharma svg, .rejuran svg { position: absolute; width: 60px; height: 72px; overflow: visible; }
 .pharma svg { top: 20px; right: 17px; }
-.rejuran svg { bottom: 22px; right: -66px; rotate: 180deg; }
+.rejuran svg { bottom: 43px; right: -72px; rotate: 180deg; --link-x: 29.714px; --link-y: -28.571px; }
 
 @media (max-width: 1023px) {
   .project { background: #dadbd8; }
@@ -45,18 +46,22 @@
   .rejuran { top: 330px; left: 103px; }
   .pharma { width: 144px; }
   .rejuran { width: 97px; }
-  .pharma span { left: calc(100% + 41px); top: 5px; }
+  .pharma span { left: calc(100% + 41px); top: 3px; }
   .rejuran span { left: calc(100% - 80px); top: -9px; }
   .pharma svg { top: 20px; right: -30px; }
-  .rejuran svg { bottom: 24px; right: 13px; }
+  .rejuran svg { bottom: 24px; right: 13px; --link-x: 26px; --link-y: -25px; }
+  .extraDot { display: none; }
 }
 
-/* Figma timelines inherit the desktop page's 60s and mobile page's 12s loops. */
-.project { --motion-duration: 60s; --motion-state: paused; }
+/* Repeat the section's 16s motion, rather than the enclosing page timeline. */
+.project { --motion-duration: 16s; --motion-state: paused; }
 .project[data-active="true"] { --motion-state: running; }
-.art img { animation: dna-drift 60s ease-in-out infinite; animation-play-state: var(--motion-state); }
+.art img, .marks { animation: dna-drift var(--motion-duration) ease-in-out infinite; animation-play-state: var(--motion-state); }
 @media (min-width: 1024px) {
   .art { inset: -8px -12px; }
+  .pharma { left: var(--pharma-x, calc(85.4% - 190px)); right: auto; top: var(--pharma-y, 28px); }
+  .pharma span { left: var(--pharma-label-left, calc(100% - 10px)); top: var(--pharma-label-top, -5px); }
+  .rejuran { left: var(--rejuran-x, 48.05%); top: var(--rejuran-y, 424px); }
 }
 .ring, .anchor {
   transform-box: fill-box;
@@ -71,61 +76,35 @@
 .pharma .anchor { animation-name: pharma-anchor; }
 .rejuran .anchor { animation-name: rejuran-anchor; }
 @keyframes dna-drift {
-  0%, 26.6667%, 100% { transform: translate(0, 0); }
-  13.3333% { transform: translate(10px, -4px); }
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -4px); }
 }
 @keyframes pharma-ring {
-  0%, 3.3333%, 100% { transform: scale(1); opacity: 1; }
-  5.3333% { transform: scale(1.7); opacity: 0; }
-  5.5% { transform: scale(1); opacity: 0; }
-  6.6667% { transform: scale(1); opacity: 1; }
+  0%, 12.5%, 100% { transform: scale(1); opacity: 1; }
+  20% { transform: scale(1.7); opacity: 0; }
+  20.625% { transform: scale(1); opacity: 0; }
+  25% { transform: scale(1); opacity: 1; }
 }
 @keyframes rejuran-ring {
-  0%, 16.6667%, 100% { transform: scale(1); opacity: 1; }
-  18.6667% { transform: scale(1.7); opacity: 0; }
-  18.8333% { transform: scale(1); opacity: 0; }
-  20% { transform: scale(1); opacity: 1; }
+  0%, 62.5%, 100% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(1.7); opacity: 0; }
+  70.625% { transform: scale(1); opacity: 0; }
+  75% { transform: scale(1); opacity: 1; }
 }
 @keyframes pharma-anchor {
-  0%, 3.3333%, 100% { transform: translate(0, 0); opacity: 1; }
-  .8333% { opacity: 0; }
-  1.1667% { transform: translate(26px, -25px); opacity: 1; }
+  0%, 12.5%, 100% { transform: translate(0, 0); opacity: 1; }
+  3.125% { opacity: 0; }
+  4.375% { transform: translate(var(--link-x, 26px), var(--link-y, -25px)); opacity: 1; }
 }
 /* The REJURAN SVG is rotated 180deg, so local translation is reversed. */
 @keyframes rejuran-anchor {
-  0%, 16.6667%, 100% { transform: translate(0, 0); opacity: 1; }
-  14.1667% { opacity: 0; }
-  14.5% { transform: translate(26px, -25px); opacity: 1; }
+  0%, 62.5%, 100% { transform: translate(0, 0); opacity: 1; }
+  53.125% { opacity: 0; }
+  54.375% { transform: translate(var(--link-x, 26px), var(--link-y, -25px)); opacity: 1; }
 }
 @media (max-width: 1023px) {
-  .project { --motion-duration: 12s; }
-  .art img { animation: none; }
-  .pharma .ring { animation-name: mobile-pharma-ring; }
-  .rejuran .ring { animation-name: mobile-rejuran-ring; }
-  .pharma .anchor { animation-name: mobile-pharma-anchor; }
-  .rejuran .anchor { animation-name: mobile-rejuran-anchor; }
-}
-@keyframes mobile-pharma-ring {
-  0%, 16.6667%, 100% { transform: scale(1); opacity: 1; }
-  26.6667% { transform: scale(1.7); opacity: 0; }
-  27.5% { transform: scale(1); opacity: 0; }
-  33.3333% { transform: scale(1); opacity: 1; }
-}
-@keyframes mobile-rejuran-ring {
-  0%, 83.3333%, 100% { transform: scale(1); opacity: 1; }
-  93.3333% { transform: scale(1.7); opacity: 0; }
-  94.1667% { transform: scale(1); opacity: 0; }
-}
-@keyframes mobile-pharma-anchor {
-  0%, 16.6667%, 100% { transform: translate(0, 0); opacity: 1; }
-  4.1667% { opacity: 0; }
-  5.8333% { transform: translate(26px, -25px); opacity: 1; }
-}
-@keyframes mobile-rejuran-anchor {
-  0%, 83.3333%, 100% { transform: translate(0, 0); opacity: 1; }
-  70.8333% { opacity: 0; }
-  72.5% { transform: translate(26px, -25px); opacity: 1; }
+  .art img, .marks { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .art img, .ring, .anchor { animation: none; }
+  .art img, .marks, .ring, .anchor { animation: none; }
 }
