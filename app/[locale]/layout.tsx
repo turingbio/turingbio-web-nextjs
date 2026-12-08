@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
+import Analytics from '@/components/analytics';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -21,6 +22,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>{children}</body>
+      <Analytics />
     </html>
   );
 }
