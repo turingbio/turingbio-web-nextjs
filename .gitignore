@@ -48,3 +48,6 @@ next-env.d.ts
 /output/
 .codex/
 .next-dev.log
+
+# local design source files (not served, not committed)
+/design-source/
