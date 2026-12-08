@@ -22,7 +22,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>{children}</body>
-      <Analytics />
+      <Analytics locale={locale} />
     </html>
   );
 }

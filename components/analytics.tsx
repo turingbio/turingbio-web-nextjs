@@ -1,4 +1,4 @@
-import Script from 'next/script';
+import AnalyticsEvents from '@/components/analytics-events';
 import { SITE_URL } from '@/components/seo';
 
 // Read at build time: `output: 'export'` inlines the value into the static HTML, so the ID has to
@@ -15,7 +15,7 @@ const TRACKED_HOSTS = [CANONICAL_HOST, CANONICAL_HOST.replace(/^www\./, '')];
  * Google Analytics 4 (gtag.js), gated on the live domain.
  * Renders nothing while NEXT_PUBLIC_GA_ID is unset; loads nothing off the tracked hosts.
  */
-export default function Analytics() {
+export default function Analytics({ locale }: { locale: string }) {
   if (!GA_ID) return null;
 
   const id = JSON.stringify(GA_ID);
@@ -30,7 +30,14 @@ tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(${
 document.head.appendChild(tag);
 }`;
 
+  // A plain inline tag, like the JSON-LD block in app/[locale]/page.tsx: it runs while the
+  // document parses, so window.gtag exists before AnalyticsEvents' effect does and the first
+  // section_view cannot be dropped. next/script would defer it past hydration. gtag.js itself is
+  // appended async, so nothing here blocks rendering.
   return (
-    <Script id="ga-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: init }} />
+    <>
+      <script id="ga-init" dangerouslySetInnerHTML={{ __html: init }} />
+      <AnalyticsEvents locale={locale} />
+    </>
   );
 }
