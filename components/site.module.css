@@ -63,7 +63,7 @@
   background: #f4f4f2;
 }
 .heroBackdrop {
-  --hero-image: url('/images/hero-metal-macro.webp');
+  --hero-image: url('/images/hero-light-tunnel.webp');
   --hero-crop: 82% center;
   --hero-size: cover;
   --hero-wash: linear-gradient(
@@ -112,9 +112,9 @@
     font-size: clamp(26px, 8.45vw, 52px);
     text-wrap: balance;
   }
-  /* On narrow screens the parts sit low and stay pale enough for the copy. */
+  /* On narrow screens the image sits low and stays pale enough for the copy. */
   .heroBackdrop {
-    --hero-crop: 70% 100%;
+    --hero-crop: 100% 100%;
     --hero-size: auto 48%;
     --hero-wash: linear-gradient(
       180deg,
