@@ -58,27 +58,26 @@
   display: flex;
   flex-direction: column;
   margin-top: calc(-1 * var(--header-height));
-  padding: clamp(105px, 16.5svh, 148px) var(--hero-gutter) 50px;
+  padding: clamp(105px, 16.5svh, 148px) var(--hero-gutter) clamp(32px, 6svh, 56px);
   min-height: clamp(570px, 85.55svh, 760px);
-  background: #f6f8f7;
+  background: #f4f4f2;
 }
 .heroBackdrop {
-  --hero-image: url('/images/hero-precision.webp');
-  --hero-crop: 75.3% center;
+  --hero-image: url('/images/hero-metal-macro.webp');
+  --hero-crop: 82% center;
+  --hero-size: cover;
   --hero-wash: linear-gradient(
     180deg,
-    rgb(246 248 247 / 94%),
-    rgb(246 248 247 / 86%) 43%,
-    rgb(246 248 247 / 55%) 59%,
-    rgb(246 248 247 / 18%) 73%,
-    rgb(246 248 247 / 73%) 87%,
-    rgb(246 248 247 / 81%)
+    rgb(248 248 246 / 80%),
+    rgb(248 248 246 / 62%) 40%,
+    rgb(248 248 246 / 20%) 62%,
+    rgb(248 248 246 / 0%) 80%
   );
   position: absolute;
   z-index: -1;
   inset: var(--header-height) 0 0;
   pointer-events: none;
-  background: var(--hero-wash), var(--hero-image) var(--hero-crop) / cover no-repeat;
+  background: var(--hero-wash), var(--hero-image) var(--hero-crop) / var(--hero-size) no-repeat;
 }
 .hero h1 {
   color: #737780;
@@ -97,29 +96,32 @@
   letter-spacing: -.025em;
   text-wrap: pretty;
 }
-:global(html[lang="ko"]) .heroCopy > p > span { display: block; }
+@media (min-width: 1024px) {
+  :global(html[lang="ko"]) .heroCopy > p > span { display: block; }
+}
 @media (max-width: 1023.98px) {
   .heroCopy { display: contents; }
   .hero h1 {
-    margin-bottom: 46px;
+    margin-bottom: clamp(24px, 5.5svh, 56px);
     font-size: clamp(33px, 9vw, 52px);
     font-weight: 600;
   }
-  .heroCopy > p { margin-top: auto; color: #30434d; translate: 0 10px; }
-  .hero .signatures { translate: 0 4px; }
+  .heroCopy > p { margin-top: auto; color: #30434d; }
+  .hero .signatures { padding-top: clamp(28px, 5svh, 56px); color: #075e72; }
   :global(html[lang="ko"]) .hero h1 {
     font-size: clamp(26px, 8.45vw, 52px);
     text-wrap: balance;
   }
+  /* On narrow screens the parts sit low and stay pale enough for the copy. */
   .heroBackdrop {
+    --hero-crop: 70% 100%;
+    --hero-size: auto 48%;
     --hero-wash: linear-gradient(
       180deg,
-      rgb(246 248 247 / 88%),
-      rgb(246 248 247 / 74%) 37%,
-      rgb(246 248 247 / 60%) 57%,
-      rgb(246 248 247 / 27%) 74%,
-      rgb(246 248 247 / 59%) 89%,
-      rgb(246 248 247 / 73%)
+      #f4f4f2 52%,
+      rgb(244 244 242 / 80%) 66%,
+      rgb(244 244 242 / 62%) 85%,
+      rgb(244 244 242 / 50%)
     );
   }
 }
@@ -131,38 +133,40 @@
   margin: auto 0 0;
   padding: 46px 0 0;
   list-style: none;
-  color: #304c55;
-  font: 500 13px/1.4 "Noto Sans KR", sans-serif;
+  color: #066a80;
+  font: 500 14px/1.4 "Noto Sans KR", sans-serif;
   overflow-wrap: anywhere;
 }
 @media (min-width: 1024px) {
   .hero {
     --hero-gutter: clamp(24px, 8.333vw, 120px);
     min-height: max(545px, calc(100svh - 167px));
-    padding-top: clamp(150px, 25.2svh, 245px);
+    padding-top: clamp(140px, 18svh, 220px);
     padding-bottom: clamp(36px, 6svh, 51px);
   }
+  /* Split the spare height above the copy and above the keywords, so the
+     gaps grow with the viewport instead of collecting under the body text. */
+  .heroCopy { margin-top: auto; }
   .heroBackdrop {
-    --hero-crop: 62% center;
+    --hero-crop: 100% center;
     --hero-wash: linear-gradient(
       90deg,
-      rgb(250 251 250 / 36%),
-      rgb(250 251 250 / 26%) 37%,
-      rgb(250 251 250 / 6%) 61%,
-      transparent
+      rgb(248 248 246 / 30%),
+      rgb(248 248 246 / 10%) 40%,
+      transparent 60%
     );
   }
-  .hero h1 { color: #616a70; font-size: clamp(46px, 4.72vw, 68px); line-height: 1.2; }
+  .hero h1 { color: #616a70; font-size: clamp(40px, 3.9vw, 56px); line-height: 1.3; }
   :global(html[lang="en"]) .heroCopy { max-width: min(46vw, 720px); }
   :global(html[lang="en"]) .hero h1 { font-size: clamp(31px, 3vw, 47px); }
-  .heroCopy > p { margin-top: 37px; font-size: clamp(17px, 1.39vw, 20px); letter-spacing: -.044em; }
+  .heroCopy > p { margin-top: clamp(24px, 4.2svh, 56px); font-size: clamp(17px, 1.39vw, 20px); letter-spacing: -.044em; }
   .signatures {
     grid-template-columns: 1fr 1fr 1.12fr 1.52fr;
     align-items: start;
     width: min(100%, 44.3vw, 637px);
     gap: clamp(10px, 1.25vw, 18px);
-    padding-top: 48px;
-    font-size: clamp(12px, 1vw, 14px);
+    padding-top: clamp(40px, 7svh, 96px);
+    font-size: 14px;
   }
 }
 @media (min-width: 1246px) {

@@ -10,15 +10,14 @@
     "ko": {
       "crmHighlight": "기존 ERP와 연동해 CRM을 구축",
       "heroEmphasis": [
-        "고객 데이터",
-        "생성형 AI",
+        "기업과 고객의 데이터",
         "AX"
       ],
       "heroSignatures": [
         "ERP 연동 CRM",
-        "생성형 AI · RAG",
+        "기업 지식 검색 · RAG",
         "에이전틱 AI · 가드레일",
-        "데이터 프라이버시 및 거버넌스"
+        "데이터 프라이버시 · 거버넌스"
       ],
       "companyName": "'튜링바이오'",
       "technologies": "핵심 기술",
@@ -32,18 +31,17 @@
       "gmpDescription": "의료기기 소프트웨어 품질 체계",
       "researchTitle": "글로벌 연구 협약",
       "siteTitle": "TURINGBIO Inc. – AI Transformation Partner",
-      "siteDescription": "튜링바이오는 고객 데이터와 생성형 AI로 기업의 AX를 완성합니다. 의료 AI 기술력으로 ERP 연동 CRM을 구축하고, 가드레일을 갖춘 에이전틱 AI를 설계합니다."
+      "siteDescription": "튜링바이오는 기업과 고객의 데이터를 연결해 비즈니스를 바꾸는 AX를 구현합니다. ERP·CRM 등 사내 시스템의 데이터를 하나로 연결하고, 기업 정책에 맞춘 AI 에이전트로 업무와 고객 응대를 자동화합니다."
     },
     "en": {
       "crmHighlight": "CRM integrated with your existing ERP",
       "heroEmphasis": [
-        "Customer data",
-        "generative AI",
+        "business and customer data",
         "AI transformation"
       ],
       "heroSignatures": [
         "ERP-INTEGRATED CRM",
-        "GENERATIVE AI · RAG",
+        "ENTERPRISE KNOWLEDGE SEARCH · RAG",
         "AGENTIC AI · GUARDRAILS",
         "DATA PRIVACY & GOVERNANCE"
       ],
@@ -59,7 +57,7 @@
       "gmpDescription": "Medical device software QMS",
       "researchTitle": "Global research partnerships",
       "siteTitle": "TURINGBIO Inc. – AI Transformation Partner",
-      "siteDescription": "TuringBio completes your AI transformation with customer data and generative AI, building ERP-integrated CRM and agentic AI with guardrails."
+      "siteDescription": "TuringBio connects business and customer data to put AI transformation to work. We bring together data from ERP, CRM, and your other business systems, and automate operations and customer service with AI agents built around your policies."
     }
   },
   "rows": [
@@ -68,9 +66,9 @@
     { "section": "Header", "ko": "프로젝트", "en": "Projects" },
     { "section": "Header", "ko": "확장 역량", "en": "Capabilities" },
 
-    { "section": "Hero", "ko": "고객 데이터와 생성형 AI로,", "en": "Customer data and generative AI," },
-    { "section": "Hero", "ko": "기업의 AX를 완성합니다.", "en": "completing your AI transformation." },
-    { "section": "Hero", "ko": "의료 AI에서 쌓은 기술력으로 ERP와 연동해 CRM을 구축하고,\n기업 정책 기반 가드레일을 갖춘 에이전틱 AI를 설계합니다.\n글로벌 기업 파마리서치 AX PMO로서 데이터 분석과 고객 운영까지 함께합니다.", "en": "Drawing on our experience in medical AI, we build CRM integrated with your ERP and design agentic AI with guardrails tailored to your policies. As AX PMO for PharmaResearch, a global company, we also support data analytics and customer operations." },
+    { "section": "Hero", "ko": "기업과 고객의 데이터를 연결해,", "en": "We connect business and customer data" },
+    { "section": "Hero", "ko": "비즈니스를 바꾸는 AX를 구현합니다.", "en": "to put AI transformation to work." },
+    { "section": "Hero", "ko": "ERP·CRM 등 사내 시스템의 데이터를 하나로 연결하고,\n기업 정책에 맞춘 AI 에이전트로 업무와 고객 응대를 자동화합니다.\n구축부터 데이터 분석, 운영까지 함께합니다.", "en": "We bring together data from ERP, CRM, and your other business systems, and automate operations and customer service with AI agents built around your policies. We stay with you from implementation through data analysis and ongoing operations." },
 
     { "section": "Credentials", "ko": "파마리서치 계열사", "en": "PharmaResearch affiliate" },
     { "section": "Credentials", "ko": "코스닥 상장 재생의학 바이오 기업", "en": "KOSDAQ-listed regenerative medicine company" },
