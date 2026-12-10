@@ -164,9 +164,17 @@
     );
   }
   .hero h1 { color: #616a70; font-size: clamp(40px, 3.9vw, 56px); line-height: 1.3; }
+  /* Korean keywords are short enough to stay on one line each. */
+  :global(html[lang="ko"]) .signatures {
+    grid-template-columns: repeat(4, max-content);
+    width: auto;
+    column-gap: clamp(28px, 3vw, 56px);
+    white-space: nowrap;
+  }
   :global(html[lang="en"]) .heroCopy { max-width: min(46vw, 720px); }
   :global(html[lang="en"]) .hero h1 { font-size: clamp(31px, 3vw, 47px); }
   .heroCopy > p { margin-top: clamp(24px, 4.2svh, 56px); font-size: clamp(17px, 1.39vw, 20px); letter-spacing: -.044em; }
+  .heroCopy > p > span:last-child { display: block; margin-top: 12px; }
   .signatures {
     grid-template-columns: 1fr 1fr 1.12fr 1.52fr;
     align-items: start;
