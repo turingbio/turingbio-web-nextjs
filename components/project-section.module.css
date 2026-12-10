@@ -3,7 +3,7 @@
   isolation: isolate;
   overflow: hidden;
   background: #dadbd8;
-  font-family: "Noto Sans KR", sans-serif;
+  font-family: var(--font-latin), "Noto Sans KR", sans-serif;
 }
 .art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .art img { object-fit: cover; }
