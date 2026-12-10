@@ -63,7 +63,7 @@
   background: #f4f4f2;
 }
 .heroBackdrop {
-  --hero-image: url('/images/hero-light-tunnel.webp');
+  --hero-image: url('/images/hero-soft-glass.webp');
   --hero-crop: 82% center;
   --hero-size: cover;
   --hero-wash: linear-gradient(
