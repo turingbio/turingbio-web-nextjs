@@ -36,7 +36,7 @@
     "en": {
       "crmHighlight": "CRM integrated with your existing ERP",
       "heroEmphasis": [
-        "business and customer data",
+        "business and customer value",
         "AI transformation"
       ],
       "heroSignatures": [
@@ -66,9 +66,9 @@
     { "section": "Header", "ko": "프로젝트", "en": "Projects" },
     { "section": "Header", "ko": "확장 역량", "en": "Capabilities" },
 
-    { "section": "Hero", "ko": "기업과 고객의 가치를 극대화하는", "en": "We connect business and customer data" },
-    { "section": "Hero", "ko": "AX 파트너, 튜링바이오", "en": "to put AI transformation to work." },
-    { "section": "Hero", "ko": "축적된 의료 AI 기술력으로 데이터로 연결하고, 실행으로 증명합니다.\n전략부터 개발, 운영까지, AI 전환을 하나로 완성하여 AI 속도를 극대화합니다.\n재생의학 선두주자 파마리서치 그룹의 AX PMO 파트너로서 기업과 고객의 데이터에서 비즈니스 임팩트를 설계합니다.", "en": "We bring together data from ERP, CRM, and your other business systems, and automate operations and customer service with AI agents built around your policies. We stay with you from implementation through data analysis and ongoing operations." },
+    { "section": "Hero", "ko": "기업과 고객의 가치를 극대화하는", "en": "The AI transformation partner" },
+    { "section": "Hero", "ko": "AX 파트너, 튜링바이오", "en": "for business and customer value." },
+    { "section": "Hero", "ko": "축적된 의료 AI 기술력으로 데이터로 연결하고, 실행으로 증명합니다.\n전략부터 개발, 운영까지, AI 전환을 하나로 완성하여 AI 속도를 극대화합니다.\n재생의학 선두주자 파마리서치 그룹의 AX PMO 파트너로서 기업과 고객의 데이터에서 비즈니스 임팩트를 설계합니다.", "en": "We connect data through years of medical AI expertise, and prove it in execution.\nFrom strategy through development and operations, we deliver AI transformation end to end, so it moves faster.\nAs the AX PMO partner of PharmaResearch Group, a leader in regenerative medicine, we design business impact from business and customer data." },
 
     { "section": "Credentials", "ko": "파마리서치 계열사", "en": "PharmaResearch affiliate" },
     { "section": "Credentials", "ko": "코스닥 상장 재생의학 바이오 기업", "en": "KOSDAQ-listed regenerative medicine company" },
