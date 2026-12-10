@@ -100,13 +100,19 @@
   :global(html[lang="ko"]) .heroCopy > p > span { display: block; }
 }
 @media (max-width: 1023.98px) {
+  /* The hero fills the first screen, header included. */
+  .hero { min-height: 100svh; }
   .heroCopy { display: contents; }
+  /* Spare height goes above the title, so the title sits with its description. */
   .hero h1 {
-    margin-bottom: clamp(24px, 5.5svh, 56px);
+    margin-top: auto;
+    margin-bottom: 20px;
     font-size: clamp(33px, 9vw, 52px);
     font-weight: 600;
   }
-  .heroCopy > p { margin-top: auto; color: #30434d; }
+  .heroCopy > p { color: #30434d; }
+  /* The last sentence starts its own line so the paragraph is not one solid block. */
+  .heroCopy > p > span:last-child { display: block; margin-top: 4px; }
   .hero .signatures { padding-top: clamp(28px, 5svh, 56px); color: #075e72; }
   :global(html[lang="ko"]) .hero h1 {
     font-size: clamp(26px, 8.45vw, 52px);
@@ -114,14 +120,15 @@
   }
   /* On narrow screens the image sits low and stays pale enough for the copy. */
   .heroBackdrop {
-    --hero-crop: 100% 100%;
-    --hero-size: auto 48%;
+    --hero-crop: 76% 100%;
+    --hero-size: auto 64%;
     --hero-wash: linear-gradient(
       180deg,
-      #f4f4f2 52%,
-      rgb(244 244 242 / 80%) 66%,
-      rgb(244 244 242 / 62%) 85%,
-      rgb(244 244 242 / 50%)
+      #f4f4f2 38%,
+      rgb(244 244 242 / 76%) 50%,
+      rgb(244 244 242 / 56%) 72%,
+      rgb(244 244 242 / 20%) 92%,
+      rgb(244 244 242 / 10%)
     );
   }
 }
