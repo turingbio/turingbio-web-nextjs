@@ -144,6 +144,8 @@
   font: 500 14px/1.4 var(--font-latin), "Noto Sans KR", sans-serif;
   overflow-wrap: anywhere;
 }
+/* English keywords carry their own line breaks so all four wrap the same way. */
+:global(html[lang="en"]) .signatures { white-space: pre-line; }
 @media (min-width: 1024px) {
   .hero {
     --hero-gutter: clamp(24px, 8.333vw, 120px);
@@ -170,6 +172,12 @@
     width: auto;
     column-gap: clamp(28px, 3vw, 56px);
     white-space: nowrap;
+  }
+  /* Columns follow each keyword's width and share the spare room between them. */
+  :global(html[lang="en"]) .signatures {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    width: min(100%, max(44.3vw, 520px), 637px);
   }
   :global(html[lang="en"]) .heroCopy { max-width: min(46vw, 720px); }
   :global(html[lang="en"]) .hero h1 { font-size: clamp(31px, 3vw, 47px); }
