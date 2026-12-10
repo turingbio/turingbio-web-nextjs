@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Analytics from '@/components/analytics';
+import { Roboto } from 'next/font/google';
 import '../globals.css';
+
+const latinFont = Roboto({ subsets: ['latin'], variable: '--font-latin', display: 'swap' });
 
 export const dynamicParams = false;
 
@@ -20,7 +23,7 @@ export default async function LocaleLayout({
   if (locale !== 'ko' && locale !== 'en') notFound();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={latinFont.variable}>
       <body>{children}</body>
       <Analytics locale={locale} />
     </html>

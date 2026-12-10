@@ -13,7 +13,7 @@
 .headerInner > nav a:hover { color: var(--brand-teal); }
 .controls { order: 1; gap: 13px; font-size: 14px; }
 /* The 44px touch targets are offset so the visible EN keeps its right edge. */
-.languages { display: flex; align-items: center; margin-inline-end: -12px; font: 400 14px/20px "Noto Sans KR", sans-serif; }
+.languages { display: flex; align-items: center; margin-inline-end: -12px; font: 400 14px/20px var(--font-latin), "Noto Sans KR", sans-serif; }
 .languageItem { display: flex; align-items: center; }
 .languages a {
   display: inline-flex; align-items: center; justify-content: center;
@@ -42,7 +42,7 @@
     flex: 1;
     height: 100%;
     white-space: nowrap;
-    font: 400 14px "Noto Sans KR", sans-serif;
+    font: 400 14px var(--font-latin), "Noto Sans KR", sans-serif;
     color: #152031;
   }
   .controls {
@@ -81,7 +81,7 @@
 }
 .hero h1 {
   color: #737780;
-  font: 400 clamp(32px, 8.7vw, 50px)/1.23 "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font: 400 clamp(32px, 8.7vw, 50px)/1.23 var(--font-latin), "Noto Sans KR", "Malgun Gothic", sans-serif;
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
   text-wrap: initial;
@@ -92,7 +92,7 @@
   max-width: 780px;
   margin-top: 24px;
   color: #52626e;
-  font: 400 16px/1.65 "Noto Sans KR", sans-serif;
+  font: 400 16px/1.65 var(--font-latin), "Noto Sans KR", sans-serif;
   letter-spacing: -.025em;
   text-wrap: pretty;
 }
@@ -141,9 +141,11 @@
   padding: 46px 0 0;
   list-style: none;
   color: #066a80;
-  font: 500 14px/1.4 "Noto Sans KR", sans-serif;
+  font: 500 14px/1.4 var(--font-latin), "Noto Sans KR", sans-serif;
   overflow-wrap: anywhere;
 }
+/* English keywords carry their own line breaks so all four wrap the same way. */
+:global(html[lang="en"]) .signatures { white-space: pre-line; }
 @media (min-width: 1024px) {
   .hero {
     --hero-gutter: clamp(24px, 8.333vw, 120px);
@@ -170,6 +172,12 @@
     width: auto;
     column-gap: clamp(28px, 3vw, 56px);
     white-space: nowrap;
+  }
+  /* Columns follow each keyword's width and share the spare room between them. */
+  :global(html[lang="en"]) .signatures {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    width: min(100%, max(44.3vw, 520px), 637px);
   }
   :global(html[lang="en"]) .heroCopy { max-width: min(46vw, 720px); }
   :global(html[lang="en"]) .hero h1 { font-size: clamp(31px, 3vw, 47px); }
@@ -211,7 +219,7 @@
 .credentials article { border-inline-start: 1px solid #d8e4e8; padding-inline-start: 16px; }
 .credentials h3 { font-size: 1rem; }
 .credentials p { color: #546575; font-size: .8rem; margin-top: 6px; }
-.credentials .credentialLabel { color: #2a8f9c; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 2px; margin: 0; }
+.credentials .credentialLabel { color: #2a8f9c; font: 500 11px var(--font-latin), sans-serif; letter-spacing: 2px; margin: 0; }
 .affiliateTitle { display: inline-flex; max-width: 100%; align-items: center; gap: .28em; }
 .affiliateTitle img { width: 6.05em; min-width: 0; height: auto; }
 :global(html[lang="en"]) .affiliateTitle img { width: 8.8em; }
@@ -221,7 +229,7 @@
   :global(html[lang="en"]) .credentials > div { padding-block: 18px; }
   .credentials article { display: grid; align-content: start; gap: 8px; padding-inline: clamp(12px, 1.94vw, 28px) 16px; border-color: #e5eaee; }
   .credentials article:first-child { border: 0; padding-inline-start: 0; }
-  .credentials h3 { color: #19212a; font: 500 clamp(16px, 1.39vw, 20px)/1.4 "Noto Sans KR", sans-serif; letter-spacing: -.4px; text-wrap: wrap; }
+  .credentials h3 { color: #19212a; font: 500 clamp(16px, 1.39vw, 20px)/1.4 var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; text-wrap: wrap; }
   .credentials p { color: #50606a; font-size: 14px; line-height: 1.5; margin: 0; }
   .credentials .credentialLabel { line-height: 13px; }
 }
@@ -244,9 +252,9 @@
   border-radius: 12px;
   background: #142538;
   color: #dde9ee;
-  font: 400 15px/1.5 "Noto Sans KR", sans-serif;
+  font: 400 15px/1.5 var(--font-latin), "Noto Sans KR", sans-serif;
 }
-.diagram h3 { margin: 0; color: #a6c1cb; font: 700 16px/1.5 "Noto Sans KR", sans-serif; }
+.diagram h3 { margin: 0; color: #a6c1cb; font: 700 16px/1.5 var(--font-latin), "Noto Sans KR", sans-serif; }
 .inputsLabel { grid-area: sources; }
 .outputsLabel { grid-area: uses; }
 .hubCard { display: contents; }
@@ -316,7 +324,7 @@
     .governanceGrid article:hover { translate: 0 -4px; }
   }
 }
-.governanceMeta { display: flex; align-items: center; gap: 10px; color: #7f9bb0; font: 500 11px "Figma Inter", sans-serif; letter-spacing: 1.8px; }
+.governanceMeta { display: flex; align-items: center; gap: 10px; color: #7f9bb0; font: 500 11px var(--font-latin), sans-serif; letter-spacing: 1.8px; }
 .governanceMeta span:first-child { color: #54cee3; font-size: 13px; font-weight: 600; letter-spacing: normal; }
 .ragPanelLabel, .ragPanelSequence { display: none; }
 
@@ -338,7 +346,7 @@
   :global(html[lang]) .crm .kicker {
     color: #54cee3;
     font-size: 13px;
-    font-family: "Figma Inter", sans-serif;
+    font-family: var(--font-latin), sans-serif;
     font-weight: 400;
     line-height: 1.4;
     letter-spacing: -.52px;
@@ -350,7 +358,7 @@
   :global(html[lang]) .crm .sectionHeading > p {
     max-width: none;
     color: #afbfce;
-    font: 400 20px/28px "Noto Sans KR", sans-serif;
+    font: 400 20px/28px var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: -0.8px;
   }
   :global(html[lang]) :is(.crm, .rag) .sectionHeading h2,
@@ -359,12 +367,12 @@
   :global(html[lang]) .crm .three article { border-color: #3d5369; padding-top: 27px; }
   :global(html[lang]) .crm .three h3 {
     color: #f4f8fc;
-    font: 500 27px/1.4 "Noto Sans KR", sans-serif;
+    font: 500 27px/1.4 var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: -1.08px;
   }
   :global(html[lang]) .crm .three p {
     color: #afbfce;
-    font: 400 17px/1.4 "Noto Sans KR", sans-serif;
+    font: 400 17px/1.4 var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: -.68px;
     white-space: pre-line;
     margin-top: 18.2px;
@@ -382,13 +390,13 @@
     grid-column: 1 / -1;
     margin: 0;
     color: #147b89;
-    font: 400 12px/19px "Noto Sans KR", sans-serif;
+    font: 400 12px/19px var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: normal;
     white-space: pre-wrap;
   }
   :global(html[lang]) .governance .kicker {
     color: #54cee3;
-    font: 500 12px/14px "Noto Sans KR", sans-serif;
+    font: 500 12px/14px var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: 1.2px;
     margin-bottom: 22px;
   }
@@ -403,14 +411,14 @@
   }
   :global(html[lang]) .governance h2 {
     color: #f5f9fc;
-    font: 500 44px/1.2 "Noto Sans KR", sans-serif;
+    font: 500 44px/1.2 var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: -1px;
     white-space: pre-line;
   }
   :global(html[lang]) .governance .sectionHeading > p {
     max-width: none;
     color: #afbfce;
-    font: 400 19px/30px "Noto Sans KR", sans-serif;
+    font: 400 19px/30px var(--font-latin), "Noto Sans KR", sans-serif;
     white-space: pre-line;
   }
   :global(html[lang]) .governanceGrid { gap: 20px; }
@@ -425,47 +433,47 @@
     border-radius: 18px;
     background: rgb(255 255 255 / 4%);
   }
-  :global(html[lang]) .governanceGrid h3 { color: #f5f9fc; font: 500 23px/28px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .governanceGrid h3 { color: #f5f9fc; font: 500 23px/28px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
   :global(html[lang]) .governanceGrid p {
     margin: 0;
     color: #afbfce;
-    font: 400 16px/26px "Noto Sans KR", sans-serif;
+    font: 400 16px/26px var(--font-latin), "Noto Sans KR", sans-serif;
     white-space: pre-line;
   }
   :global(html[lang]) .rag h2 { font-size: 48px; font-weight: 500; line-height: 1.2; letter-spacing: normal; color: #263744; }
   :global(html[lang]) .rag .sectionHeading > p { max-width: none; font-size: 19px; color: #5a6772; line-height: 29px; }
   :global(html[lang]) .ragPanel { grid-template-columns: 38.11% minmax(0, 1fr); }
   :global(html[lang]) .ragPanel > div:first-child { padding: 50px 24px 28px 48px; align-self: start; }
-  :global(html[lang]) .ragPanelLabel { display: block; font: 400 12px/19px "Noto Sans KR", sans-serif; color: #74d7db; margin-bottom: 26px; }
+  :global(html[lang]) .ragPanelLabel { display: block; font: 400 12px/19px var(--font-latin), "Noto Sans KR", sans-serif; color: #74d7db; margin-bottom: 26px; }
   :global(html[lang]) .ragPanel h3 {
     color: #f4fafc;
-    font: 500 34px/53px "Noto Sans KR", sans-serif;
+    font: 500 34px/53px var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: normal;
     white-space: pre-line;
   }
   :global(html[lang]) .ragPanel ul {
     margin-top: 26px;
     color: #b4ced6;
-    font: 400 20px/1.55 "Noto Sans KR", sans-serif;
+    font: 400 20px/1.55 var(--font-latin), "Noto Sans KR", sans-serif;
   }
   :global(html[lang]) .ragPanelSequence {
     display: block;
     margin-top: 48px;
     color: #74d7db;
-    font: 400 15px/23px "Noto Sans KR", sans-serif;
+    font: 400 15px/23px var(--font-latin), "Noto Sans KR", sans-serif;
     white-space: pre-wrap;
   }
   :global(html[lang]) .stages { gap: clamp(24px, 3.89vw, 56px); }
   :global(html[lang]) .stages article { border: 0; padding: 0; }
   :global(html[lang]) .stages h3 {
     color: #147b89;
-    font: 500 18px/26px "Noto Sans KR", sans-serif;
+    font: 500 18px/26px var(--font-latin), "Noto Sans KR", sans-serif;
     white-space: pre-wrap;
   }
   :global(html[lang]) .stages p {
     margin-top: 16px;
     color: #5a6772;
-    font: 400 17px/26px "Noto Sans KR", sans-serif;
+    font: 400 17px/26px var(--font-latin), "Noto Sans KR", sans-serif;
     white-space: pre-line;
   }
 }
@@ -539,7 +547,7 @@
     align-items: center;
     min-height: 82px;
     border-bottom: 1px solid #dddfd9;
-    font: 500 23px/34px "Noto Sans KR", sans-serif;
+    font: 500 23px/34px var(--font-latin), "Noto Sans KR", sans-serif;
     letter-spacing: -1px;
     color: #263744;
   }
@@ -579,9 +587,9 @@
   :global(html[lang]) .credentials > div { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
   :global(html[lang]) .credentials article { display: grid; gap: 2px; padding: 8px 0; border: 0; text-align: center; }
   :global(html[lang]) .credentialDivider { display: block; flex: none; width: 40px; height: 1.5px; margin: -9px auto -12.5px; background: #2a8f9c; }
-  :global(html[lang]) .credentials .credentialLabel { margin: 0; color: #2a8f9c; font: 500 10px/13px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
-  :global(html[lang]) .credentials h3 { color: #19212a; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
-  :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #50606a; font: 400 15px/24px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .credentials .credentialLabel { margin: 0; color: #2a8f9c; font: 500 10px/13px var(--font-latin), sans-serif; letter-spacing: 1.6px; }
+  :global(html[lang]) .credentials h3 { color: #19212a; font: 500 18px/26px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.5px; }
+  :global(html[lang]) .credentials p:not(.credentialLabel) { margin: 0; color: #50606a; font: 400 15px/24px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* CRM · RAG · Governance 공통 머리말 */
   :global(html[lang]) :is(.crm, .rag, .governance) { padding-block: 72px; }
@@ -591,14 +599,14 @@
   :global(html[lang]) :is(.rag, .governance) > div { display: flex; flex-direction: column; gap: 32px; }
   :global(html[lang]) .sectionHeading { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 0; }
   :global(html[lang]) .sectionHeading > div { display: contents; }
-  :global(html[lang]) .kicker { margin: 0; font: 400 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.5px; white-space: pre-wrap; }
+  :global(html[lang]) .kicker { margin: 0; font: 400 11px/16px var(--font-latin), sans-serif; letter-spacing: 1.5px; white-space: pre-wrap; }
   :global(html[lang]) :is(.crm, .governance) .kicker { color: #54cee3; }
   :global(html[lang]) .rag .kicker { color: #147b89; }
-  :global(html[lang]) .sectionHeading h2 { font-family: "Noto Sans KR", sans-serif; font-weight: 500; white-space: pre-line; }
+  :global(html[lang]) .sectionHeading h2 { font-family: var(--font-latin), "Noto Sans KR", sans-serif; font-weight: 500; white-space: pre-line; }
   :global(html[lang]) .crm h2 { color: #f5f9fc; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
   :global(html[lang]) .rag h2 { color: #263744; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
   :global(html[lang]) .governance h2 { color: #f5f9fc; font-size: 30px; line-height: 42px; letter-spacing: -1.3px; }
-  :global(html[lang]) .sectionHeading > p { max-width: none; font: 400 14px/26px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .sectionHeading > p { max-width: none; font: 400 14px/26px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
   :global(html[lang]) :is(.crm, .governance) .sectionHeading > p { color: #afbfce; }
   :global(html[lang]) .rag .sectionHeading > p { color: #5a6772; }
   :global(html[lang]) :is(.crm, .rag, .governance) .sectionHeading > p { font-size: 15px; }
@@ -621,9 +629,9 @@
     border-radius: 12px;
     background: #142538;
     color: #dde9ee;
-    font: 400 14px/17px "Noto Sans KR", sans-serif;
+    font: 400 14px/17px var(--font-latin), "Noto Sans KR", sans-serif;
   }
-  :global(html[lang]) .diagram h3 { margin: 0 0 8px; color: #a6c1cb; font: 700 14px/17px "Noto Sans KR", sans-serif; }
+  :global(html[lang]) .diagram h3 { margin: 0 0 8px; color: #a6c1cb; font: 700 14px/17px var(--font-latin), "Noto Sans KR", sans-serif; }
   :global(html[lang]) .inputsLabel { padding-top: 10px; }
   :global(html[lang]) .inputs { padding-bottom: 22px; }
   :global(html[lang]) .outputsLabel { padding-top: 22px; }
@@ -672,8 +680,8 @@
   :global(html[lang]) .three { display: flex; flex-direction: column; gap: 24px; margin: 0; }
   :global(html[lang]) .crm .three article { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid #3d5369; }
   :global(html[lang]) .crm .three article:first-child { border-top: 0; }
-  :global(html[lang]) .crm .three h3 { color: #f4f8fc; font: 500 18px/29px "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
-  :global(html[lang]) .crm .three p { margin: 0; color: #afbfce; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .crm .three h3 { color: #f4f8fc; font: 500 18px/29px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
+  :global(html[lang]) .crm .three p { margin: 0; color: #afbfce; font: 400 14px/25px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* RAG */
   :global(html[lang]) .ragPanel { position: relative; display: block; min-height: 306px; border-radius: 20px; padding: 30px 24px; }
@@ -693,10 +701,10 @@
     padding: 0;
   }
   :global(html[lang]) .ragArt { position: absolute; inset: 0 0 0 124px; min-height: 0; }
-  :global(html[lang]) .ragPanelLabel { display: block; margin: 0; color: #74d7db; font: 400 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.5px; }
-  :global(html[lang]) .ragPanel h3 { color: #f4fafc; font: 500 23px/34px "Noto Sans KR", sans-serif; letter-spacing: -1px; white-space: pre-line; }
-  :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 14px/30px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
-  :global(html[lang]) .ragPanelSequence { display: block; margin: 0; color: #74d7db; font: 400 14px/21px "Figma Inter", sans-serif; letter-spacing: .5px; white-space: pre-wrap; }
+  :global(html[lang]) .ragPanelLabel { display: block; margin: 0; color: #74d7db; font: 400 11px/16px var(--font-latin), sans-serif; letter-spacing: 1.5px; }
+  :global(html[lang]) .ragPanel h3 { color: #f4fafc; font: 500 23px/34px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -1px; white-space: pre-line; }
+  :global(html[lang]) .ragPanel ul { margin: 0; color: #b4ced6; font: 400 14px/30px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .ragPanelSequence { display: block; margin: 0; color: #74d7db; font: 400 14px/21px var(--font-latin), sans-serif; letter-spacing: .5px; white-space: pre-wrap; }
   /* English labels need room to wrap without squeezing the context descriptions. */
   :global(html[lang="en"]) :is(.inputs, .outputs) { flex-wrap: wrap; gap: 8px 12px; }
   :global(html[lang="en"]) .diagram li { white-space: normal; overflow-wrap: anywhere; }
@@ -708,8 +716,8 @@
   :global(html[lang]) .rag > div { gap: 26px; }
   :global(html[lang]) .rag .sectionHeading { margin-bottom: 6px; }
   :global(html[lang]) .stages article { display: grid; gap: 4px; padding: 18px 0 0; border: 0; }
-  :global(html[lang]) .stages h3 { color: #147b89; font: 500 18px/26px "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
-  :global(html[lang]) .stages p { margin: 0; color: #5a6772; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .stages h3 { color: #147b89; font: 500 18px/26px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.5px; white-space: pre-wrap; }
+  :global(html[lang]) .stages p { margin: 0; color: #5a6772; font: 400 14px/25px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 
   /* Governance */
   :global(html[lang]) .governance { background: linear-gradient(109.62deg, #0d1620 14.623%, #1c3149 67.688%); }
@@ -722,11 +730,11 @@
     border-radius: 16px;
     background: rgb(255 255 255 / 5%);
   }
-  :global(html[lang]) .governanceMeta { gap: 10px; color: #7f9bb0; font: 500 11px/16px "Figma Inter", sans-serif; letter-spacing: 1.6px; }
+  :global(html[lang]) .governanceMeta { gap: 10px; color: #7f9bb0; font: 500 11px/16px var(--font-latin), sans-serif; letter-spacing: 1.6px; }
   :global(html[lang]) .governanceMeta span:first-child { color: #54cee3; font-size: 13px; font-weight: 500; letter-spacing: normal; }
   /* 시안: 번호 줄 → 제목 3px, 제목 → 본문 4px. 제목은 CRM·RAG 항목 제목과 같은 18px. */
-  :global(html[lang]) .governanceGrid h3 { margin-top: 3px; color: #f5f9fc; font: 500 18px/29px "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
-  :global(html[lang]) .governanceGrid p { margin: 4px 0 0; color: #afbfce; font: 400 14px/25px "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
+  :global(html[lang]) .governanceGrid h3 { margin-top: 3px; color: #f5f9fc; font: 500 18px/29px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.8px; }
+  :global(html[lang]) .governanceGrid p { margin: 4px 0 0; color: #afbfce; font: 400 14px/25px var(--font-latin), "Noto Sans KR", sans-serif; letter-spacing: -.4px; }
 }
 
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
